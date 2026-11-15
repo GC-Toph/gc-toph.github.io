@@ -7,6 +7,11 @@
 <title>ScholarAssess | 学术测试</title>
 <style>
 :root{--bg:#f5f7f9;--panel:#fff;--ink:#14243c;--muted:#62728a;--line:#dce4ed;--accent:#155f89;--accent-soft:#eaf5fb;--teal:#107965;--teal-soft:#e7f6f1;--amber:#bd7417;--amber-soft:#fff4e3;--red:#b44242;--red-soft:#ffefef;--navy:#102d49;--shadow:0 12px 38px rgba(28,51,81,.055);--radius:16px}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif;font-size:14px;line-height:1.65}button,input,textarea{font:inherit}button{cursor:pointer}button:disabled{cursor:not-allowed;opacity:.5}button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #84bce0;outline-offset:2px}a{color:var(--accent)}.shell{min-height:100vh}.topbar{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.97);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}.topinner{max-width:1480px;margin:auto;padding:12px 24px;display:flex;align-items:center;gap:14px;min-height:72px}.brandmark{width:38px;height:38px;border-radius:11px;background:var(--navy);color:#fff;display:grid;place-items:center;font-weight:800;font-size:18px;letter-spacing:-.07em;flex-shrink:0}.brandname{font-size:15px;font-weight:800;line-height:1.1;letter-spacing:-.02em}.brandsub{color:var(--muted);font-size:10px;letter-spacing:.09em;text-transform:uppercase;margin-top:4px}.topright{margin-left:auto;display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end}.container{max-width:1190px;margin:auto;padding:30px 24px 60px}.eyebrow{font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}h1{font-size:clamp(27px,3.5vw,38px);line-height:1.24;letter-spacing:-.035em;margin:10px 0 14px;font-weight:800}h2{font-size:22px;letter-spacing:-.025em;margin:0 0 8px}h3{font-size:16px;letter-spacing:-.01em;margin:0 0 8px}p{margin:0 0 14px}p:last-child{margin-bottom:0}.muted{color:var(--muted)}.small{font-size:12px}.tiny{font-size:11px}.hero{border-radius:22px;background:linear-gradient(115deg,#102d49,#17476b 70%,#146b77);padding:34px 38px;color:white;position:relative;overflow:hidden}.hero:after{content:'';position:absolute;right:-110px;top:-150px;width:420px;height:420px;border-radius:50%;border:65px solid rgba(255,255,255,.045);pointer-events:none}.hero h1{margin:8px 0 11px;max-width:760px}.hero p{color:#d2e2ef;max-width:710px}.hero .eyebrow{color:#82d7d0}.kpis{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}.kpi{border:1px solid rgba(255,255,255,.19);background:rgba(255,255,255,.08);border-radius:12px;padding:11px 16px;min-width:116px}.kpi strong{font-size:19px;display:block;line-height:1.2}.kpi span{font-size:11px;color:#d2e2ef}.grid2{display:grid;grid-template-columns:1.08fr .92fr;gap:20px}.stack{display:grid;gap:19px}.surface{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:23px}.surface.soft{box-shadow:none}.sectionhead{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}.btn{border:1px solid var(--line);background:#fff;color:var(--ink);padding:10px 16px;border-radius:10px;font-weight:700;min-height:42px;transition:background .12s,border-color .12s,transform .12s;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-align:center}.btn:hover{background:#f2f7fa;border-color:#abcbd9}.btn:active{transform:translateY(1px)}.btn.primary{color:#fff;background:var(--accent);border-color:var(--accent)}.btn.primary:hover{background:#104c70}.btn.dark{color:#fff;background:var(--navy);border-color:var(--navy)}.btn.warn{color:#a43a3a;background:#fff;border-color:#e6c4c4}.btn.minor{min-height:34px;padding:6px 11px;font-size:12px}.btn.ghost{background:transparent}.btn.fill{width:100%}.buttonrow{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.filedrop{border:1.5px dashed #a8c4d6;background:#f5fafd;padding:24px;text-align:center;border-radius:13px;cursor:pointer;transition:background .15s}.filedrop:hover,.filedrop.dragging{background:#e6f4fb;border-color:var(--accent)}.filedrop .glyph{font-size:25px;color:var(--accent);font-weight:700}.filedrop strong{display:block;margin:5px 0}.filedrop p{color:var(--muted);font-size:12px;margin:0}.banklist{display:grid;gap:9px;margin-top:12px}.bankrow{border:1px solid var(--line);background:#fff;border-radius:12px;display:flex;gap:12px;align-items:center;padding:12px;text-align:left;width:100%;color:var(--ink)}.bankrow.selected{border-color:#77afcf;background:var(--accent-soft)}.bankrow:hover{border-color:#91bacd}.bankrow .round{width:30px;height:30px;border:1px solid #bdd9e6;border-radius:9px;display:grid;place-items:center;flex-shrink:0;font-size:12px;background:#fff;color:var(--accent);font-weight:800}.bankrow .banktext{min-width:0;flex:1}.bankrow .banktext strong{display:block;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.bankrow .banktext small{display:block;color:var(--muted);font-size:11px}.chip{display:inline-flex;align-items:center;gap:5px;border-radius:100px;background:#edf2f7;color:#4b5c73;font-size:11px;font-weight:750;padding:4px 9px;white-space:nowrap}.chip.green{background:var(--teal-soft);color:var(--teal)}.chip.blue{background:var(--accent-soft);color:var(--accent)}.chip.amber{background:var(--amber-soft);color:#8c5b1e}.chip.red{background:var(--red-soft);color:var(--red)}.insight{background:#f2f7fc;border-left:3px solid #8bb7d1;border-radius:8px;padding:13px 15px;font-size:12px;color:#40536a}.rule{height:1px;background:var(--line);margin:20px 0}.spec-list{display:grid;gap:7px;padding:0;margin:13px 0 0;list-style:none}.spec-list li{display:flex;justify-content:space-between;gap:12px;font-size:13px;border-bottom:1px dashed #e0e8ef;padding:6px 0}.spec-list li:last-child{border:0}.spec-list strong{font-variant-numeric:tabular-nums}.promptbox{width:100%;min-height:190px;resize:vertical;border:1px solid var(--line);border-radius:11px;background:#f8fafc;color:#31465d;padding:12px;font-size:12px;line-height:1.65;white-space:pre-wrap}.footnote{font-size:11px;color:var(--muted);margin-top:13px}.statusline{font-size:11px;color:var(--teal);font-weight:700;min-height:18px}.examview{display:grid;grid-template-columns:minmax(350px,1.04fr) minmax(450px,1fr);gap:16px;max-width:1480px;padding:14px 22px 22px;height:calc(100vh - 72px);min-height:570px;margin:auto}.exampanel{background:#fff;border:1px solid var(--line);border-radius:15px;min-height:0;overflow:hidden;display:flex;flex-direction:column}.panelhead{padding:15px 21px;border-bottom:1px solid var(--line);background:#fff}.panelhead h2{font-size:17px;margin:0}.passagetabs{display:flex;gap:6px;margin-top:12px;flex-wrap:wrap}.tab{border:1px solid transparent;background:#f2f5f8;border-radius:8px;padding:7px 11px;color:#55677b;font-size:12px;font-weight:700}.tab.active{background:var(--accent-soft);border-color:#b3d6e8;color:var(--accent)}.panelbody{overflow:auto;min-height:0;overscroll-behavior:contain}.reader{padding:28px 31px 45px;font-size:15px;line-height:1.91}.reader .reading-title{font-family:Georgia,'Times New Roman',serif;font-size:24px;line-height:1.33;margin:0 0 10px;color:#172d49}.reader .readmeta{font-size:12px;color:var(--muted);margin-bottom:26px}.reader p{font-family:Georgia,'Times New Roman',serif;margin:0 0 20px;color:#293d51}.paranum{display:inline-block;vertical-align:baseline;color:#5a8fac;font:700 11px Inter,-apple-system,'Segoe UI',sans-serif;margin-right:10px}.questiontop{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}.questioncontent{padding:23px 25px 40px;display:grid;gap:14px}.qcard{border:1px solid #e1e8ef;border-radius:13px;padding:19px 20px 17px;background:#fff;scroll-margin-top:18px}.qcard.answered{border-color:#b8d7cf}.qcard.flagged{box-shadow:inset 3px 0 #df9e48}.qmeta{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}.qnumber{color:var(--accent);font-size:12px;font-weight:850;letter-spacing:.05em}.qprompt{font-size:14px;line-height:1.7;font-weight:650;margin:0 0 17px;color:#1c2e42}.points{font-size:11px;color:#7b8796}.choices{display:grid;gap:9px}.choice{display:flex;gap:11px;align-items:flex-start;border:1px solid #e0e8f0;border-radius:10px;padding:10px 12px;cursor:pointer;line-height:1.5}.choice:hover{background:#f7fafc}.choice.checked{border-color:#72a8c6;background:#edf8fc}.choice input{margin:4px 0 0;accent-color:var(--accent);flex-shrink:0}.choice .choiceid{font-weight:800;font-size:12px;min-width:15px;color:var(--muted)}.choice .choicetext{font-size:13px}.fillinput,.shortinput,.gradeinput{width:100%;background:#fcfdff;border:1px solid #cbd9e4;border-radius:9px;padding:10px 12px;color:#17314b}.shortinput{min-height:122px;resize:vertical;font-size:13px;line-height:1.6}.fillinput{max-width:360px}.qfooter{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:12px;flex-wrap:wrap}.flagbtn{border:0;background:none;color:#7d8a99;font-weight:650;font-size:11px;padding:5px 0}.flagbtn.active{color:#b46c11}.counter{font-size:11px;color:var(--muted)}.counter.over{color:var(--red);font-weight:800}.exambar{display:flex;gap:11px;align-items:center;justify-content:flex-end}.timer{display:flex;align-items:center;gap:8px;border:1px solid #d9e5ec;border-radius:11px;padding:7px 12px;background:#f5fafb;color:var(--navy);font-variant-numeric:tabular-nums;font-weight:800;font-size:20px;letter-spacing:.025em}.timer.alert{color:#a3482b;background:#fff0e9;border-color:#f1c4ae}.timer.danger{color:#a22237;background:#ffe9ed;border-color:#f1b2bf}.progressline{height:6px;background:#e5edf2;border-radius:30px;overflow:hidden;margin-top:12px}.progressline>div{height:100%;background:#218c81;border-radius:30px;transition:width .12s}.qnav{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:13px}.qnavbutton{width:29px;height:29px;padding:0;border-radius:7px;border:1px solid #e1e8ef;background:#fff;font-size:11px;color:#66798e;font-weight:700}.qnavbutton.done{background:#eaf8f2;border-color:#afddc9;color:#23745f}.qnavbutton.flagged{border-color:#e5b56c;box-shadow:inset 0 -3px #eab05a}.qnavbutton:hover{border-color:var(--accent);color:var(--accent)}.resultlayout{max-width:1160px;margin:auto;padding:27px 24px 65px}.resulthead{background:var(--navy);padding:28px 32px;color:#fff;border-radius:17px}.resulthead h1{margin:5px 0 10px}.resulthead p{color:#d0dfec}.scores{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:19px}.scoretile{border:1px solid var(--line);background:#fff;border-radius:13px;padding:16px}.scoretile .slabel{font-size:11px;font-weight:800;color:#6f7d90;text-transform:uppercase;letter-spacing:.04em}.scoretile .value{font-size:27px;font-weight:850;letter-spacing:-.035em;line-height:1.3;margin-top:5px;font-variant-numeric:tabular-nums}.scoretile .detail{font-size:11px;color:var(--muted)}.reviewlist{display:grid;gap:14px;margin-top:16px}.reviewcard{border:1px solid var(--line);border-radius:13px;background:#fff;overflow:hidden}.reviewtop{display:flex;gap:10px;justify-content:space-between;align-items:center;background:#f8fafc;border-bottom:1px solid var(--line);padding:12px 18px}.reviewbody{padding:20px 21px}.reviewbody .qprompt{margin-bottom:12px}.answerbox{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:15px 0}.answeritem{border:1px solid var(--line);background:#fafcfe;padding:12px;border-radius:10px;min-height:67px;white-space:pre-wrap;overflow-wrap:anywhere}.answeritem .atitle{font-size:10px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:#708199;margin-bottom:4px}.answeritem strong{font-weight:650}.bilingual{background:#f6f9fc;border-radius:10px;padding:14px 16px;margin-top:13px}.bilingual p{font-size:12px;margin:5px 0 0;line-height:1.7}.rubric{border:1px solid var(--line);border-radius:9px;overflow:hidden;margin:15px 0}.rubric-row{display:grid;grid-template-columns:1fr auto;gap:10px;padding:11px 13px;border-bottom:1px solid var(--line);font-size:12px}.rubric-row:last-child{border:0}.rubric-row:nth-child(even){background:#fbfcfe}.rubric-row .rlabel{font-weight:750}.rubric-row .rdesc{color:var(--muted);font-size:11px;margin-top:4px}.scoremark{font-size:12px;font-weight:800;color:var(--accent);white-space:nowrap}.gradingbox{background:#f6fafc;border:1px solid #dbe8ee;border-radius:12px;padding:18px}.gradingbox textarea{width:100%;height:140px;resize:vertical;white-space:pre;font-family:ui-monospace,'SFMono-Regular',Consolas,monospace;font-size:11px;line-height:1.6;background:white;border:1px solid #d0dee6;border-radius:9px;padding:10px}.footer{padding:19px 0;font-size:11px;color:#7b8999;text-align:center}.toast{position:fixed;bottom:20px;left:50%;transform:translate(-50%,20px);background:var(--navy);color:#fff;border-radius:10px;padding:12px 18px;font-size:12px;opacity:0;transition:all .22s;pointer-events:none;z-index:100;box-shadow:var(--shadow);max-width:min(530px,calc(100vw - 20px));text-align:center}.toast.show{opacity:1;transform:translate(-50%,0)}.helpdetails summary{font-size:13px;font-weight:700;cursor:pointer;color:var(--accent);padding:6px 0}.helpdetails pre{max-height:300px;overflow:auto;padding:12px;background:#f6f8fa;border:1px solid var(--line);border-radius:9px;font-size:11px;white-space:pre-wrap;overflow-wrap:anywhere}.pillsteps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.step{background:#fff;border:1px solid var(--line);border-radius:12px;padding:15px;font-size:12px}.step strong{display:block;margin-bottom:6px}.step span{color:var(--muted)}.hide{display:none!important}code{font-size:.93em;background:#edf2f7;border-radius:4px;padding:1px 4px}@media(max-width:1000px){.examview{grid-template-columns:1fr;height:auto;min-height:0}.exampanel{height:auto;max-height:none}.reader{max-height:420px;overflow:auto}.panelbody{overflow:visible}.exampanel:first-child .panelbody{overflow:auto;max-height:420px}.scores{grid-template-columns:repeat(2,1fr)}.grid2{grid-template-columns:1fr}}@media(max-width:650px){.topinner{padding:10px 14px;align-items:flex-start}.brandsub{display:none}.topright{gap:6px}.topright .btn{padding:7px 9px;min-height:36px;font-size:11px}.container{padding:18px 12px 50px}.hero{padding:27px 22px}.surface{padding:18px}.kpis{gap:8px}.kpi{min-width:90px;flex:1}.examview{padding:10px 9px}.reader{padding:22px 19px}.panelhead{padding:12px 14px}.questioncontent{padding:14px 13px 25px}.qcard{padding:14px}.timer{font-size:15px;padding:6px 9px}.resultlayout{padding:16px 10px 42px}.resulthead{padding:23px 18px}.scores{gap:8px}.scoretile{padding:12px}.scoretile .value{font-size:22px}.answerbox{grid-template-columns:1fr}.pillsteps{grid-template-columns:1fr}.resulthead h1{font-size:26px}.topbar .chip{display:none}}@media print{.topbar,.btn,.footer,.gradingbox,.toast{display:none!important}.resultlayout{max-width:none}.reviewcard,.scoretile{break-inside:avoid}.reviewbody{padding:10px}}.compact-home h1{font-size:26px;letter-spacing:-.5px;line-height:1.2;margin:0 0 6px}.compact-home p{margin:0}.compact-stats{display:flex;gap:9px;flex-wrap:wrap;margin-top:15px}.compact-stats span{font-size:13px;padding:6px 9px;border:1px solid var(--line);border-radius:9px;background:#f8fbfd}.source-review{margin-top:25px}.source-review details{margin:12px 0;border:1px solid var(--line);border-radius:12px;background:white;overflow:hidden}.source-review summary{cursor:pointer;padding:16px 18px;font-weight:700;background:#f3f7fa}.source-review .para-pair{border-top:1px solid #e8eef4;padding:15px 19px}.source-review .para-pair p{margin:7px 0;line-height:1.8;font-size:14px}.source-review .para-pair .zh{color:#536981}.langflag{font-size:11px;color:#607489;font-weight:700;letter-spacing:.5px}.review-zh{margin:6px 0 12px;color:#536981;font-size:14px;line-height:1.7}.option-review{margin:9px 0 12px;border:1px solid #e7edf2;border-radius:9px;padding:9px 12px}.option-review summary{cursor:pointer;font-weight:600;font-size:13px}.option-review .optionline{font-size:13px;margin:8px 0;line-height:1.65}.bilingual-answer{margin:7px 0;color:#4b6178;font-size:14px;line-height:1.8}.note-compact{font-size:12px;color:var(--muted);line-height:1.6;margin-top:12px}.card-title{font-size:19px}.utility-actions{display:flex;gap:9px;flex-wrap:wrap}@media (max-width:680px){.compact-home h1{font-size:23px}.source-review .para-pair{padding:12px}.source-review summary{padding:12px}}
+
+.qualitynotice{margin-top:14px;border:1px solid #f0dcba;background:#fffaf1;border-radius:10px;padding:11px 13px}.qualitynotice summary{font-size:12px;color:#865a21;font-weight:750;cursor:pointer}.qualitynotice p{margin-top:7px}.qualitylist{max-height:260px;overflow:auto;font-size:12px;color:#694c28;margin-top:7px;line-height:1.85}.repair-page{max-width:1130px}.repair-page .surface{margin-bottom:16px}.repair-issues{border:1px solid #e3e9f0;border-radius:10px;margin:10px 0;overflow:hidden}.repair-issues summary{cursor:pointer;padding:9px 12px;background:#f5f8fb;font-weight:700;font-size:12px}.repair-issues.error{border-color:#efd2d2}.repair-issues.error summary{background:#fff0f0;color:#a73535}.repair-issues.warning{border-color:#f0dfbe}.repair-issues.warning summary{background:#fff8ed;color:#906327}.repair-issues.fixed summary{background:#eef7f4;color:#217464}.repair-issue-body{padding:10px 13px;max-height:300px;overflow:auto;line-height:1.85;color:#536477;font-size:12px}.repair-questions{display:grid;gap:10px}.repair-question{border:1px solid #dae3ed;border-radius:12px;padding:13px 15px;background:#fcfdfe}.repair-qheading{display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin-bottom:10px}.repair-score-grid{display:flex;gap:13px;align-items:end;flex-wrap:wrap}.repair-score-grid>label{display:grid;gap:4px;font-size:12px;font-weight:650;color:#4a5b71}.repair-scorehint{font-size:11px;color:#78869a;flex:1;min-width:190px}.repair-num{border:1px solid #cbd8e4;border-radius:7px;padding:7px 9px;width:100px;max-width:100%;color:#19324b;background:#fff;font-variant-numeric:tabular-nums}.repair-num[readonly]{background:#f0f4f7;color:#687c8f;cursor:not-allowed}.rubric-editor{margin-top:12px;border-top:1px dashed #dae5ef;padding-top:8px}.rubric-editor>summary{cursor:pointer;color:#155f89;font-weight:700;font-size:12px}.rubric-editor-inner{padding:11px 0 0;display:grid;gap:10px}.rubric-edit-row{padding:12px;background:#f4f8fb;border:1px solid #e1e9f0;border-radius:9px}.rubric-edit-head{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.rubric-edit-head select{border:1px solid #cbd8e4;border-radius:7px;background:#fff;padding:7px;font-size:12px}.rubric-edit-head label{display:flex;align-items:center;gap:7px}.rubric-edit-text{display:grid;gap:5px;margin-top:9px;font-weight:600;color:#50617a}.rubric-edit-text input,.rubric-edit-text textarea{width:100%;border:1px solid #cbd8e4;border-radius:7px;padding:7px 9px;font-size:12px;color:#243e58}.rubric-edit-row details{margin-top:10px}.rubric-edit-row details summary{cursor:pointer}.repair-jsonarea{width:100%;height:290px;border:1px solid #cbd8e4;border-radius:9px;resize:vertical;padding:10px;font:11px/1.6 ui-monospace,Consolas,monospace;background:#fafcfd}.repair-page .compact-stats span{font-size:12px}@media(max-width:650px){.repair-question{padding:12px}.repair-score-grid{gap:8px}.repair-num{width:83px}.repair-scorehint{min-width:100%;}.repair-page .surface{padding:16px}}
+
+.repair-issues.original summary{background:#eef4fb;color:#345f89}
+
 </style>
 </head>
 <body>
@@ -48,16 +53,214 @@ function newAttempt(){let b=bank();const now=Date.now();attempts[selected]={exam
 function resumeOrStart(){const a=attempt();if(a&&!a.submittedAt){ensureAttempt();if(attempt()?.submittedAt)renderResults();else renderExam();return}if(a&&a.submittedAt){if(!confirm('这套题已经提交。重新开始会清除该题库当前答卷与外部评分，确定重新考试吗？'))return}newAttempt()}
 function finishExam(reason='manual',go=true){const a=attempt();if(!a||a.submittedAt)return;const now=Date.now();a.submittedAt=reason==='timeout'?Math.min(now,a.deadlineAt):now;a.submitReason=reason;persist();if(go)renderResults()}
 function submit(){const a=attempt();if(!a||a.submittedAt)return;ensureAttempt();if(attempt().submittedAt){renderResults();return}const b=bank(),missing=b.questions.filter(q=>!isAnswered(q,a.answers[q.id]));const msg=missing.length?`有 ${missing.length} 道题尚未作答。交卷后无法修改，确定提交？`:'确定提前交卷？提交后不能修改答案。';if(confirm(msg))finishExam('manual')}
-function setBank(b){const exists=bankById(b.exam.id);if(exists){if(!confirm('已有相同 ID 的题库。覆盖将清除其当前答卷，确定覆盖吗？'))return;delete attempts[b.exam.id];banks=banks.filter(x=>x.exam.id!==b.exam.id)}banks.push(b);saveStorage(BANKS_KEY,banks);persist();setSelected(b.exam.id);showToast(`已导入：${b.exam.title}（${b.questions.length} 题）`)}
-function validateBank(b){const fail=m=>{throw new Error(m)};if(!b||typeof b!=='object'||b.schemaVersion!=='1.0')fail('schemaVersion 必须为 1.0');if(!b.exam||typeof b.exam.id!=='string'||!b.exam.id||!b.exam.title)fail('exam.id 或 exam.title 缺失');if(!Number.isInteger(b.exam.durationMinutes)||b.exam.durationMinutes<1||b.exam.durationMinutes>240)fail('考试时长须为 1–240 分钟整数');if(!Array.isArray(b.passages)||b.passages.length<1)fail('至少需要一篇阅读');const pids=new Set();for(const p of b.passages){if(!p.id||pids.has(p.id)||!p.title||!Array.isArray(p.paragraphs)||!p.paragraphs.length||p.paragraphs.some(x=>typeof x!=='string'))fail('阅读段落格式错误或阅读 ID 重复');if(p.paragraphsZh&&(!Array.isArray(p.paragraphsZh)||p.paragraphsZh.length!==p.paragraphs.length||p.paragraphsZh.some(x=>typeof x!=='string')))fail(`${p.id} 中文段落必须与英文段落一一对应`);pids.add(p.id)}if(!Array.isArray(b.questions)||!b.questions.length||b.questions.length>100)fail('题目数量须为 1–100');const qids=new Set();let points=0,english=0,professional=0,auto=0,short=0;for(const q of b.questions){if(!q.id||qids.has(q.id)||typeof q.prompt!=='string'||!q.prompt||!['single_choice','tfng','gap_fill','short_answer'].includes(q.type))fail(`题目 ID 或类型不正确：${q.id||'未知'}`);qids.add(q.id);if(!Array.isArray(q.passageIds)||!q.passageIds.length||q.passageIds.some(id=>!pids.has(id)))fail(`${q.id} 关联阅读 ID 错误`);for(const v of ['points','englishPoints','professionalPoints'])if(typeof q[v]!=='number'||!Number.isFinite(q[v])||q[v]<0)fail(`${q.id} 的分值应为非负数`);if(q.points<=0||Math.abs(q.points-q.englishPoints-q.professionalPoints)>1e-7)fail(`${q.id} 分值之和不一致`);if(!q.explanation||typeof q.explanation.en!=='string'||typeof q.explanation.zh!=='string')fail(`${q.id} 缺少双语解析`);if(q.promptZh!==undefined&&typeof q.promptZh!=='string')fail(`${q.id} promptZh 应为中文字符串`);if(q.type==='single_choice'){if(!Array.isArray(q.options)||q.options.length<2||q.options.some(o=>!o.id||typeof o.text!=='string')||!q.options.some(o=>o.id===q.answer))fail(`${q.id} 单选选项/答案错误`)}if(q.type==='tfng'&&!['TRUE','FALSE','NOT GIVEN'].includes(q.answer))fail(`${q.id} TFNG 答案错误`);if(q.type==='gap_fill'){if(!Number.isInteger(q.maxWords)||q.maxWords<1||!Array.isArray(q.acceptedAnswers)||!q.acceptedAnswers.length||q.acceptedAnswers.some(x=>typeof x!=='string'||!x.trim()||countWords(x)>q.maxWords))fail(`${q.id} 填空必须设置 maxWords 和 acceptedAnswers`)}if(q.type==='short_answer'){if(!Array.isArray(q.rubric)||!q.rubric.length||typeof q.modelAnswer!=='string')fail(`${q.id} 缺少主观评分细则/参考答案`);let rp=0,re=0,rr=0;const rids=new Set();for(const r of q.rubric){if(!r.id||rids.has(r.id)||!['english','professional'].includes(r.dimension)||!Number.isFinite(r.maxPoints)||r.maxPoints<=0||!r.description||typeof r.description.en!=='string'||typeof r.description.zh!=='string')fail(`${q.id} rubric 格式错误`);rids.add(r.id);rp+=r.maxPoints;if(r.dimension==='english')re+=r.maxPoints;else rr+=r.maxPoints}if(Math.abs(rp-q.points)>1e-7||Math.abs(re-q.englishPoints)>1e-7||Math.abs(rr-q.professionalPoints)>1e-7)fail(`${q.id} 评分细则与题目分值不符`);short+=q.points}else auto+=q.points;points+=q.points;english+=q.englishPoints;professional+=q.professionalPoints}const score=b.exam.scoring;if(!score||Math.abs(score.totalPoints-points)>1e-7||Math.abs(score.englishPoints-english)>1e-7||Math.abs(score.professionalPoints-professional)>1e-7||Math.abs(score.objectivePoints-auto)>1e-7||Math.abs(score.shortAnswerPoints-short)>1e-7)fail('exam.scoring 与逐题分值不一致');return true}
-async function importFile(file){if(!file)return;if(!file.name.toLowerCase().endsWith('.json')){showToast('请选择 .json 文件。');return}try{const text=await file.text(),b=JSON.parse(text);validateBank(b);setBank(b)}catch(e){showToast('导入失败：'+e.message)}}
+function setBank(b){if(b.exam.id===BUILTIN.exam.id){showToast('不能覆盖内置题库 ID，请更改 exam.id');return false}const exists=bankById(b.exam.id);if(exists){if(!confirm('已有相同 ID 的题库。覆盖将清除其当前答卷，确定覆盖吗？'))return false;delete attempts[b.exam.id];banks=banks.filter(x=>x.exam.id!==b.exam.id)}banks.push(b);saveStorage(BANKS_KEY,banks);persist();setSelected(b.exam.id);showToast(`已导入：${b.exam.title}（${b.questions.length} 题）`);return true}
+// Imports use two stages: exact validation, then deterministic repair + explicit user review.
+let pendingImport=null;
+const SCORE_EPS=1e-6;
+const isNum=x=>typeof x==='number'&&Number.isFinite(x)&&x>=0;
+const positiveNum=x=>isNum(x)&&x>0;
+const score2=x=>Math.round((x+Number.EPSILON)*100)/100;
+const sumValues=arr=>score2(arr.reduce((s,x)=>s+(Number(x)||0),0));
+const near=(a,b)=>typeof a==='number'&&typeof b==='number'&&Number.isFinite(a)&&Number.isFinite(b)&&Math.abs(a-b)<SCORE_EPS;
+const canText=x=>typeof x==='string'&&!!x.trim();
+function bilingualWarnings(b){
+ const warnings=[];
+ if(!b||typeof b!=='object')return warnings;
+ for(const p of Array.isArray(b.passages)?b.passages:[]){if(!p||typeof p!=='object')continue;
+  if(!canText(p.titleZh))warnings.push(`${p.id||'阅读'}：中文标题缺失`);
+  const en=Array.isArray(p.paragraphs)?p.paragraphs:[],zh=Array.isArray(p.paragraphsZh)?p.paragraphsZh:[];
+  if(zh.length!==en.length)warnings.push(`${p.id||'阅读'}：英文 ${en.length} 段，中文 ${zh.length} 段（不阻断导入）`);
+  en.forEach((_,i)=>{if(!canText(zh[i]))warnings.push(`${p.id||'阅读'} ¶${i+1}：中文翻译缺失`)});
+ }
+ for(const q of Array.isArray(b.questions)?b.questions:[]){if(!q||typeof q!=='object')continue;const id=q.id||'未知题号';
+  if(!canText(q.promptZh))warnings.push(`${id}：中文题干缺失`);
+  if(!q.explanation||!canText(q.explanation.en))warnings.push(`${id}：英文解析缺失`);
+  if(!q.explanation||!canText(q.explanation.zh))warnings.push(`${id}：中文解析缺失`);
+  if(!canText(q.answerZh))warnings.push(`${id}：中文标准答案/要点缺失`);
+  if(q.type==='single_choice')for(const o of Array.isArray(q.options)?q.options:[])if(!canText(o?.textZh))warnings.push(`${id} · ${o?.id||'?'}：选项中文翻译缺失`);
+  if(q.type==='short_answer'){
+   if(!canText(q.modelAnswerZh))warnings.push(`${id}：中文参考答案缺失`);
+   for(const r of Array.isArray(q.rubric)?q.rubric:[]){if(!r?.description||!canText(r.description.zh))warnings.push(`${id} · ${r?.id||'?'}：Rubric 中文描述缺失`);if(!r?.description||!canText(r.description.en))warnings.push(`${id} · ${r?.id||'?'}：Rubric 英文描述缺失`)}
+  }
+ }
+ return warnings;
+}
+function inspectBank(b){
+ const errors=[], warnings=bilingualWarnings(b);
+ const fail=m=>errors.push(m);
+ if(!b||typeof b!=='object'||Array.isArray(b))return{errors:['JSON 顶层必须为对象'],warnings};
+ if(b.schemaVersion!=='1.0')fail('schemaVersion 必须为 1.0');
+ if(!b.exam||typeof b.exam!=='object'||Array.isArray(b.exam))fail('缺少 exam 对象');
+ else{
+  if(!canText(b.exam.id)||!canText(b.exam.title))fail('exam.id / exam.title 不可缺失');
+  if(!Number.isSafeInteger(b.exam.durationMinutes)||b.exam.durationMinutes<1||b.exam.durationMinutes>10080)fail('考试时长必须是 1–10080 分钟整数');
+ }
+ const pids=new Set();
+ if(!Array.isArray(b.passages)||!b.passages.length)fail('至少需要一篇阅读');
+ else b.passages.forEach((p,i)=>{
+  if(!p||typeof p!=='object'){fail(`阅读 ${i+1} 不是对象`);return}
+  if(!canText(p.id)||pids.has(p.id))fail(`阅读 ${i+1} ID 缺失或重复`);else pids.add(p.id);
+  if(!canText(p.title))fail(`${p.id||'阅读 '+(i+1)}：英文标题缺失`);
+  if(!Array.isArray(p.paragraphs)||!p.paragraphs.length||p.paragraphs.some(s=>!canText(s)))fail(`${p.id||'阅读 '+(i+1)}：英文段落缺失或不合法`);
+ });
+ const qids=new Set();let total=0,eTotal=0,pTotal=0,objTotal=0,shortTotal=0;
+ if(!Array.isArray(b.questions)||!b.questions.length||b.questions.length>2000)fail('题目必须是非空数组，最多支持 2000 题（浏览器性能上限）');
+ else b.questions.forEach((q,i)=>{
+  const loc=`第 ${i+1} 题${q?.id?' '+q.id:''}`;
+  if(!q||typeof q!=='object'||Array.isArray(q)){fail(`${loc}：题目不是对象`);return}
+  if(!canText(q.id)||qids.has(q.id))fail(`${loc}：题目 ID 缺失或重复`);else qids.add(q.id);
+  if(!['single_choice','tfng','gap_fill','short_answer'].includes(q.type))fail(`${loc}：不支持题型 ${String(q.type)}`);
+  if(!canText(q.prompt))fail(`${loc}：英文题干缺失`);
+  if(!Array.isArray(q.passageIds)||!q.passageIds.length||q.passageIds.some(id=>!pids.has(id)))fail(`${loc}：passageIds 无法对应阅读`);
+  for(const k of ['points','englishPoints','professionalPoints'])if(!isNum(q[k]))fail(`${loc}：${k} 必须为有限非负数字`);
+  if(!positiveNum(q.points)||!near(q.points,q.englishPoints+q.professionalPoints))fail(`${loc}：points 必须大于 0 且等于 E + P`);
+  if(q.type==='single_choice'){
+   if(!Array.isArray(q.options)||q.options.length<2||q.options.some(o=>!o||!canText(o.id)||!canText(o.text)))fail(`${loc}：单选至少需要两个有效选项`);
+   else{const ids=q.options.map(o=>o.id);if(new Set(ids).size!==ids.length)fail(`${loc}：单选选项 ID 重复`);if(ids.filter(id=>id===q.answer).length!==1)fail(`${loc}：标准答案不能唯一定位选项`)}
+  }else if(q.type==='tfng'){
+   if(!['TRUE','FALSE','NOT GIVEN'].includes(q.answer))fail(`${loc}：TFNG 答案无效`);
+  }else if(q.type==='gap_fill'){
+   if(!Array.isArray(q.acceptedAnswers)||!q.acceptedAnswers.length||q.acceptedAnswers.some(x=>!canText(x)))fail(`${loc}：填空缺少可接受答案`);
+   if(!Number.isSafeInteger(q.maxWords)||q.maxWords<1)fail(`${loc}：maxWords 必须为正整数`);
+   else if(Array.isArray(q.acceptedAnswers)&&q.acceptedAnswers.some(s=>countWords(s)>q.maxWords))fail(`${loc}：maxWords 小于某个可接受答案的词数`);
+   if(!canText(q.answer)||!Array.isArray(q.acceptedAnswers)||!q.acceptedAnswers.some(x=>normalise(x)===normalise(q.answer)))fail(`${loc}：answer 不在 acceptedAnswers 中`);
+  }else if(q.type==='short_answer'){
+   if(!Array.isArray(q.rubric)||!q.rubric.length)fail(`${loc}：简答题缺少 Rubric`);
+   else{let rp=0,re=0,rr=0;const rids=new Set();q.rubric.forEach((r,j)=>{
+    if(!r||!canText(r.id)||rids.has(r.id))fail(`${loc}：Rubric ${j+1} ID 无效或重复`);else rids.add(r.id);
+    if(!['english','professional'].includes(r?.dimension)||!positiveNum(r?.maxPoints))fail(`${loc}：Rubric ${j+1} 的维度或分值无效`);
+    if(!canText(r?.criterion))warnings.push(`${loc}：Rubric ${j+1} 未命名`);
+    rp+=isNum(r?.maxPoints)?r.maxPoints:0;if(r?.dimension==='english')re+=isNum(r.maxPoints)?r.maxPoints:0;else rr+=isNum(r?.maxPoints)?r.maxPoints:0;
+   });if(!near(rp,q.points)||!near(re,q.englishPoints)||!near(rr,q.professionalPoints))fail(`${loc}：Rubric 小计与题目分数不一致`)}
+   if(!canText(q.modelAnswer))warnings.push(`${loc}：英文参考答案缺失，建议复核评分依据`);
+  }
+  total+=isNum(q.points)?q.points:0;eTotal+=isNum(q.englishPoints)?q.englishPoints:0;pTotal+=isNum(q.professionalPoints)?q.professionalPoints:0;
+  if(q.type==='short_answer')shortTotal+=isNum(q.points)?q.points:0;else objTotal+=isNum(q.points)?q.points:0;
+ });
+ const sc=b.exam?.scoring;
+ if(!sc||typeof sc!=='object')fail('exam.scoring 缺失');
+ else for(const [k,n] of Object.entries({totalPoints:total,englishPoints:eTotal,professionalPoints:pTotal,objectivePoints:objTotal,shortAnswerPoints:shortTotal})){
+  if(!isNum(sc[k])||!near(sc[k],n))fail(`exam.scoring.${k} 与逐题汇总不一致（应为 ${score2(n)}）`);
+ }
+ return{errors,warnings};
+}
+function validateBank(b){const result=inspectBank(b);if(result.errors.length)throw new Error(result.errors[0]+(result.errors.length>1?`（另有 ${result.errors.length-1} 项）`:''));return true}
+function ensureOptionalFields(b){for(const q of b.questions||[]){if(!q||typeof q!=='object')continue;if(!q.explanation||typeof q.explanation!=='object')q.explanation={};for(const lang of ['en','zh'])if(typeof q.explanation[lang]!=='string')q.explanation[lang]='';if(q.type==='short_answer'){if(typeof q.modelAnswer!=='string')q.modelAnswer='';for(const r of q.rubric||[]){if(!r.description||typeof r.description!=='object')r.description={};for(const lang of ['en','zh'])if(typeof r.description[lang]!=='string')r.description[lang]='';if(!canText(r.criterion))r.criterion=r.id||'未命名评分项'}}}}
+function spreadPoints(total,raw){
+ const nums=raw.map(x=>positiveNum(x)?x:0),s=sumValues(nums);if(!positiveNum(total))return raw.map(()=>0);
+ if(!s){const unit=score2(total/raw.length);return raw.map((_,i)=>i===raw.length-1?score2(total-unit*(raw.length-1)):unit)}
+ let consumed=0;return nums.map((v,i)=>{const n=i===nums.length-1?score2(total-consumed):score2(total*v/s);consumed=score2(consumed+n);return n});
+}
+function recalcExamScoring(b){let t=0,e=0,p=0,o=0,s=0;for(const q of b.questions){if(!q||typeof q!=='object')continue;t+=Number(q.points)||0;e+=Number(q.englishPoints)||0;p+=Number(q.professionalPoints)||0;if(q.type==='short_answer')s+=Number(q.points)||0;else o+=Number(q.points)||0}b.exam.scoring={totalPoints:score2(t),englishPoints:score2(e),professionalPoints:score2(p),objectivePoints:score2(o),shortAnswerPoints:score2(s)};}
+function syncRubric(q){for(const r of q.rubric||[]){r.maxPoints=score2(Number(r.maxPoints)||0)}q.englishPoints=sumValues((q.rubric||[]).filter(r=>r.dimension==='english').map(r=>r.maxPoints));q.professionalPoints=sumValues((q.rubric||[]).filter(r=>r.dimension==='professional').map(r=>r.maxPoints));q.points=score2(q.englishPoints+q.professionalPoints)}
+function scaleRubric(q,total){const vals=q.rubric.map(r=>r.maxPoints),parts=spreadPoints(total,vals);q.rubric.forEach((r,i)=>r.maxPoints=parts[i]);syncRubric(q)}
+function repairBank(raw){
+ const b=JSON.parse(JSON.stringify(raw)),fixes=[],note=(path,detail)=>fixes.push(`${path}：${detail}`);
+ if(!b||typeof b!=='object'||Array.isArray(b))return{candidate:b,fixes,errors:['顶层 JSON 不是对象']};
+ if(b.schemaVersion==null){b.schemaVersion='1.0';note('schemaVersion','缺失，设为 1.0')}
+ if(!b.exam||typeof b.exam!=='object')b.exam={};
+ if(!canText(b.exam.id)){b.exam.id='imported-exam-'+Date.now();note('exam.id','缺失，生成唯一导入 ID')}
+ if(b.exam.id===BUILTIN.exam.id){b.exam.id=b.exam.id+'-imported-'+Date.now();note('exam.id','避免覆盖无法修改的内置题库，创建独立 ID')}
+ if(!canText(b.exam.title)){b.exam.title='Imported Exam';note('exam.title','补入占位标题，建议复核')}
+ if(!Number.isSafeInteger(b.exam.durationMinutes)||b.exam.durationMinutes<1||b.exam.durationMinutes>10080){b.exam.durationMinutes=30;note('exam.durationMinutes','无效，采用 30 分钟默认值')}
+ if(!Array.isArray(b.passages))b.passages=[];
+ const pids=new Set();b.passages.forEach((p,i)=>{
+  if(!p||typeof p!=='object')return;
+  if(!canText(p.id)){let id='P'+(i+1);while(pids.has(id))id+='x';p.id=id;note(`阅读 ${i+1}`,'缺少 ID，自动分配 '+id)}
+  if(!canText(p.title)){p.title='Reading '+(i+1);note(p.id,'英文标题缺失，补入占位标题')}
+  pids.add(p.id);
+ });
+ if(!Array.isArray(b.questions))b.questions=[];
+ const qids=new Set();b.questions.forEach((q,i)=>{
+  if(!q||typeof q!=='object'||Array.isArray(q))return;
+  if(!canText(q.id)||qids.has(q.id)){const old=q.id;let n=1,id='Q'+String(i+1).padStart(2,'0');while(qids.has(id))id='Q'+String(i+1).padStart(2,'0')+'_'+(++n);q.id=id;note(`第 ${i+1} 题`,`${old?'重复':'缺失'} ID，设置为 ${id}`)}qids.add(q.id);
+  const label=q.id;
+  if(!['single_choice','tfng','gap_fill','short_answer'].includes(q.type)){
+   const inferred=Array.isArray(q.rubric)||canText(q.modelAnswer)?'short_answer':Array.isArray(q.options)?'single_choice':Array.isArray(q.acceptedAnswers)?'gap_fill':['TRUE','FALSE','NOT GIVEN'].includes(String(q.answer||'').toUpperCase())?'tfng':null;
+   if(inferred){q.type=inferred;note(label,`根据字段推断题型 ${inferred}（需核对）`)}
+  }
+  if((!Array.isArray(q.passageIds)||!q.passageIds.length)&&b.passages.length===1){q.passageIds=[b.passages[0].id];note(label,'单篇阅读，自动补全 passageIds')}
+  if(!q.explanation||typeof q.explanation!=='object'){q.explanation={en:'',zh:''};note(label,'缺少解析对象，仅补空字段（双语缺失仍会警告）')}
+  else for(const lang of ['en','zh'])if(typeof q.explanation[lang]!=='string')q.explanation[lang]='';
+  if(q.type==='tfng'&&typeof q.answer==='string'){
+   const v=q.answer.toUpperCase().trim().replace(/\s+/g,' ');if(['TRUE','FALSE','NOT GIVEN'].includes(v)&&v!==q.answer){q.answer=v;note(label,'标准化 TFNG 答案大小写与空格')}
+  }
+  if(q.type==='gap_fill'){
+   if((!Array.isArray(q.acceptedAnswers)||!q.acceptedAnswers.length)&&canText(q.answer)){q.acceptedAnswers=[q.answer];note(label,'从 answer 补全 acceptedAnswers')}
+   if(Array.isArray(q.acceptedAnswers)&&q.acceptedAnswers.length){
+    q.acceptedAnswers=q.acceptedAnswers.filter(canText);
+    if(!canText(q.answer)&&q.acceptedAnswers.length){q.answer=q.acceptedAnswers[0];note(label,'从 acceptedAnswers 补全 answer')}
+    if(canText(q.answer)&&!q.acceptedAnswers.some(x=>normalise(x)===normalise(q.answer))){q.acceptedAnswers.push(q.answer);note(label,'将 answer 加入 acceptedAnswers（请核对正确性）')}
+    const need=Math.max(1,...q.acceptedAnswers.map(countWords));if(!Number.isSafeInteger(q.maxWords)||q.maxWords<need){q.maxWords=need;note(label,`将 maxWords 修正为 ${need}`)}
+   }
+  }
+  if(q.type==='short_answer'){
+   if(typeof q.modelAnswer!=='string')q.modelAnswer='';
+   if(!Array.isArray(q.rubric)||!q.rubric.length){
+    const baseline=positiveNum(q.points)?q.points:positiveNum(q.englishPoints+q.professionalPoints)?score2(q.englishPoints+q.professionalPoints):1;
+    const e=isNum(q.englishPoints)&&positiveNum(q.englishPoints)?q.englishPoints:0,p=isNum(q.professionalPoints)&&positiveNum(q.professionalPoints)?q.professionalPoints:0;
+    const parts=e+p>0?spreadPoints(baseline,[e,p]):[0,baseline];q.rubric=[];
+    if(positiveNum(parts[0]))q.rubric.push({id:'R'+(i+1)+'_E',criterion:'English criteria — review required',description:{en:'Define the English-language criterion before grading.',zh:'评分前请补充英语评分标准。'},dimension:'english',maxPoints:parts[0]});
+    if(positiveNum(parts[1]))q.rubric.push({id:'R'+(i+1)+'_P',criterion:'Subject criteria — review required',description:{en:'Define the discipline criterion before grading.',zh:'评分前请补充专业评分标准。'},dimension:'professional',maxPoints:parts[1]});
+    note(label,'原 Rubric 不可用，生成占位评分项；必须人工检查评分标准的学科含义');
+   }else{
+    const ids=new Set();q.rubric.forEach((r,j)=>{
+     if(!r||typeof r!=='object')q.rubric[j]=r={};
+     if(!canText(r.id)||ids.has(r.id)){let id=`R${i+1}_${j+1}`;while(ids.has(id))id+='x';r.id=id;note(label,`Rubric ${j+1} ID 已补全或去重`)}ids.add(r.id);
+     if(!['english','professional'].includes(r.dimension)){r.dimension='professional';note(label,`Rubric ${j+1} 维度无效，暂设为 professional`)}
+     if(!canText(r.criterion))r.criterion=r.id+' (review required)';
+     if(!r.description||typeof r.description!=='object')r.description={};
+     for(const lang of ['en','zh'])if(typeof r.description[lang]!=='string')r.description[lang]='';
+    });
+    const pts=positiveNum(q.points)?q.points:positiveNum(q.englishPoints+q.professionalPoints)?score2(q.englishPoints+q.professionalPoints):sumValues(q.rubric.map(r=>r.maxPoints));
+    let rawCaps=q.rubric.map(r=>positiveNum(r.maxPoints)?r.maxPoints:0);
+    if(!rawCaps.some(positiveNum)){rawCaps=q.rubric.map(()=>1);note(label,'Rubric 缺少有效分值，先均分建议满分')}
+    const target=positiveNum(pts)?pts:sumValues(rawCaps);
+    if(!near(sumValues(rawCaps),target)||q.rubric.some(r=>!positiveNum(r.maxPoints))){const redistributed=spreadPoints(target,rawCaps);q.rubric.forEach((r,j)=>r.maxPoints=redistributed[j]);note(label,`Rubric 分值自动调整到 ${target}（需审阅）`)}
+   }
+   // Never silently discard a rubric criterion. Zero-point rows remain for human correction.
+   if(q.rubric.some(r=>!positiveNum(r.maxPoints)))note(label,'存在 0 分 Rubric 条目；保留原条目并要求人工修正');
+   syncRubric(q);if(!positiveNum(q.points))note(label,'Rubric 仍缺少正分值，需要人工补分');
+  }else{
+   const e=isNum(q.englishPoints)?q.englishPoints:null,p=isNum(q.professionalPoints)?q.professionalPoints:null;
+   let pts=positiveNum(q.points)?q.points:(e!==null&&p!==null&&e+p>0?score2(e+p):e&&e>0?e:p&&p>0?p:1);
+   pts=score2(pts);if(!near(q.points,pts))note(label,`points 自动设为 ${pts}`);
+   if(e!==null&&p!==null&&near(e+p,pts)){q.englishPoints=e;q.professionalPoints=p}
+   else if(e!==null&&p===null&&e<=pts){q.englishPoints=score2(e);q.professionalPoints=score2(pts-q.englishPoints);note(label,'按已知英语分值补全专业分值')}
+   else if(p!==null&&e===null&&p<=pts){q.professionalPoints=score2(p);q.englishPoints=score2(pts-q.professionalPoints);note(label,'按已知专业分值补全英语分值')}
+   else if(e!==null&&p!==null&&e+p>0){[q.englishPoints,q.professionalPoints]=spreadPoints(pts,[e,p]);note(label,'按既有英语/专业比例调整维度分值')}
+   else if(q.competency==='english'){q.englishPoints=pts;q.professionalPoints=0;note(label,'根据 competency=english 暂定全分英语')}
+   else if(q.competency==='professional'){q.englishPoints=0;q.professionalPoints=pts;note(label,'根据 competency=professional 暂定全分专业')}
+   else{q.englishPoints=score2(pts/2);q.professionalPoints=score2(pts-q.englishPoints);note(label,'无法确定维度，暂按 E/P 各半，需审阅')}
+   q.points=pts;
+  }
+ });
+ const previousScoring=b.exam.scoring&&typeof b.exam.scoring==='object'?{...b.exam.scoring}:{};
+ if(!b.exam.scoring||typeof b.exam.scoring!=='object')note('exam.scoring','缺少汇总，自动创建');
+ if(b.questions.every(q=>q&&positiveNum(q.points)&&isNum(q.englishPoints)&&isNum(q.professionalPoints))){
+  recalcExamScoring(b);for(const [key,value] of Object.entries(b.exam.scoring))if(!near(previousScoring[key],value))note('exam.scoring.'+key,`${String(previousScoring[key]??'缺失')} → ${value}（按全部题目计算）`);
+ }
+ ensureOptionalFields(b);
+ return{candidate:b,fixes,errors:inspectBank(b).errors};
+}
+
+async function importFile(file){
+ if(!file)return;if(!file.name.toLowerCase().endsWith('.json')){showToast('请选择 .json 文件。');return}
+ let raw;try{raw=JSON.parse(await file.text())}catch(e){showToast('JSON 解析失败：'+e.message);return}
+ const initial=inspectBank(raw);
+ if(!initial.errors.length){ensureOptionalFields(raw);if(setBank(raw)){const warnings=inspectBank(raw).warnings;showToast(warnings.length?`导入成功；有 ${warnings.length} 项内容提醒（首页可查看）`:'题库校验通过，已直接导入')}return}
+ const repaired=repairBank(raw);
+ pendingImport={candidate:repaired.candidate,originalName:file.name,initialErrors:initial.errors,fixes:[`原始数据校验失败：发现 ${initial.errors.length} 项结构/分值问题；已进入本地修复与人工确认`,...repaired.fixes]};
+ renderRepair();
+}
+
 function exportFile(data,name,type='application/json'){const blob=new Blob([typeof data==='string'?data:JSON.stringify(data,null,2)],{type:type+';charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500)}
 async function copyText(s){try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(s);showToast('已复制到剪贴板');return}const ta=document.createElement('textarea');ta.value=s;ta.style.position='fixed';ta.style.top='-9999px';document.body.appendChild(ta);ta.select();const ok=document.execCommand('copy');ta.remove();if(ok){showToast('已复制到剪贴板');return}throw Error('Copy blocked')}catch(e){showToast('浏览器未允许复制。可在文本框中全选复制，或使用导出文件。')}}
 function promptForLLM(){return `你是一名「学术英语 + 学科专业」命题专家。请根据我提供的新素材生成一份符合要求的 UTF-8 纯 JSON 题库。不要输出 Markdown 围栏或其他解释。
 
 【考试设计】
 - 30 分钟，12 道题：9 道客观题 + 3 道英文简答题；两篇学术化英文阅读，共 800–1000 个英文词，阅读长度应适合限时作答。
-- 总分 100，英语能力 40 分、学科能力 60 分；客观题合计 60 分，简答合计 40 分。每道题包含 points、englishPoints 和 professionalPoints，并保证三个汇总准确相等。简答 rubric 各项分数的维度汇总也必须一致。
+- 分值规则：总分目标 100，英语能力 40、专业能力 60；客观题 60、简答题 40。每题包含 points、englishPoints、professionalPoints，且 points = englishPoints + professionalPoints；简答 rubric 的 maxPoints 按 dimension 累加必须与该题 E/P 分值一致，exam.scoring 为逐题动态求和。若出现分配误差，网页会在导入时计算并供人工审阅。
 - 英语题考释义、指代、论证逻辑、证据定位、概括；专业题考概念、机制、方法评价、适用条件、实践应用及跨文本比较。
 - 删去素材中的口头语、记忆技巧、重复、玩笑和无依据数据；保留定义、因果推理、比较、条件和局限。遇到不确定或疑似错误的专业内容，跳过该点，不要编造或擅自补全。
 - 每篇英文正文用学术英语重写，首次出现的高难术语提供上下文线索。图表如有使用，需转成可在正文定位的文字描述。
@@ -68,7 +271,7 @@ function promptForLLM(){return `你是一名「学术英语 + 学科专业」命
 2. questions 每题必须有英文 prompt、中文 promptZh；客观题必须有标准答案字段 answer 与中文答案解释 answerZh；所有题都有 explanation:{en,zh}、evidence（例如 P1 ¶2）。
 3. 单选每个选项提供 text（英文）和 textZh（中文），唯一正确；TFNG 的 FALSE 必须与原文直接相反，NOT GIVEN 是原文无支持亦无反证；填空题提供 maxWords（字数上限）及 acceptedAnswers（可接受英文答案），答案不得超字数。
 4. 简答题必须额外提供 modelAnswer（英文参考答案）、modelAnswerZh（中文译文）、answerZh（中文要点）、suggestedWords:{min,max} 和 rubric 数组。rubric 的每项包含 id、criterion、description:{en,zh}、maxPoints、dimension (english 或 professional)。同义且科学上等价的回答可按条目评分。
-5. 逐题明示分值；100 分总分、40/60 维度、60/40 客观主观必须精确一致。所有 ID 唯一；题目 passageIds 要对应已定义文章。
+5. 所有 ID 唯一；题目 passageIds 要对应已定义文章。分值请按上述唯一的「分值规则」生成，不要重复定义其他分配规则。
 
 【JSON schemaVersion=1.0 必须兼容的结构】
 {
@@ -77,11 +280,88 @@ function promptForLLM(){return `你是一名「学术英语 + 学科专业」命
  "passages":[{"id":"P1","title":"English heading","titleZh":"中文标题","topic":"...","paragraphs":["English paragraph 1", "English paragraph 2"],"paragraphsZh":["中文第1段","中文第2段"]}],
  "questions":[{"id":"Q01","passageIds":["P1"],"topic":"...","competency":"english","type":"single_choice","prompt":"Question in English?","promptZh":"中文题干？","points":7,"englishPoints":7,"professionalPoints":0,"options":[{"id":"A","text":"English option","textZh":"中文选项"},{"id":"B","text":"Other option","textZh":"其他选项"}],"answer":"A","answerZh":"中文正确答案说明","evidence":"P1 ¶1","explanation":{"en":"Reason in English","zh":"中文解析"}}]
 }
-可选题型仅 single_choice、tfng、gap_fill、short_answer；tfng 使用 TRUE/FALSE/NOT GIVEN，gap_fill 使用 maxWords 和 acceptedAnswers；short_answer 使用 modelAnswer、modelAnswerZh、suggestedWords 和 rubric。上方 JSON 只是字段示范，不代表完整题量：实际输出必须包含两篇文章、12题及三道简答题，并完成所有校验。
-
-【请在此粘贴素材】
+可选题型仅 single_choice、tfng、gap_fill、short_answer；tfng 使用 TRUE/FALSE/NOT GIVEN，gap_fill 使用 maxWords 和 acceptedAnswers；short_answer 使用 modelAnswer、modelAnswerZh、suggestedWords 和 rubric。上方 JSON 只是字段示范，不代表完整题量：实际输出必须包含两篇文章、12题及三道简答题，并在输出前检查题目与答案结构。
 `;}
-function renderHome(){currentScreen='home';const b=bank(),a=attempt(),objs=b.questions.filter(objective).length,shorts=b.questions.length-objs;app.innerHTML=header(`<span class="chip blue">本地离线</span>`)+`<main class="container"><section class="surface compact-home"><div class="sectionhead" style="margin:0"><div><h1>学术测试</h1><p class="muted small">选择题库、限时作答、查看解析，或导入其他学科的 JSON 题库。</p></div><span class="chip ${a?.submittedAt?'green':a?'amber':'blue'}">${esc(currentStatus())}</span></div><div class="compact-stats"><span><strong>${esc(b.exam.durationMinutes)} 分钟</strong></span><span>${b.questions.length} 题（${objs} 客观 + ${shorts} 简答）</span><span>${readingWords(b)} 英文词</span><span>英语 ${b.exam.scoring.englishPoints} / 学科 ${b.exam.scoring.professionalPoints} 分</span></div></section><div style="height:15px"></div><div class="grid2"><div class="stack"><section class="surface"><div class="sectionhead"><h2 class="card-title">当前考试</h2></div><h3>${esc(b.exam.title)}</h3><p class="small muted" style="margin:7px 0 12px">${esc(b.exam.subtitle||b.exam.discipline||'')}</p><div class="buttonrow"><button class="btn primary" id="start">${a&&!a.submittedAt?'继续作答':a?.submittedAt?'重新考试':`开始 ${b.exam.durationMinutes} 分钟考试`}</button>${a?.submittedAt?'<button class="btn" id="viewresult">查看成绩与双语解析</button>':''}</div>${a&&!a.submittedAt?`<p class="small muted" style="margin-top:10px">开始时间：${fmtDate(a.startedAt)}；离开页面不会暂停倒计时。</p>`:''}<div class="buttonrow" style="margin-top:13px"><button class="btn minor ghost" id="downloadbank">下载当前题库 JSON</button><button class="btn minor ghost" id="copybank">复制当前题库 JSON</button></div></section><section class="surface"><h2 class="card-title">题库管理</h2><div class="banklist" id="banklist"></div><div class="rule"></div><div class="filedrop" id="dropzone" role="button" tabindex="0" aria-label="选择 JSON 题库文件"><strong>点击选择或拖入 JSON 文件</strong><p class="small muted">支持其他学科；导入时检查题型、答案、分值和 Rubric。</p></div><input type="file" id="importfile" accept=".json,application/json" class="hide"></section></div><div class="stack"><section class="surface"><div class="sectionhead"><h2 class="card-title">生成新题库的提示词</h2><span class="chip">可复制</span></div><p class="small muted">将提示词复制给 LLM，再附上新素材。模板要求中文译文、双语答案和评分细则，不限制学科。</p><textarea class="promptbox" id="promptbox" readonly aria-label="供 LLM 生成题库的 JSON 提示词">${esc(promptForLLM())}</textarea><div class="buttonrow" style="margin-top:12px"><button class="btn dark" id="copyprompt">一键复制命题提示词</button><button class="btn minor" id="downloadprompt">下载提示词</button></div></section><section class="surface"><h2 class="card-title">使用说明</h2><p class="small muted">客观题交卷后自动判分；简答题可复制答卷与中英双语参考材料，由外部 LLM 按 Rubric 评分。成绩和作答进度保存在当前浏览器本地。</p><p class="note-compact">考试中已拦截 Ctrl/⌘+F、Ctrl/⌘+G 与 F3 页面查找快捷键；复制与粘贴保持可用。浏览器菜单发起的原生查找无法由网页完全禁止。本工具不属于服务器端防作弊系统。</p></section></div></div></main>`;
+function importQualityHTML(b){
+ const w=bilingualWarnings(b);
+ const other=inspectBank(b).warnings.filter(x=>!w.includes(x));
+ if(!w.length&&!other.length)return '';
+ return `<details class="qualitynotice"><summary>题库内容提示 · ${w.length} 项双语缺失${other.length?' · '+other.length+' 项评分内容提醒':''}（不影响考试）</summary><p class="small muted">这些是内容完整性提醒，不属于导入错误。工具不会调用 LLM 或伪造缺失的翻译。</p><div class="qualitylist">${[...w,...other].map(s=>`<div>· ${esc(s)}</div>`).join('')}</div></details>`;
+}
+function importProblemHTML(items,title,kind,limit=10000){if(!items.length)return '';
+ return `<details class="repair-issues ${kind}" open><summary>${esc(title)} · ${items.length} 项</summary><div class="repair-issue-body">${items.slice(0,limit).map((s,i)=>`<div>${i+1}. ${esc(s)}</div>`).join('')}${items.length>limit?`<div>其余 ${items.length-limit} 项未展开</div>`:''}</div></details>`}
+function repairQuestionHTML(q,i){
+ if(!q||typeof q!=='object')return `<div class="repair-question"><div><strong>#${i+1}</strong> · 题目结构损坏，需在高级 JSON 编辑中修复</div></div>`;
+ const isShort=q.type==='short_answer';
+ const meta=`<span class="chip">${esc(q.type||'未识别类型')}</span><span class="muted small">阅读: ${esc(Array.isArray(q.passageIds)?q.passageIds.join(', '):'—')} · 能力: ${esc(q.competency||'—')}</span>`;
+ const inp=(field,value,disabled=false)=>`<input aria-label="第 ${i+1} 题 ${field}" class="repair-num" type="number" min="0" step="0.01" data-score="${field}" data-qindex="${i}" value="${isNum(value)?value:''}" ${disabled?'readonly title="简答题维度分数由 Rubric 自动汇总"':''}>`;
+ let rubric='';if(isShort){rubric=`<details class="rubric-editor"><summary>编辑 Rubric · ${(q.rubric||[]).length} 项（题目 E / P 分值自动按 Rubric 汇总）</summary><div class="rubric-editor-inner">${(q.rubric||[]).map((r,j)=>`<div class="rubric-edit-row"><div class="rubric-edit-head"><span class="small muted">${esc(r.id||'Rubric '+(j+1))}</span><select aria-label="Rubric ${j+1} 评分维度" data-rfield="dimension" data-qindex="${i}" data-rindex="${j}"><option value="professional" ${r.dimension==='professional'?'selected':''}>专业 P</option><option value="english" ${r.dimension==='english'?'selected':''}>英语 E</option></select><label class="small">分值 <input aria-label="Rubric ${j+1} 分值" type="number" class="repair-num" min="0.01" step="0.01" data-rfield="maxPoints" data-qindex="${i}" data-rindex="${j}" value="${isNum(r.maxPoints)?r.maxPoints:''}"></label><button class="btn minor warn" type="button" data-removerubric="${i}:${j}" title="删除本评分项">删除项</button></div><label class="small rubric-edit-text">评分项标题 <input type="text" data-rfield="criterion" data-qindex="${i}" data-rindex="${j}" value="${esc(r.criterion||'')}"></label><details><summary class="small muted">评分说明（可选编辑）</summary><label class="small rubric-edit-text">英文说明<textarea rows="2" data-rfield="description.en" data-qindex="${i}" data-rindex="${j}">${esc(r.description?.en||'')}</textarea></label><label class="small rubric-edit-text">中文说明<textarea rows="2" data-rfield="description.zh" data-qindex="${i}" data-rindex="${j}">${esc(r.description?.zh||'')}</textarea></label></details></div>`).join('')}<button class="btn minor" type="button" data-addrubric="${i}">+ 新增评分项</button></div></details>`}
+ return `<div class="repair-question"><div class="repair-qheading"><strong>${i+1}. ${esc(q.id||'（无 ID）')}</strong>${meta}</div><div class="repair-score-grid"><label>总分 points${inp('points',q.points)}</label><label>英语 E${inp('englishPoints',q.englishPoints,isShort)}</label><label>专业 P${inp('professionalPoints',q.professionalPoints,isShort)}</label>${isShort?'<div class="repair-scorehint">总分改变时按现有 Rubric 比例调整；Rubric 调整后重新汇总题目分数。</div>':''}</div>${rubric}</div>`;
+}
+function renderRepair(){
+ if(!pendingImport){renderHome();return}
+ const preserve=currentScreen==='repair';
+ const savedY=preserve?window.scrollY:0;
+ const openQuestions=new Set(),openDetails=new Set();
+ if(preserve){document.querySelectorAll('.repair-question').forEach((row,i)=>{if(row.querySelector('details.rubric-editor')?.open)openQuestions.add(i);row.querySelectorAll('.rubric-edit-row details').forEach((d,j)=>{if(d.open)openDetails.add(i+':'+j)})});document.querySelectorAll('.repair-issues').forEach(d=>{if(d.open)openDetails.add('issue:'+Array.from(d.classList).find(c=>['error','warning','fixed','original'].includes(c)))});if(document.getElementById('advancedjson')?.open)openDetails.add('advanced')}
+ currentScreen='repair';const {candidate:b,originalName,fixes}=pendingImport;
+ const report=inspectBank(b);const rows=Array.isArray(b.questions)?b.questions:[];const sc=b.exam?.scoring||{};
+ const warnings=report.warnings;
+ app.innerHTML=header('<span class="chip amber">导入前人工审阅</span>')+`<main class="container repair-page"><section class="surface"><div class="eyebrow">IMPORT REVIEW · 本地修复</div><h1 style="font-size:25px;margin:5px 0">审阅自动修复结果</h1><p class="small muted">来源文件：${esc(originalName)}。仅展示题目编号、题型、所属阅读、能力维度与分值，不展示题干与答案。<strong>全部 ${rows.length} 道题都会列在下方。</strong> 本步骤不会改动已保存的题库；点击确认后才会导入。</p><div class="compact-stats"><span><strong>${rows.length}</strong> 题</span><span>总分 <strong>${isNum(sc.totalPoints)?fmtNum(sc.totalPoints):'—'}</strong></span><span>英语 <strong>${isNum(sc.englishPoints)?fmtNum(sc.englishPoints):'—'}</strong> / 专业 <strong>${isNum(sc.professionalPoints)?fmtNum(sc.professionalPoints):'—'}</strong></span><span>客观 <strong>${isNum(sc.objectivePoints)?fmtNum(sc.objectivePoints):'—'}</strong> / 简答 <strong>${isNum(sc.shortAnswerPoints)?fmtNum(sc.shortAnswerPoints):'—'}</strong></span></div><div class="buttonrow" style="margin-top:14px"><button class="btn primary" id="confirmrepair" ${report.errors.length?'disabled title="仍有阻断项"':''}>${report.errors.length?'存在阻断项，暂不能导入':'确认分值并导入题库'}</button><button class="btn" id="downloadrepair">下载当前修复版 JSON</button><button class="btn minor" id="cancelrepair">取消导入</button></div>${report.errors.length?'<p class="small" style="color:var(--red);margin-top:8px">阻断项必须先解决；可在底部「高级 JSON 编辑」中修复非分值的结构问题。</p>':''}</section>
+ <section class="surface"><div class="sectionhead"><h2 class="card-title">校验结果与修改记录</h2><span class="chip ${report.errors.length?'red':'green'}">${report.errors.length?'待修复':'结构校验通过'}</span></div>${importProblemHTML(pendingImport.initialErrors||[],'原始数据检测到的问题','original')}${importProblemHTML(report.errors,'尚存阻断问题','error')}${importProblemHTML(fixes,'已执行的自动修复','fixed')}${importProblemHTML(warnings,'内容缺失 / 提醒（不阻断导入）','warning')}<p class="note-compact">自动计算仅调整可由现有数据确定的字段；分值不足时使用明确标记的临时默认值，需人工确认。缺少的翻译不会被自动生成。</p></section>
+ <section class="surface"><div class="sectionhead"><h2 class="card-title">全部题目 · 分值编辑</h2><span class="chip blue">${rows.length} / ${rows.length} 道题</span></div><p class="small muted">客观题：修改总分会按现有 E/P 比例重新分配；修改 E 或 P 会同步更新该题总分。简答题：总分按 Rubric 比例缩放；可展开每题修改 Rubric 分值与维度。无固定题号配分模板，自定义考试按实际分数汇总。</p><div class="repair-questions" id="repair-questions">${rows.map(repairQuestionHTML).join('')}</div></section>
+ <section class="surface"><details id="advancedjson"><summary style="cursor:pointer;font-weight:700">高级 JSON 编辑 · 用于解决无法自动修复的内容结构问题</summary><p class="small muted" style="margin:10px 0">编辑完整 JSON 后点击重新检查。此功能仅适用于无法由程序推断的题干、答案、题型、阅读关联等字段，不需要调用 LLM。重新检查会替换上方的临时修复草稿。</p><textarea id="repairraw" class="repair-jsonarea" spellcheck="false">${esc(JSON.stringify(b,null,2))}</textarea><div class="buttonrow" style="margin-top:10px"><button class="btn" id="applyraw">解析并重新检查 JSON</button></div></details></section></main>`;
+ document.getElementById('confirmrepair').onclick=()=>{const latest=inspectBank(pendingImport.candidate);if(latest.errors.length){renderRepair();showToast('还有 '+latest.errors.length+' 项阻断问题');return}if(setBank(pendingImport.candidate)){pendingImport=null;showToast('题库已导入，双语缺失项可以在首页查看')}};
+ document.getElementById('cancelrepair').onclick=()=>{pendingImport=null;renderHome()};
+ document.getElementById('downloadrepair').onclick=()=>exportFile(b,`${safeId(b.exam?.id||'repaired_exam')}_review.json`);
+ document.querySelectorAll('[data-score]').forEach(el=>el.onchange=()=>editQuestionScore(Number(el.dataset.qindex),el.dataset.score,el.value));
+ document.querySelectorAll('[data-rfield]').forEach(el=>el.onchange=()=>editRubricField(Number(el.dataset.qindex),Number(el.dataset.rindex),el.dataset.rfield,el.value));
+ document.querySelectorAll('[data-addrubric]').forEach(el=>el.onclick=()=>addRubric(Number(el.dataset.addrubric)));
+ document.querySelectorAll('[data-removerubric]').forEach(el=>el.onclick=()=>{const [i,j]=el.dataset.removerubric.split(':').map(Number);removeRubric(i,j)});
+ document.getElementById('applyraw').onclick=()=>{try{const raw=JSON.parse(document.getElementById('repairraw').value);const result=repairBank(raw);pendingImport.candidate=result.candidate;pendingImport.fixes.push('高级编辑：已重新解析与执行确定性修复',...result.fixes);renderRepair();showToast(result.errors.length?`重新检查完毕，尚有 ${result.errors.length} 项阻断问题`:'重新检查通过，可确认导入')}catch(e){showToast('JSON 解析失败：'+e.message)}};
+ if(preserve){
+  document.querySelectorAll('.repair-question').forEach((row,i)=>{const rubric=row.querySelector('details.rubric-editor');if(rubric&&openQuestions.has(i))rubric.open=true;row.querySelectorAll('.rubric-edit-row details').forEach((d,j)=>{if(openDetails.has(i+':'+j))d.open=true})});
+  document.querySelectorAll('.repair-issues').forEach(d=>{const kind=Array.from(d.classList).find(c=>['error','warning','fixed','original'].includes(c));d.open=openDetails.has('issue:'+kind)});
+  if(openDetails.has('advanced'))document.getElementById('advancedjson').open=true;
+  window.scrollTo(0,savedY);
+ }
+}
+function editQuestionScore(index,field,raw){
+ const q=pendingImport?.candidate.questions?.[index],n=Number(raw);
+ if(!q||raw.trim()===''||!Number.isFinite(n)||n<0||(field==='points'&&n<=0)){showToast('请输入有效非负分值，题目总分必须大于 0');renderRepair();return}
+ const v=score2(n);
+ if(q.type==='short_answer'){
+  if(field!=='points'){showToast('简答题 E/P 分值来自 Rubric，请在下方评分细则中调整');renderRepair();return}
+  if(!Array.isArray(q.rubric)||!q.rubric.length){showToast('简答题缺少 Rubric，请先在高级 JSON 编辑中修复');renderRepair();return}
+  scaleRubric(q,v);
+ }else if(field==='points'){
+  const [e,p]=spreadPoints(v,[q.englishPoints,q.professionalPoints]);q.points=v;q.englishPoints=e;q.professionalPoints=p;
+ }else{
+  q[field]=v;q.points=score2(q.englishPoints+q.professionalPoints);
+ }
+ recalcExamScoring(pendingImport.candidate);
+ pendingImport.fixes.push(`人工调整：${q.id} ${field} → ${v}`);renderRepair();
+}
+function editRubricField(qi,ri,field,raw){
+ const q=pendingImport?.candidate.questions?.[qi],r=q?.rubric?.[ri];if(!r)return;
+ if(field==='maxPoints'){
+  const n=Number(raw);if(raw.trim()===''||!Number.isFinite(n)||n<=0){showToast('Rubric 分值必须大于 0');renderRepair();return}r.maxPoints=score2(n);
+ }else if(field==='dimension'){if(!['english','professional'].includes(raw))return;r.dimension=raw}
+ else if(field==='criterion'){r.criterion=raw.trim()||r.id+' (review required)'}
+ else if(field==='description.en')r.description.en=raw;
+ else if(field==='description.zh')r.description.zh=raw;
+ syncRubric(q);recalcExamScoring(pendingImport.candidate);pendingImport.fixes.push(`人工调整：${q.id} / ${r.id} / ${field}`);renderRepair();
+}
+function addRubric(index){const q=pendingImport?.candidate.questions?.[index];if(!q||q.type!=='short_answer')return;
+ let i=q.rubric.length+1,id=`${q.id}_R${i}`;while(q.rubric.some(r=>r.id===id))id=`${q.id}_R${++i}`;
+ q.rubric.push({id,criterion:'New criterion — review required',description:{en:'Define the criterion before grading.',zh:'请在评分前定义标准。'},dimension:'professional',maxPoints:1});syncRubric(q);recalcExamScoring(pendingImport.candidate);pendingImport.fixes.push(`人工新增：${q.id} Rubric ${id}`);renderRepair();
+}
+function removeRubric(qi,ri){const q=pendingImport?.candidate.questions?.[qi];if(!q||!q.rubric?.[ri])return;
+ if(q.rubric.length===1){showToast('至少保留一个 Rubric 评分项');return}
+ const id=q.rubric[ri].id;q.rubric.splice(ri,1);syncRubric(q);recalcExamScoring(pendingImport.candidate);pendingImport.fixes.push(`人工删除：${q.id} Rubric ${id}`);renderRepair();
+}
+
+function renderHome(){currentScreen='home';const b=bank(),a=attempt(),objs=b.questions.filter(objective).length,shorts=b.questions.length-objs;app.innerHTML=header(`<span class="chip blue">本地离线</span>`)+`<main class="container"><section class="surface compact-home"><div class="sectionhead" style="margin:0"><div><h1>学术测试</h1><p class="muted small">选择题库、限时作答、查看解析，或导入其他学科的 JSON 题库。</p></div><span class="chip ${a?.submittedAt?'green':a?'amber':'blue'}">${esc(currentStatus())}</span></div><div class="compact-stats"><span><strong>${esc(b.exam.durationMinutes)} 分钟</strong></span><span>${b.questions.length} 题（${objs} 客观 + ${shorts} 简答）</span><span>${readingWords(b)} 英文词</span><span>英语 ${b.exam.scoring.englishPoints} / 学科 ${b.exam.scoring.professionalPoints} 分</span></div></section><div style="height:15px"></div><div class="grid2"><div class="stack"><section class="surface"><div class="sectionhead"><h2 class="card-title">当前考试</h2></div><h3>${esc(b.exam.title)}</h3><p class="small muted" style="margin:7px 0 12px">${esc(b.exam.subtitle||b.exam.discipline||'')}</p><div class="buttonrow"><button class="btn primary" id="start">${a&&!a.submittedAt?'继续作答':a?.submittedAt?'重新考试':`开始 ${b.exam.durationMinutes} 分钟考试`}</button>${a?.submittedAt?'<button class="btn" id="viewresult">查看成绩与双语解析</button>':''}</div>${a&&!a.submittedAt?`<p class="small muted" style="margin-top:10px">开始时间：${fmtDate(a.startedAt)}；离开页面不会暂停倒计时。</p>`:''}<div class="buttonrow" style="margin-top:13px"><button class="btn minor ghost" id="downloadbank">下载当前题库 JSON</button><button class="btn minor ghost" id="copybank">复制当前题库 JSON</button></div></section><section class="surface"><h2 class="card-title">题库管理</h2><div class="banklist" id="banklist"></div>${importQualityHTML(b)}<div class="rule"></div><div class="filedrop" id="dropzone" role="button" tabindex="0" aria-label="选择 JSON 题库文件"><strong>点击选择或拖入 JSON 文件</strong><p class="small muted">支持其他学科；校验失败可在网页中自动修复并审阅分值、Rubric。</p></div><input type="file" id="importfile" accept=".json,application/json" class="hide"></section></div><div class="stack"><section class="surface"><div class="sectionhead"><h2 class="card-title">生成新题库的提示词</h2><span class="chip">可复制</span></div><p class="small muted">将提示词复制给 LLM，再附上新素材。模板要求中文译文、双语答案和评分细则，不限制学科。</p><textarea class="promptbox" id="promptbox" readonly aria-label="供 LLM 生成题库的 JSON 提示词">${esc(promptForLLM())}</textarea><div class="buttonrow" style="margin-top:12px"><button class="btn dark" id="copyprompt">一键复制命题提示词</button><button class="btn minor" id="downloadprompt">下载提示词</button></div></section><section class="surface"><h2 class="card-title">使用说明</h2><p class="small muted">客观题交卷后自动判分；简答题可复制答卷与中英双语参考材料，由外部 LLM 按 Rubric 评分。成绩和作答进度保存在当前浏览器本地。</p><p class="note-compact">考试中已拦截 Ctrl/⌘+F、Ctrl/⌘+G 与 F3 页面查找快捷键；复制与粘贴保持可用。浏览器菜单发起的原生查找无法由网页完全禁止。本工具不属于服务器端防作弊系统。</p></section></div></div></main>`;
 const list=document.getElementById('banklist');[BUILTIN,...banks].forEach((bk,index)=>{const it=document.createElement('button');it.className='bankrow'+(bk.exam.id===selected?' selected':'');it.innerHTML=`<span class="round">${index+1}</span><span class="banktext"><strong>${esc(bk.exam.title)}</strong><small>${esc(bk.exam.discipline||bk.exam.subtitle||'')} · ${bk.questions.length} questions</small></span><span class="chip ${bk.exam.id===selected?'blue':''}">${bk.exam.id===BUILTIN.exam.id?'内置':'已导入'}</span>`;it.onclick=()=>setSelected(bk.exam.id);list.append(it)});
 const input=document.getElementById('importfile');input.onchange=async()=>{await importFile(input.files?.[0]);input.value=''};const drop=document.getElementById('dropzone');drop.onclick=()=>input.click();drop.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();input.click()}};drop.ondragover=e=>{e.preventDefault();drop.classList.add('dragging')};drop.ondragleave=()=>drop.classList.remove('dragging');drop.ondrop=e=>{e.preventDefault();drop.classList.remove('dragging');importFile(e.dataTransfer?.files?.[0])};document.getElementById('start').onclick=resumeOrStart;if(document.getElementById('viewresult'))document.getElementById('viewresult').onclick=renderResults;document.getElementById('downloadbank').onclick=()=>exportFile(b,`${safeId(b.exam.id)}.json`);document.getElementById('copybank').onclick=()=>copyText(JSON.stringify(b,null,2));document.getElementById('copyprompt').onclick=()=>copyText(promptForLLM());document.getElementById('downloadprompt').onclick=()=>exportFile(promptForLLM(),'scholarassess_llm_json_prompt.txt','text/plain')}
 function remainingText(a){const remaining=Math.max(0,Math.ceil((a.deadlineAt-Date.now())/1000));return `${String(Math.floor(remaining/60)).padStart(2,'0')}:${String(remaining%60).padStart(2,'0')}`}
