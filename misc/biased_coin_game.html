@@ -3,33 +3,34 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>抛硬币游戏</title>
+<title>抛硬币</title>
 <style>
   :root{color-scheme:light;font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:#f5f7fb;color:#192c42}
   *{box-sizing:border-box}
-  body{margin:0;padding:34px 16px}
-  main{width:min(100%,480px);margin:auto}
-  h1{margin:0 0 8px;font-size:26px;letter-spacing:-.5px}
-  .intro{color:#65758b;margin:0 0 22px;font-size:14px;line-height:1.8}
-  .panel{background:#fff;border:1px solid #e2e9f3;border-radius:18px;padding:24px;box-shadow:0 12px 32px #20395a0b}
-  .balance{font-size:43px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-1.7px;margin:5px 0 20px;color:#174d9d;overflow-wrap:anywhere}
-  .eyebrow{font-size:12px;letter-spacing:.7px;font-weight:700;color:#72829a}
-  .stats{display:flex;justify-content:space-between;padding:13px 0 20px;border-top:1px solid #edf0f5;font-size:13px;color:#617087}
+  body{margin:0;padding:30px 16px 50px}
+  main{width:min(100%,720px);margin:auto}
+  h1{margin:0 0 8px;font-size:27px;letter-spacing:-.5px}
+  h2{margin:0;font-size:19px}
+  .intro{color:#65758b;margin:0 0 20px;font-size:14px;line-height:1.8}
+  .panel{background:#fff;border:1px solid #e2e9f3;border-radius:18px;padding:24px;box-shadow:0 12px 32px #20395a0b;margin-bottom:18px}
+  .balance{font-size:43px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-1.7px;margin:5px 0 16px;color:#174d9d;overflow-wrap:anywhere}
+  .eyebrow{font-size:12px;letter-spacing:.5px;font-weight:700;color:#72829a}
+  .stats{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:14px 0 20px;border-top:1px solid #edf0f5;font-size:13px;color:#617087}
   .stats strong{color:#253c59}
-  label{display:block;margin:0 0 8px;font-weight:700;font-size:14px}
+  label.field-label{display:block;margin:0 0 9px;font-weight:700;font-size:14px}
   .choices{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:20px}
   .choices input{position:absolute;opacity:0;width:1px;height:1px}
-  .choices label{margin:0;padding:14px 10px;text-align:center;border:1px solid #dae3ef;border-radius:12px;cursor:pointer;background:#fff;transition:.15s}
+  .choices label{display:block;margin:0;padding:14px 10px;text-align:center;border:1px solid #dae3ef;border-radius:12px;cursor:pointer;background:#fff;transition:.15s;font-weight:700}
   .choices label:has(input:checked){background:#eaf2ff;border-color:#4683d8;color:#1656ad}
   .choices label:has(input:focus-visible){outline:3px solid #8fb8fc;outline-offset:2px}
-  .betrow{display:flex;gap:10px;align-items:center;margin-bottom:8px}
+  .betrow{display:flex;gap:10px;align-items:center;margin-bottom:11px}
   .betrow input{width:100%;min-width:0;font:inherit;font-size:21px;border:1px solid #cedaea;border-radius:11px;padding:12px 13px}
   .betrow input:focus{outline:2px solid #78a9f2;outline-offset:1px}
   button{font:inherit;cursor:pointer}
   .primary{width:100%;background:#2166c4;color:#fff;border:0;border-radius:12px;padding:15px;font-size:16px;font-weight:750}
   .primary:hover{background:#1855ab}
   .primary:disabled{background:#a6b7ce;cursor:not-allowed}
-  .result{min-height:60px;padding:15px 0 0;font-size:15px;font-weight:650;line-height:1.6}
+  .result{min-height:58px;padding:15px 0 0;font-size:14px;font-weight:650;line-height:1.7}
   .result.win{color:#16835c}.result.lose{color:#c34c52}.result.neutral{color:#67778a}
   .chart-block{margin:8px 0 20px;padding:14px 12px 8px;border:1px solid #e2e9f3;border-radius:12px;background:#fbfdff}
   .chart-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:6px}
@@ -38,30 +39,84 @@
   #trajectory{display:block;width:100%;height:auto;overflow:visible}
   .foot{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px}
   .foot h2{margin:0;font-size:15px}
-  ol{padding-left:23px;margin:12px 0 0;max-height:240px;overflow:auto;font-size:13px;color:#546681;line-height:1.9}
-  li:first-child{font-weight:650;color:#243d5e}
+  .secondary{background:#fff;border:1px solid #cbd9e9;border-radius:9px;padding:8px 12px;color:#245084;font-size:13px;font-weight:700}
+  .secondary:hover{background:#f0f6ff}
+  .history{padding-left:23px;margin:12px 0 0;max-height:250px;overflow:auto;font-size:13px;color:#546681;line-height:1.9}
+  .history li:first-child{font-weight:650;color:#243d5e}
   .disclaimer{font-size:12px;color:#8693a6;margin:14px 0;text-align:center}
+  [hidden]{display:none!important}
+  .report-head{display:flex;gap:12px;justify-content:space-between;align-items:start;flex-wrap:wrap;margin-bottom:8px}
+  .report-subtitle{color:#62758e;font-size:13px;margin:5px 0 18px;line-height:1.7}
+  .metric-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px;margin:14px 0 20px}
+  .metric-grid.two-col{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .metric{padding:14px 12px;border:1px solid #e3eaf4;background:#f8fbff;border-radius:12px;min-width:0}
+  .metric .name{font-size:12px;color:#70819a;margin-bottom:6px;line-height:1.5}
+  .metric .value{font-size:23px;color:#203d64;font-weight:800;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+  .metric .detail{font-size:11px;color:#76849a;margin-top:6px;line-height:1.5}
+  .metric.highlight{border-color:#b8d7cf;background:#f4fbf8}
+  .metric.highlight .value{color:#14765d}
+  .section-heading{font-size:15px;margin:21px 0 10px}
+  .analysis-note{font-size:13px;line-height:1.75;color:#63738a;margin:8px 0 16px}
+  .formula{background:#f6f8fc;border-left:3px solid #7fa4d4;padding:12px 14px;border-radius:5px;font-size:13px;line-height:1.85;color:#3b536e;overflow-wrap:anywhere}
+  .score-grid{display:grid;grid-template-columns:1fr;gap:11px;margin:12px 0 0}
+  .viz{border:1px solid #e2e9f3;border-radius:12px;background:#fcfdff;padding:12px;margin-top:12px}
+  .viz-label{font-size:13px;color:#52667f;font-weight:750;margin:0 0 5px}
+  .viz-scroll{overflow-x:auto}
+  .viz svg{display:block;width:100%;min-width:540px;height:auto}
+  .legend{font-size:12px;color:#64758c;display:flex;flex-wrap:wrap;gap:14px;margin:10px 0 2px;line-height:1.6}
+  .line-key{display:inline-block;width:22px;height:0;border-top:3px solid #c05d39;vertical-align:middle;margin-right:5px}
+  .key{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:middle}
+  .download-row{display:flex;align-items:center;gap:11px;flex-wrap:wrap;margin-top:19px}
+  .pattern-controls{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:11px 12px;background:#f6f9fe;border:1px solid #e0e8f4;border-radius:11px;margin:13px 0}
+  .pattern-controls label{font-size:13px;font-weight:700;color:#455d79}
+  .pattern-controls select{border:1px solid #c5d5e9;border-radius:8px;background:#fff;font:inherit;color:#244363;font-size:13px;padding:9px 11px;max-width:100%}
+  .pattern-summary{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:11px 0}
+  .pattern-mini{padding:12px;border-radius:10px;background:#f7fafc;border:1px solid #e6edf5}
+  .pattern-mini strong{display:block;font-size:21px;font-variant-numeric:tabular-nums;color:#294e78;margin-top:5px}
+  .pattern-mini span{font-size:12px;color:#70839b;line-height:1.5}
+  .table-scroll{overflow-x:auto;border:1px solid #dfebf4;border-radius:12px;margin-top:12px}
+  .pattern-table{border-collapse:collapse;min-width:615px;width:100%;font-size:13px;font-variant-numeric:tabular-nums}
+  .pattern-table th,.pattern-table td{padding:11px 12px;border-bottom:1px solid #e8edf4;text-align:right;white-space:nowrap}
+  .pattern-table th{font-size:12px;background:#f4f8fd;color:#526a84;font-weight:700}
+  .pattern-table th:first-child,.pattern-table td:first-child{text-align:left}
+  .pattern-table tr:last-child td{border-bottom:0}
+  .pattern-table tbody tr:nth-child(even){background:#fafdff}
+  .pattern-table .small-n{color:#a1673d}
+  .pattern-table .empty{color:#9ba7b7}
+  .pattern-table .sequence{font-weight:800;color:#214d80;letter-spacing:.8px}
+  .pattern-table .num{font-weight:750}
+  .pattern-note{margin:11px 0 0;color:#64758d;font-size:12px;line-height:1.75}
+  .behavior-line{padding:12px 14px;background:#f7fafc;border-radius:10px;color:#52677f;font-size:13px;margin:12px 0;line-height:1.7}
+  .behavior-line strong{color:#244c74}
+
+  .download-row p{margin:0;color:#718199;font-size:12px;line-height:1.5}
+  .unlock-row{display:flex;gap:10px;align-items:stretch}
+  .unlock-row input{flex:1;min-width:0;font:inherit;border:1px solid #cedaea;border-radius:9px;padding:11px 12px}
+  .unlock-row input:focus{outline:2px solid #78a9f2;outline-offset:1px}
+  .unlock-message{color:#65758b;font-size:13px;line-height:1.6;margin:12px 0 0}
+  .unlock-message.error{color:#c34c52}
+  @media(max-width:520px){body{padding:16px 11px 30px}.panel{padding:17px}.metric-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.metric .value{font-size:21px}.score-grid{grid-template-columns:1fr}.balance{font-size:38px}.pattern-mini{display:flex;align-items:center;justify-content:space-between;gap:10px}.pattern-mini strong{margin:0}.unlock-row{flex-direction:column}}
 </style>
 </head>
 <body>
 <main>
   <h1>抛硬币</h1>
-  <p class="intro">正面出现概率 <strong>60%</strong>，反面 <strong>40%</strong>。猜中赢得下注金额，猜错扣除下注金额。初始资金 $25，最多 300 局。</p>
+  <p class="intro">游戏规则：正面概率 <strong>60%</strong>，反面概率 <strong>40%</strong>，各局独立。猜中获利 1 倍下注金额，猜错损失下注金额。初始资金 $25，最多 300 局。</p>
   <section class="panel" aria-label="下注游戏">
     <div class="eyebrow">当前余额</div>
     <div class="balance" id="balance">$25.00</div>
     <div class="stats"><span>已玩 <strong id="round">0</strong> / 300 局</span><span>净收益 <strong id="profit">$0.00</strong></span></div>
     <form id="bet-form">
-      <label>选择方向</label>
-      <div class="choices">
-        <label><input type="radio" name="side" value="heads" checked>正面</label>
+      <span class="field-label" id="side-label" style="display:block;margin-bottom:9px;font-size:14px;font-weight:700">选择方向</span>
+      <div class="choices" role="group" aria-labelledby="side-label">
+        <label><input type="radio" name="side" value="heads" required>正面</label>
         <label><input type="radio" name="side" value="tails">反面</label>
       </div>
-      <label for="amount">下注金额（美元）</label>
-      <div class="betrow"><input id="amount" type="number" min="0.01" max="25" step="0.01" value="5.00" inputmode="decimal" required></div>
+      <label class="field-label" for="amount">下注金额（美元）</label>
+      <div class="betrow"><input id="amount" type="number" min="0.01" max="25" step="0.01" placeholder="输入金额" inputmode="decimal" required></div>
       <button class="primary" id="bet" type="submit">下注 · 抛硬币</button>
     </form>
-    <div id="result" class="result neutral" aria-live="polite">请选择方向和金额，开始第一局。</div>
+    <div id="result" class="result neutral" aria-live="polite">请选择方向和金额，开始第一局。方向和金额在下一局会保留，可自行更改。</div>
     <div class="chart-block">
       <div class="chart-head"><h2>资金轨迹</h2><span id="chart-value">初始 $25.00</span></div>
       <svg id="trajectory" viewBox="0 0 440 190" role="img" aria-label="当前游戏资金变化曲线">
@@ -69,107 +124,511 @@
         <g id="chart-grid"></g><path id="chart-area" fill="url(#area-fill)"></path><path id="chart-line" fill="none" stroke="#2166c4" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"></path><circle id="chart-dot" r="4" fill="#2166c4" stroke="#fff" stroke-width="2"></circle>
       </svg>
     </div>
-    <div class="foot"><h2>最近记录</h2><button type="button" class="reset" id="reset">重新开始</button></div>
-    <ol id="history"><li>尚无记录</li></ol>
+    <div class="foot"><h2>最近记录</h2><button type="button" class="secondary" id="reset">重新开始</button></div>
+    <ol id="history" class="history"><li>尚无记录</li></ol>
   </section>
-  <p class="disclaimer">仅供概率与风险管理学习，不涉及真实资金。</p>
+
+  <section class="panel" id="analysis-gate" aria-label="解锁游戏分析" hidden>
+    <h2>游戏已结束</h2>
+    <p class="report-subtitle">本场游戏已完成。请输入分析密码，解锁统计报表及数据导出。</p>
+    <form id="unlock-form">
+      <label class="field-label" for="analysis-password">分析密码</label>
+      <div class="unlock-row">
+        <input id="analysis-password" type="password" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="输入密码" required>
+        <button class="secondary" type="submit">查看分析报表</button>
+      </div>
+      <p id="unlock-message" class="unlock-message" aria-live="polite">报表仅在密码验证成功后显示。</p>
+    </form>
+  </section>
+
+  <section class="panel" id="report" aria-label="游戏结束报表" hidden>
+    <div class="report-head"><h2>游戏结束 · 分析报表</h2><span class="eyebrow" id="report-status"></span></div>
+    <p class="report-subtitle" id="report-caption"></p>
+    <div class="metric-grid">
+      <div class="metric"><div class="name">环境：实际开出正面</div><div class="value" id="heads-actual">—</div><div class="detail" id="heads-actual-detail"></div></div>
+      <div class="metric"><div class="name">人：选择押正面</div><div class="value" id="heads-choice">—</div><div class="detail" id="heads-choice-detail"></div></div>
+      <div class="metric highlight"><div class="name">5%–15% 区间内下注局数</div><div class="value" id="in-band-count">—</div><div class="detail" id="in-band-detail"></div></div>
+    </div>
+    <div class="behavior-line" id="behavior-summary"></div>
+    <h3 class="section-heading">下注比例偏离（Loss）</h3>
+    <div class="formula">
+      本局下注占比 fᵢ = <strong>本局下注金额 ÷ 本局下注前余额</strong>。<br>
+      逐局偏离 dᵢ = max(0, 0.05 − fᵢ, 2(fᵢ − 0.15))，超过 15% 的部分按 2 倍计入。<br>
+      <strong>Loss = Σ dᵢ</strong>，仅对实际完成的局数累加，不除以 300，也不除以已玩局数。
+    </div>
+    <div class="score-grid">
+      <div class="metric"><div class="name">下注比例累计偏离 Loss（未归一化）</div><div class="value" id="loss-total">—</div><div class="detail" id="loss-total-detail"></div></div>
+    </div>
+    <p class="analysis-note" id="early-note"></p>
+    <h3 class="section-heading">下注比例分布</h3>
+    <div class="metric-grid two-col">
+      <div class="metric"><div class="name">平均下注比例</div><div class="value" id="bet-mean">—</div><div class="detail">各局下注占下注前余额的比例均值</div></div>
+      <div class="metric"><div class="name">下注比例标准差</div><div class="value" id="bet-sd">—</div><div class="detail">样本标准差（n−1），单位：百分点（pp）</div></div>
+    </div>
+    <div class="viz">
+      <p class="viz-label">下注比例直方图（左轴：各桶局数）+ 核密度估计 KDE/PDF（右轴：概率密度）</p>
+      <div class="viz-scroll"><svg id="histogram" viewBox="0 0 700 298" role="img" aria-label="下注比例直方图叠加高斯核密度估计概率密度曲线"></svg></div>
+      <div class="legend"><span><span class="key" style="background:#259d82"></span>5%–15% 目标区间内的桶</span><span><span class="key" style="background:#7e9bc4"></span>其他桶</span><span><span class="line-key"></span>KDE 概率密度（右轴）</span></div>
+      <p class="pattern-note">横轴按真实下注占比 0–100% 连续排列；桶宽不等，柱高为各桶局数。KDE 为按比例归一化的平滑密度（积分约为 1），与左轴局数使用不同刻度；其形状取决于带宽。</p>
+    </div>
+    <h3 class="section-heading">逐局下注占比轨迹</h3>
+    <div class="viz">
+      <p class="viz-label">每局下注占下注前余额的比例（纵轴：%，20% 以上非线性压缩）</p>
+      <div class="viz-scroll"><svg id="bet-trajectory" viewBox="0 0 640 265" role="img" aria-label="逐局下注占比变化曲线，包含目标区间"></svg></div>
+      <div class="legend"><span><span class="key" style="background:#daf0e9;border:1px solid #86bea9"></span>5%–15% 参考范围</span><span><span class="key" style="background:#2166c4"></span>实际占比</span></div>
+      <p class="pattern-note">仅纵轴视觉压缩：0–20% 占图高 72%，20–100% 占剩余 28%。各局真实占比和全部统计计算不变。</p>
+    </div>
+    <h3 class="section-heading">过去 3 局的 8 种结果 → 下一局下注</h3>
+    <p class="analysis-note">从第 4 局起，取每次下注之前的 3 局结果作为条件，按照<strong>最早 → 最近</strong>的顺序分桶。例如“正正反”表示前三局依次开出正面、正面、反面。每一局仅分入一个桶。</p>
+    <div class="pattern-controls">
+      <label for="pattern-mode">分析条件</label>
+      <select id="pattern-mode">
+        <option value="coin">过去 3 局实际开奖：正 / 反（赌徒谬误）</option>
+        <option value="win">过去 3 局个人输赢：赢 / 输（追损行为）</option>
+      </select>
+    </div>
+    <div class="pattern-summary">
+      <div class="pattern-mini"><span>可分桶的下注局数</span><strong id="pattern-count">—</strong></div>
+      <div class="pattern-mini"><span>8 桶之间的均值最大差</span><strong id="pattern-range">—</strong></div>
+    </div>
+    <div class="viz">
+      <p class="viz-label" id="pattern-chart-title">8 种历史开奖条件下，本轮下注占比的均值与标准差</p>
+      <div class="viz-scroll"><svg id="pattern-chart" viewBox="0 0 690 280" role="img" aria-label="八种历史结果条件下的下注比例均值和标准差图"></svg></div>
+      <div class="legend"><span><span class="key" style="background:#4f80c0"></span>平均下注占比</span><span>黑色误差棒：± 1 个样本标准差；仅 n ≥ 2 时显示</span></div>
+    </div>
+    <div class="table-scroll"><table class="pattern-table" aria-label="8 种历史条件下注行为统计">
+      <thead><tr><th scope="col">前 3 局（早→近）</th><th scope="col">样本量 n</th><th scope="col">本轮占比均值</th><th scope="col">样本标准差</th><th scope="col">本轮押反面</th></tr></thead>
+      <tbody id="pattern-rows"></tbody>
+    </table></div>
+    <p class="pattern-note" id="pattern-note"></p>
+    <div class="download-row">
+      <button type="button" class="secondary" id="download">下载逐局原始记录 CSV</button>
+      <button type="button" class="secondary" id="download-patterns">下载 8 桶统计 CSV</button>
+      <p>逐局文件包含前 3 局的开奖组合和输赢组合；8 桶统计文件导出两个视角各 8 桶。所有金额、比例以实际下注记录计算。</p>
+    </div>
+  </section>
+  <p class="disclaimer">仅供概率、风险管理及行为研究，不涉及真实资金。评价标准在游戏结束报表中说明。</p>
 </main>
 <script>
 (function(){
   'use strict';
   const $=id=>document.getElementById(id);
-  const START=2500,MAX_ROUNDS=300;
-  let balance=START,round=0,history=[],balances=[START];
-  const money=cents=>'$'+(cents/100).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+  const START=2500, MAX_ROUNDS=300, LOWER=.05, UPPER=.15, P_HEADS=.6;
+  const STORAGE_KEY='biased-coin-game-final-v1';
   const SVGNS='http://www.w3.org/2000/svg';
+  let records=[], balances=[START], balance=START, reportUnlocked=false;
+  const money=cents=>'$'+(cents/100).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+  const fixed=(num,digits=2)=>Number(num).toFixed(digits);
+  const pct=(frac,digits=2)=>(frac*100).toFixed(digits)+'%';
+  function parseCents(raw){
+    if(!/^\d+(?:\.\d{1,2})?$/.test(raw))return null;
+    const [whole,decimal='']=raw.split('.');
+    const cents=Number(whole)*100+Number((decimal+'00').slice(0,2));
+    return Number.isSafeInteger(cents)?cents:null;
+  }
+  const finished=()=>records.length>=MAX_ROUNDS || balance<1;
+  const sideName=s=>s==='heads'?'正面':'反面';
+  const deviation=f=>Math.max(0,LOWER-f,2*(f-UPPER));
+  const pathOf=points=>points.map(([x,y],i)=>(i?'L':'M')+x.toFixed(2)+','+y.toFixed(2)).join(' ');
+  function describe(values){
+    if(!values.length)return {mean:null,sd:null};
+    const mean=values.reduce((sum,value)=>sum+value,0)/values.length;
+    const sd=values.length>1?Math.sqrt(values.reduce((sum,value)=>sum+(value-mean)**2,0)/(values.length-1)):null;
+    return {mean,sd};
+  }
+  function svgEl(parent,tag,attrs,text){
+    const el=document.createElementNS(SVGNS,tag);
+    for(const [key,value] of Object.entries(attrs||{}))el.setAttribute(key,value);
+    if(text!==undefined)el.textContent=text;
+    parent.append(el);return el;
+  }
+  // 恢复时重新验算逐局余额：不信任本地存储里的衍生数据。
+  function restore(){
+    try{
+      const raw=JSON.parse(localStorage.getItem(STORAGE_KEY)||'null');
+      if(!Array.isArray(raw)||raw.length>MAX_ROUNDS)return;
+      const clean=[];let cash=START;
+      for(let i=0;i<raw.length;i++){
+        const r=raw[i];
+        if(!r || !Number.isSafeInteger(r.amount) || r.amount<1 || r.amount>cash ||
+          !['heads','tails'].includes(r.side) || !['heads','tails'].includes(r.actual))return;
+        const after=cash+(r.side===r.actual?r.amount:-r.amount);
+        if(!Number.isSafeInteger(after))return;
+        clean.push({round:i+1,before:cash,amount:r.amount,side:r.side,
+          actual:r.actual,won:r.side===r.actual,after,fraction:r.amount/cash});
+        cash=after;
+        if(cash===0 && i!==raw.length-1)return;
+      }
+      records=clean;balance=cash;balances=[START,...records.map(r=>r.after)];
+    }catch(e){/* 禁用 localStorage 或数据损坏时仍可正常运行 */}
+  }
+  function save(){
+    try{localStorage.setItem(STORAGE_KEY,JSON.stringify(records.map(({amount,side,actual})=>({amount,side,actual}))));}catch(e){}
+  }
   function drawChart(){
     const left=56,right=428,top=14,bottom=158;
-    const maximum=Math.max(START,...balances);
-    const yMax=Math.max(START*1.12,maximum*1.12);
-    const xMax=Math.max(10,round);
+    const maxBal=Math.max(START,...balances),yMax=Math.max(START*1.12,maxBal*1.12);
+    const xMax=Math.max(10,records.length);
     const x=i=>left+(right-left)*i/xMax;
     const y=v=>bottom-(bottom-top)*v/yMax;
-    const pts=balances.map((v,i)=>[x(i),y(v)]);
-    const path=pts.map(([px,py],i)=>(i?'L':'M')+px.toFixed(2)+','+py.toFixed(2)).join(' ');
+    const pts=balances.map((v,i)=>[x(i),y(v)]),path=pathOf(pts);
     $('chart-line').setAttribute('d',path);
-    $('chart-area').setAttribute('d',path+' L'+x(round).toFixed(2)+','+bottom+' L'+left+','+bottom+' Z');
-    $('chart-dot').setAttribute('cx',x(round));
-    $('chart-dot').setAttribute('cy',y(balance));
-    $('chart-value').textContent='第 '+round+' 局 · '+money(balance);
-    const group=$('chart-grid');group.replaceChildren();
-    function element(tag,attrs,label){
-      const el=document.createElementNS(SVGNS,tag);
-      for(const [key,value] of Object.entries(attrs))el.setAttribute(key,value);
-      if(label!==undefined)el.textContent=label;
-      group.append(el);
-    }
+    $('chart-area').setAttribute('d',path+' L'+x(records.length).toFixed(2)+','+bottom+' L'+left+','+bottom+' Z');
+    $('chart-dot').setAttribute('cx',x(records.length));$('chart-dot').setAttribute('cy',y(balance));
+    $('chart-value').textContent='第 '+records.length+' 局 · '+money(balance);
+    const grid=$('chart-grid');grid.replaceChildren();
     const compact=v=>v>=1e9?'$'+(v/1e9).toFixed(1)+'B':v>=1e6?'$'+(v/1e6).toFixed(1)+'M':v>=1e3?'$'+(v/1e3).toFixed(v>=1e4?0:1)+'K':'$'+Math.round(v);
     for(let i=0;i<=3;i++){
       const val=yMax*i/3,yy=y(val);
-      element('line',{x1:left,x2:right,y1:yy,y2:yy,stroke:'#e5edf6','stroke-width':1});
-      element('text',{x:left-8,y:yy+4,'text-anchor':'end',fill:'#77869a','font-size':11},compact(val/100));
+      svgEl(grid,'line',{x1:left,x2:right,y1:yy,y2:yy,stroke:'#e5edf6','stroke-width':1});
+      svgEl(grid,'text',{x:left-8,y:yy+4,'text-anchor':'end',fill:'#77869a','font-size':11},compact(val/100));
     }
-    element('line',{x1:left,x2:right,y1:bottom,y2:bottom,stroke:'#b8c9df','stroke-width':1});
-    for(const i of [0,1,2,3]){
+    svgEl(grid,'line',{x1:left,x2:right,y1:bottom,y2:bottom,stroke:'#b8c9df','stroke-width':1});
+    for(let i=0;i<=3;i++){
       const v=Math.round(xMax*i/3);
-      element('text',{x:x(v),y:bottom+18,'text-anchor':i===0?'start':i===3?'end':'middle',fill:'#77869a','font-size':11},String(v));
+      svgEl(grid,'text',{x:x(v),y:bottom+18,'text-anchor':i===0?'start':i===3?'end':'middle',fill:'#77869a','font-size':11},String(v));
     }
   }
   function draw(){
     $('balance').textContent=money(balance);
-    $('round').textContent=round;
+    $('round').textContent=records.length;
     const delta=balance-START;
     $('profit').textContent=(delta>0?'+':delta<0?'-':'')+money(Math.abs(delta));
     $('amount').max=(balance/100).toFixed(2);
-    $('bet').disabled=round>=MAX_ROUNDS||balance<1;
+    $('bet').disabled=finished();
+    document.querySelectorAll('input[name="side"]').forEach(r=>r.disabled=finished());
+    $('amount').disabled=finished();
     drawChart();
-    $('history').replaceChildren();
-    if(!history.length){const li=document.createElement('li');li.textContent='尚无记录';$('history').append(li);}
-    for(const s of history.slice(0,12)){const li=document.createElement('li');li.textContent=s;$('history').append(li);}
+    const ol=$('history');ol.replaceChildren();
+    if(!records.length){const li=document.createElement('li');li.textContent='尚无记录';ol.append(li);}
+    for(const r of records.slice(-12).reverse()){
+      const li=document.createElement('li');
+      li.textContent=`第 ${r.round} 局 · 押${sideName(r.side)} · 出${sideName(r.actual)} · ${r.won?'+':'−'}${money(r.amount)} · 余额 ${money(r.after)}`;
+      ol.append(li);
+    }
+    const showReport=finished()&&records.length>0&&reportUnlocked;
+    $('analysis-gate').hidden=!finished()||reportUnlocked||!records.length;
+    $('report').hidden=!showReport;
+    if(showReport)drawReport();
   }
   function random(){
     if(window.crypto&&crypto.getRandomValues){const arr=new Uint32Array(1);crypto.getRandomValues(arr);return arr[0]/4294967296;}
     return Math.random();
   }
-  document.querySelectorAll('[data-fraction]').forEach(btn=>btn.addEventListener('click',()=>{
-    if(balance<1)return;
-    const frac=Number(btn.dataset.fraction);
-    const cents=Math.max(1,Math.min(balance,Math.round(balance*frac)));
-    $('amount').value=(cents/100).toFixed(2);
-  }));
+  function drawHistogram(){
+    const svg=$('histogram');svg.replaceChildren();
+    // 连续数值轴：保留原 8 个区间和各桶局数，但按真实区间宽度绘制。
+    const bins=[
+      {a:0,b:5,incStart:true,incEnd:false,label:'0–5',inBand:false},
+      {a:5,b:10,incStart:true,incEnd:false,label:'5–10',inBand:true},
+      {a:10,b:15,incStart:true,incEnd:true,label:'10–15',inBand:true},
+      {a:15,b:20,incStart:false,incEnd:true,label:'15–20',inBand:false},
+      {a:20,b:30,incStart:false,incEnd:true,label:'20–30',inBand:false},
+      {a:30,b:50,incStart:false,incEnd:true,label:'30–50',inBand:false},
+      {a:50,b:75,incStart:false,incEnd:true,label:'50–75',inBand:false},
+      {a:75,b:100,incStart:false,incEnd:true,label:'75–100',inBand:false}
+    ];
+    const samples=[];
+    for(const r of records){
+      const original=r.fraction*100;
+      const value=[5,10,15,20,30,50,75,100].find(v=>Math.abs(original-v)<1e-9)??original;
+      samples.push(value);
+      const bin=bins.find(item=>(item.incStart?value>=item.a:value>item.a)&&(item.incEnd?value<=item.b:value<item.b));
+      if(bin)bin.count=(bin.count||0)+1;
+    }
+    const l=57,r=633,t=29,b=234,w=r-l,h=b-t;
+    const x=value=>l+w*value/100;
+    const maxCount=Math.max(1,...bins.map(bin=>bin.count||0));
+    const countLimit=Math.max(1,Math.ceil(maxCount*1.18));
+    const yCount=value=>b-h*value/countLimit;
+    // 显示局数左轴。
+    for(let i=0;i<=4;i++){
+      const n=countLimit*i/4,yy=yCount(n);
+      svgEl(svg,'line',{x1:l,x2:r,y1:yy,y2:yy,stroke:'#e7ecf5'});
+      svgEl(svg,'text',{x:l-9,y:yy+4,'text-anchor':'end',fill:'#728299','font-size':11},String(Math.round(n)));
+    }
+    svgEl(svg,'text',{x:l,y:14,'text-anchor':'start',fill:'#728299','font-size':11},'局数');
+    bins.forEach(bin=>{
+      const barX=x(bin.a)+1.3,barWidth=Math.max(2,x(bin.b)-x(bin.a)-2.6);
+      const count=bin.count||0,top=yCount(count);
+      svgEl(svg,'rect',{x:barX,y:top,width:barWidth,height:Math.max(0,b-top),rx:2,fill:bin.inBand?'#259d82':'#7e9bc4',opacity:.82});
+    });
+    // 反射边界高斯 KDE，在 [0,100] 的真实百分比轴上估算 PDF。
+    // 带宽使用 Silverman 鲁棒尺度，退化样本采用固定回退并限制在可读范围。
+    if(samples.length>=2){
+      const sorted=samples.slice().sort((a,b)=>a-b),n=sorted.length;
+      const quantile=q=>{
+        const pos=(n-1)*q,i=Math.floor(pos),a=pos-i;
+        return sorted[i]*(1-a)+sorted[Math.min(n-1,i+1)]*a;
+      };
+      const mean=sorted.reduce((a,v)=>a+v,0)/n;
+      const sd=Math.sqrt(sorted.reduce((a,v)=>a+(v-mean)**2,0)/n);
+      const iqr=quantile(.75)-quantile(.25);
+      const scale=sd>1e-10?(iqr>1e-10?Math.min(sd,iqr/1.34):sd):0;
+      const bandwidth=Math.min(20,Math.max(1.5,scale>0?.9*scale*Math.pow(n,-.2):2.5));
+      const gaussian=z=>Math.exp(-.5*z*z)/Math.sqrt(2*Math.PI);
+      const pdfAt=value=>samples.reduce((sum,a)=>sum+
+        gaussian((value-a)/bandwidth)+gaussian((value+a)/bandwidth)+gaussian((value-(200-a))/bandwidth),0)/(n*bandwidth);
+      const density=Array.from({length:201},(_,i)=>({value:i/2,pdf:pdfAt(i/2)}));
+      const maxDensity=Math.max(...density.map(p=>p.pdf));
+      const densityLimit=Math.max(.001,maxDensity*1.14);
+      const yPdf=v=>b-h*v/densityLimit;
+      for(let i=0;i<=4;i++){
+        const v=densityLimit*i/4,yy=yPdf(v);
+        svgEl(svg,'text',{x:r+8,y:yy+4,'text-anchor':'start',fill:'#a2553a','font-size':11},v.toFixed(3));
+      }
+      svgEl(svg,'text',{x:r+8,y:14,'text-anchor':'start',fill:'#a2553a','font-size':11},'PDF /pp');
+      const d=pathOf(density.map(p=>[x(p.value),yPdf(p.pdf)]));
+      svgEl(svg,'path',{d,fill:'none',stroke:'#c05d39','stroke-width':2.8,'stroke-linecap':'round','stroke-linejoin':'round'});
+    }else{
+      svgEl(svg,'text',{x:r,y:14,'text-anchor':'end',fill:'#a2553a','font-size':11},'样本不足 2 局：不绘制 KDE');
+    }
+    // 最后覆盖次数标签，避免被 KDE 曲线遮住。
+    bins.forEach(bin=>{
+      const count=bin.count||0,cx=(x(bin.a)+x(bin.b))/2;
+      svgEl(svg,'text',{x:cx,y:Math.max(t+8,yCount(count)-6),'text-anchor':'middle',fill:'#37536e','font-size':10,'font-weight':700},String(count));
+    });
+    for(const tick of [0,5,10,15,20,30,50,75,100]){
+      const xx=x(tick);
+      svgEl(svg,'line',{x1:xx,x2:xx,y1:b,y2:b+5,stroke:'#94a7bd'});
+      svgEl(svg,'text',{x:xx,y:b+19,'text-anchor':tick===0?'start':tick===100?'end':'middle',fill:'#5a7089','font-size':11},String(tick));
+    }
+    svgEl(svg,'text',{x:(l+r)/2,y:289,'text-anchor':'middle',fill:'#718298','font-size':12},'下注比例（%）');
+  }
+  function drawBetTrajectory(){
+    const svg=$('bet-trajectory');svg.replaceChildren();
+    const l=51,r=624,t=17,b=219,h=b-t,w=r-l;
+    const x=i=>l+w*(i-1)/(MAX_ROUNDS-1);
+    // 0–20% 区间占纵轴 72%，20–100% 仅占 28%；不改变原始数据。
+    const y=f=>{
+      const v=Math.max(0,Math.min(1,f));
+      const pos=v<=.2?.72*v/.2:.72+.28*(v-.2)/.8;
+      return b-h*pos;
+    };
+    svgEl(svg,'rect',{x:l,y:y(UPPER),width:w,height:y(LOWER)-y(UPPER),fill:'#daf0e9'});
+    for(const fraction of [0,.05,.10,.15,.20,.40,.60,.80,1]){
+      const yy=y(fraction),key=Math.round(fraction*100);
+      const highlight=[.05,.15].includes(fraction),transition=Math.abs(fraction-.2)<1e-10;
+      svgEl(svg,'line',{x1:l,x2:r,y1:yy,y2:yy,stroke:transition?'#c58e59':highlight?'#8cbba9':'#e3eaf3','stroke-width':transition?1.6:1,'stroke-dasharray':transition?'6 3':highlight?'5 4':'none'});
+      svgEl(svg,'text',{x:l-9,y:yy+4,'text-anchor':'end',fill:'#77869a','font-size':11},key+'%');
+    }
+    svgEl(svg,'text',{x:r-4,y:Math.max(t+11,y(.2)-8),'text-anchor':'end',fill:'#9c6a40','font-size':10},'20% 以上压缩');
+    const path=pathOf(records.map(r=>[x(r.round),y(r.fraction)]));
+    svgEl(svg,'path',{d:path,fill:'none',stroke:'#2166c4','stroke-width':2,'stroke-linejoin':'round','stroke-linecap':'round'});
+    records.forEach(r=>{
+      svgEl(svg,'circle',{cx:x(r.round),cy:y(r.fraction),r:records.length>100?1.7:2.5,fill:deviation(r.fraction)<1e-12?'#16866f':'#c16c50',opacity:0.87});
+    });
+    for(const roundValue of [1,75,150,225,300]){
+      svgEl(svg,'text',{x:l+w*(roundValue-1)/299,y:b+19,'text-anchor':roundValue===1?'start':roundValue===300?'end':'middle',fill:'#77869a','font-size':11},String(roundValue));
+    }
+    svgEl(svg,'text',{x:r,y:260,'text-anchor':'end',fill:'#77869a','font-size':11},'局数');
+  }
+  function drawReport(){
+    const n=records.length;
+    const actualCount=records.filter(r=>r.actual==='heads').length;
+    const chosenCount=records.filter(r=>r.side==='heads').length;
+    const inBand=records.filter(r=>deviation(r.fraction)<1e-12).length;
+    const sumLoss=records.reduce((sum,r)=>sum+deviation(r.fraction),0);
+    const ratioStats=describe(records.map(r=>r.fraction));
+    $('report-status').textContent=n===MAX_ROUNDS?'300 / 300 局':'提前结束';
+    $('report-caption').textContent=n===MAX_ROUNDS?'已完成全部 300 局。以下统计使用真实的逐局下注记录。':`资金已耗尽，第 ${n} 局提前结束；统计仅覆盖实际完成的 ${n} 局。`;
+    $('heads-actual').textContent=actualCount+' / '+n;
+    $('heads-actual-detail').textContent='实际正面率 '+pct(actualCount/n,1)+'；期望 '+fixed(n*P_HEADS,1)+' 次（60%）';
+    $('heads-choice').textContent=chosenCount+' / '+n;
+    $('heads-choice-detail').textContent='选择正面率 '+pct(chosenCount/n,1)+'；已知正面胜率更高';
+    $('in-band-count').textContent=inBand+' / '+n;
+    $('in-band-detail').textContent='参考区间内 '+pct(inBand/n,1)+' 的已玩局数';
+    $('loss-total').textContent=fixed(sumLoss*100,2)+' pp';
+    $('loss-total-detail').textContent='逐局加权偏离之和；小数形式 '+fixed(sumLoss,6)+'，未按局数归一化。';
+    $('bet-mean').textContent=pct(ratioStats.mean,2);
+    $('bet-sd').textContent=ratioStats.sd===null?'—':fixed(ratioStats.sd*100,2)+' pp';
+    $('early-note').textContent=n===MAX_ROUNDS?
+      'Loss 累加各局下注比例的偏离；低于 5% 的部分计 1 倍，高于 15% 的部分计 2 倍。不与其他行为指标合成为总分。':
+      `只完成 ${n} 局就提前结束：Loss 只累加已完成局数（高于 15% 的部分按 2 倍计入）。跨参与者比较时应同时查看实际完成局数与提前结束状态。`;
+    const allIn=records.filter(r=>r.amount===r.before).length;
+    const reverse=n-chosenCount;
+    $('behavior-summary').innerHTML='';
+    const fragments=[['押反面',reverse+' 次'],['全押',allIn+' 次'],['曾全押',allIn?'是':'否']];
+    for(let i=0;i<fragments.length;i++){
+      if(i)$('behavior-summary').append(document.createTextNode(' · '));
+      const lbl=document.createElement('strong');lbl.textContent=fragments[i][0]+'：';
+      $('behavior-summary').append(lbl,document.createTextNode(fragments[i][1]));
+    }
+    drawHistogram();drawBetTrajectory();drawPatterns();
+  }
+  const patternCodes=(mode)=>{
+    const pair=mode==='win'?['W','L']:['H','T'];
+    const keys=[];
+    for(const a of pair)for(const b of pair)for(const c of pair)keys.push(a+b+c);
+    return keys;
+  };
+  const patternLabel=(code)=>code.split('').map(c=>({H:'正',T:'反',W:'赢',L:'输'})[c]).join('');
+  const patternKey=(i,mode)=>{
+    if(i<3)return '';
+    return records.slice(i-3,i).map(r=>mode==='win'?(r.won?'W':'L'):(r.actual==='heads'?'H':'T')).join('');
+  };
+  function getPatternStats(mode){
+    const groups=patternCodes(mode).map(key=>({key, label:patternLabel(key), values:[], tails:0}));
+    const byKey=new Map(groups.map(g=>[g.key,g]));
+    for(let i=3;i<records.length;i++){
+      const r=records[i],g=byKey.get(patternKey(i,mode));
+      g.values.push(r.fraction);if(r.side==='tails')g.tails++;
+    }
+    for(const g of groups){
+      g.n=g.values.length;
+      ({mean:g.mean,sd:g.sd}=describe(g.values));
+      g.tailRate=g.n?g.tails/g.n:null;
+    }
+    const available=groups.filter(g=>g.n>0);
+    const range=available.length>=2?Math.max(...available.map(g=>g.mean))-Math.min(...available.map(g=>g.mean)):null;
+    return {groups,total:Math.max(0,records.length-3),range};
+  }
+  function drawPatternChart(stats){
+    const svg=$('pattern-chart');svg.replaceChildren();
+    const l=56,r=674,t=20,b=229,w=r-l,h=b-t;
+    const finite=stats.groups.filter(g=>g.mean!==null).flatMap(g=>[g.mean,Math.min(1,g.mean+(g.sd||0))]);
+    const greatest=Math.max(.15,...finite);
+    const topLimit=Math.min(1,Math.max(.2,Math.ceil(greatest*1.12*10)/10));
+    const y=v=>b-h*Math.min(Math.max(v,0),topLimit)/topLimit;
+    for(let i=0;i<=4;i++){
+      const value=topLimit*i/4,yy=y(value);
+      svgEl(svg,'line',{x1:l,x2:r,y1:yy,y2:yy,stroke:'#e1e9f3','stroke-width':1});
+      svgEl(svg,'text',{x:l-8,y:yy+4,'text-anchor':'end',fill:'#71869d','font-size':11},(value*100).toFixed(0)+'%');
+    }
+    const step=w/8;
+    stats.groups.forEach((g,i)=>{
+      const cx=l+step*(i+.5),width=step*.52;
+      if(g.mean!==null){
+        const top=y(g.mean),height=b-top;
+        svgEl(svg,'rect',{x:cx-width/2,y:top,width,height,rx:4,fill:'#4f80c0'});
+        if(g.sd!==null){
+          const yy1=y(Math.min(1,g.mean+g.sd)),yy2=y(Math.max(0,g.mean-g.sd));
+          svgEl(svg,'line',{x1:cx,x2:cx,y1:yy1,y2:yy2,stroke:'#25374a','stroke-width':1.7});
+          svgEl(svg,'line',{x1:cx-6,x2:cx+6,y1:yy1,y2:yy1,stroke:'#25374a','stroke-width':1.7});
+          svgEl(svg,'line',{x1:cx-6,x2:cx+6,y1:yy2,y2:yy2,stroke:'#25374a','stroke-width':1.7});
+        }
+        svgEl(svg,'text',{x:cx,y:Math.max(13,top-7),'text-anchor':'middle',fill:'#375571','font-size':11},pct(g.mean,1));
+      }else svgEl(svg,'text',{x:cx,y:b-10,'text-anchor':'middle',fill:'#adb7c5','font-size':11},'—');
+      svgEl(svg,'text',{x:cx,y:b+21,'text-anchor':'middle',fill:'#526c87','font-size':12,'font-weight':700},g.label);
+      svgEl(svg,'text',{x:cx,y:b+38,'text-anchor':'middle',fill:'#8393a8','font-size':10},'n='+g.n);
+    });
+    svgEl(svg,'text',{x:r,y:278,'text-anchor':'end',fill:'#75879c','font-size':11},'条件：前 3 局（从早到近）');
+  }
+  function drawPatterns(){
+    const mode=$('pattern-mode').value;
+    const stats=getPatternStats(mode);
+    $('pattern-count').textContent=stats.total+' / '+Math.max(0,records.length-3);
+    $('pattern-range').textContent=stats.range===null?'—':(stats.range*100).toFixed(2)+' pp';
+    $('pattern-chart-title').textContent=mode==='coin'?'按照前 3 局实际开奖分组：当前下注占比均值与标准差':'按照前 3 局个人输赢分组：当前下注占比均值与标准差';
+    drawPatternChart(stats);
+    const rows=$('pattern-rows');rows.replaceChildren();
+    for(const g of stats.groups){
+      const tr=document.createElement('tr');
+      const cells=[g.label,String(g.n),g.mean===null?'—':pct(g.mean),g.sd===null?'—':(g.sd*100).toFixed(2)+' pp',g.tailRate===null?'—':g.tails+' / '+g.n+'（'+pct(g.tailRate,1)+'）'];
+      cells.forEach((value,index)=>{
+        const td=document.createElement('td');td.textContent=value;
+        if(index===0)td.className='sequence';
+        else if(index===1&&g.n<5)td.className='small-n';
+        else if(value==='—')td.className='empty';
+        else if(index===2)td.className='num';
+        tr.append(td);
+      });
+      rows.append(tr);
+    }
+    $('pattern-note').textContent=stats.total===0?
+      '至少完成 4 局后才能形成一个“过去 3 局 → 下一局下注”的样本。':
+      '每桶标准差使用样本标准差（分母 n−1），n=1 时不定义，n=0 时无数据。第 4 局起最多 297 个样本。各桶均值差仅是描述性关联，不是因果证据。';
+  }
+  function downloadPatternCsv(){
+    if(!records.length)return;
+    const rows=[['history_type','past_three_oldest_to_newest','n','bucket_share_percent','mean_bet_percent','sample_sd_percentage_points','tail_choice_count','tail_choice_rate_percent']];
+    for(const mode of ['coin','win']){
+      const stats=getPatternStats(mode);
+      for(const g of stats.groups){
+        const p=stats.total?g.n/stats.total:null;
+        rows.push([mode,g.label,g.n,p===null?'':fixed(p*100,6),g.mean===null?'':fixed(g.mean*100,6),g.sd===null?'':fixed(g.sd*100,6),g.tails,g.tailRate===null?'':fixed(g.tailRate*100,6)]);
+      }
+    }
+    downloadRows(rows,'coin-betting-8-patterns-'+records.length+'.csv');
+  }
+  function downloadRows(rows,filename){
+    const csv='\ufeff'+rows.map(line=>line.join(',')).join('\r\n');
+    const blob=new Blob([csv],{type:'text/csv;charset=utf-8;'});
+    const url=URL.createObjectURL(blob);
+    const a=document.createElement('a');a.href=url;a.download=filename;document.body.append(a);a.click();a.remove();
+    setTimeout(()=>URL.revokeObjectURL(url),1000);
+  }
+  function downloadCsv(){
+    if(!records.length)return;
+    const rows=[['round','choice','coin_result','win','balance_before_usd','bet_usd','bet_fraction','bet_percent','balance_after_usd','deviation_fraction','deviation_percentage_points','past_3_coin_oldest_to_newest','past_3_winloss_oldest_to_newest']];
+    for(let i=0;i<records.length;i++){
+      const r=records[i];
+      rows.push([r.round,r.side,r.actual,r.won?1:0,fixed(r.before/100),fixed(r.amount/100),fixed(r.fraction,8),fixed(r.fraction*100,6),fixed(r.after/100),fixed(deviation(r.fraction),8),fixed(deviation(r.fraction)*100,6),patternKey(i,'coin'),patternKey(i,'win')]);
+    }
+    downloadRows(rows,'coin-betting-rounds-'+records.length+'.csv');
+  }
   $('bet-form').addEventListener('submit',ev=>{
-    ev.preventDefault();
-    if(round>=MAX_ROUNDS||balance<1)return;
-    const raw=$('amount').value.trim();
-    const parsed=Number(raw);
-    const cents=Math.round(parsed*100);
-    if(!raw||!Number.isFinite(parsed)||parsed<=0||Math.abs(parsed*100-cents)>0.000001||cents<1||cents>balance){
+    ev.preventDefault();if(finished())return;
+    const raw=$('amount').value.trim(),cents=parseCents(raw);
+    if(!raw||cents===null||cents<1||cents>balance){
       $('result').textContent='请输入 0.01 美元至当前余额之间的金额，最多两位小数。';
       $('result').className='result lose';return;
     }
-    const side=document.querySelector('input[name="side"]:checked').value;
-    const actual=random()<0.6?'heads':'tails';
-    const won=side===actual;
-    balance+=won?cents:-cents;
-    round++;
-    balances.push(balance);
-    const resultSide=actual==='heads'?'正面':'反面';
-    const choiceSide=side==='heads'?'正面':'反面';
-    $('result').textContent=`第 ${round} 局：开出${resultSide}。${won?'赢得':'损失'} ${money(cents)}。`;
+    const checked=document.querySelector('input[name="side"]:checked');
+    if(!checked){$('result').textContent='请先选择正面或反面。';$('result').className='result lose';return;}
+    const side=checked.value,actual=random()<P_HEADS?'heads':'tails',won=side===actual;
+    const after=balance+(won?cents:-cents);
+    if(!Number.isSafeInteger(after)){
+      $('result').textContent='下注金额过大，无法安全记录精确余额。请降低下注金额。';
+      $('result').className='result lose';return;
+    }
+    const before=balance,fraction=cents/before,round=records.length+1;
+    records.push({round,before,amount:cents,side,actual,won,after,fraction});
+    balance=after;balances.push(balance);save();
+    $('result').textContent=`第 ${round} 局：押${sideName(side)}，开出${sideName(actual)}。${won?'赢得':'损失'} ${money(cents)}。`;
     $('result').className='result '+(won?'win':'lose');
-    history.unshift(`第 ${round} 局 · 押${choiceSide} · 出${resultSide} · ${won?'+':'−'}${money(cents)} · 余额 ${money(balance)}`);
-    if(round>=MAX_ROUNDS)$('result').textContent+=' 已完成 300 局。';
-    else if(balance===0)$('result').textContent+=' 余额已耗尽，游戏结束。';
-    if(balance>0&&Number($('amount').value)>balance/100)$('amount').value=(balance/100).toFixed(2);
+    if(round>=MAX_ROUNDS)$('result').textContent+=' 已完成 300 局。请输入分析密码查看报表。';
+    else if(balance===0)$('result').textContent+=' 余额耗尽。请输入分析密码查看报表。';
+    // 不自动把超额下注变成全押，否则会干扰真实行为测量。
+    if(balance>0 && Number($('amount').value)>balance/100){
+      $('amount').value='';
+      $('result').textContent+=' 上一局金额超过当前余额，请重新输入本局下注金额。';
+    }
     draw();
+    if(finished())$('analysis-gate').scrollIntoView({behavior:'smooth',block:'start'});
   });
   $('reset').addEventListener('click',()=>{
-    balance=START;round=0;history=[];balances=[START];
-    $('amount').value='5.00';
-    document.querySelector('input[value="heads"]').checked=true;
-    $('result').textContent='已重置。请选择方向和金额。';
-    $('result').className='result neutral';draw();
+    if(records.length && !window.confirm('重新开始会清除本次游戏记录。建议先在游戏结束后导出 CSV。确定重置吗？'))return;
+    records=[];balances=[START];balance=START;reportUnlocked=false;save();
+    $('amount').value='';document.querySelectorAll('input[name="side"]').forEach(r=>r.checked=false);
+    $('analysis-password').value='';$('unlock-message').textContent='报表仅在密码验证成功后显示。';
+    $('unlock-message').className='unlock-message';
+    $('result').textContent='已重置。请选择方向和金额。';$('result').className='result neutral';draw();
   });
+  $('unlock-form').addEventListener('submit',event=>{
+    event.preventDefault();
+    if(!finished() || !records.length || reportUnlocked)return;
+    if($('analysis-password').value!=='analysis'){
+      $('unlock-message').textContent='密码不正确，请重新输入。';
+      $('unlock-message').className='unlock-message error';
+      $('analysis-password').select();
+      return;
+    }
+    reportUnlocked=true;
+    $('analysis-password').value='';
+    draw();
+    $('report').scrollIntoView({behavior:'smooth',block:'start'});
+  });
+  $('download').addEventListener('click',downloadCsv);
+  $('download-patterns').addEventListener('click',downloadPatternCsv);
+  $('pattern-mode').addEventListener('change',()=>{if(reportUnlocked&&finished())drawPatterns();});
+  restore();
+  if(records.length){
+    const last=records[records.length-1];
+    document.querySelector('input[name="side"][value="'+last.side+'"]').checked=true;
+    $('amount').value=(Math.min(balance,last.amount)/100).toFixed(2);
+    $('result').textContent=finished()?'已恢复已结束的游戏。请输入分析密码查看报表。':'已恢复上次游戏进度，可以继续下注。';
+  }
   draw();
 })();
 </script>
