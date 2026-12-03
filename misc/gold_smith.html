@@ -1,0 +1,2779 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>黄金矿工</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: radial-gradient(circle at top, #3b2614, #170e07);
+      font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      padding: 12px;
+    }
+
+    .game-shell {
+      width: min(1000px, 98vw);
+      background: #2b1a0c;
+      border: 4px solid #d49b35;
+      border-radius: 14px;
+      box-shadow: 0 18px 50px rgba(0, 0, 0, 0.7), inset 0 0 15px rgba(255, 200, 80, 0.2);
+      overflow: hidden;
+    }
+
+    .canvas-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1000 / 720;
+    }
+
+    canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      cursor: pointer;
+    }
+
+    /* 主菜单覆盖层 */
+    .menu-overlay {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      background: rgba(24, 12, 3, 0.56);
+      backdrop-filter: blur(2px);
+    }
+
+    .menu-overlay.hidden {
+      display: none;
+    }
+
+    .menu-title {
+      font-size: clamp(32px, 5vw, 58px);
+      font-weight: 900;
+      color: #ffd740;
+      text-shadow: 0 4px 0 #6e3800, 0 8px 18px rgba(0, 0, 0, 0.65);
+      margin: 0 0 6px;
+      letter-spacing: 4px;
+    }
+
+    .menu-subtitle {
+      font-size: clamp(12px, 1.5vw, 16px);
+      color: #ffe8b3;
+      margin-bottom: 18px;
+      text-align: center;
+    }
+
+    .setup-panel {
+      width: min(760px, 94%);
+      background: rgba(54, 30, 10, 0.88);
+      border: 2px solid #c98a2c;
+      border-radius: 14px;
+      padding: 16px 20px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .avatar-row {
+      display: flex;
+      justify-content: space-around;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .avatar-card {
+      flex: 1;
+      min-width: 230px;
+      background: rgba(255, 215, 120, 0.08);
+      border: 1px solid rgba(255, 200, 90, 0.3);
+      border-radius: 10px;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .avatar-preview {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      border: 2px solid #ffd54f;
+      background: #4e3116;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      overflow: hidden;
+    }
+
+    .avatar-preview img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .avatar-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      font-size: 13px;
+    }
+
+    .avatar-actions strong {
+      color: #ffd54f;
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .btn-small {
+      background: #7c4d1a;
+      color: #fff3d1;
+      border: 1px solid #d49b35;
+      border-radius: 6px;
+      padding: 3px 9px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    .btn-small:hover {
+      background: #9b6021;
+    }
+
+    .btn-small.clear {
+      background: #522922;
+      border-color: #a85648;
+    }
+
+    .seed-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding-top: 8px;
+      border-top: 1px dashed rgba(255, 200, 100, 0.28);
+      font-size: 14px;
+    }
+
+    .seed-row label {
+      color: #ffd54f;
+      font-weight: bold;
+    }
+
+    .seed-input {
+      width: 240px;
+      padding: 6px 10px;
+      border-radius: 7px;
+      border: 1.5px solid #d49b35;
+      background: #1f1207;
+      color: #fff2cc;
+      font-family: Consolas, monospace;
+      font-size: 14px;
+      outline: none;
+      user-select: text;
+      -webkit-user-select: text;
+    }
+
+    .seed-input:focus {
+      border-color: #ffe082;
+      box-shadow: 0 0 8px rgba(255, 213, 79, 0.4);
+    }
+
+    .start-buttons {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .start-btn {
+      padding: 12px 32px;
+      font-size: clamp(16px, 2vw, 22px);
+      font-weight: bold;
+      color: #fff;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: transform 0.12s, filter 0.12s;
+      box-shadow: 0 6px 0 rgba(0, 0, 0, 0.4);
+    }
+
+    .start-btn:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.08);
+    }
+
+    .start-btn:active {
+      transform: translateY(2px);
+    }
+
+    .start-btn.p1 {
+      background: linear-gradient(#ee8f20, #c46809);
+      border: 2px solid #ffd54f;
+    }
+
+    .start-btn.p2 {
+      background: linear-gradient(#3492db, #1c629c);
+      border: 2px solid #81d4fa;
+    }
+
+    .controls-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 8px 14px;
+      background: #1d1107;
+      border-top: 2px solid #6b451c;
+      font-size: 13px;
+      color: #e8cfa0;
+    }
+
+    .controls-bar span b {
+      color: #ffd54f;
+    }
+
+    .btn-mini {
+      background: #5a3818;
+      color: #ffd54f;
+      border: 1px solid #a9742a;
+      border-radius: 6px;
+      padding: 3px 10px;
+      cursor: pointer;
+      font-size: 12px;
+    }
+
+    .btn-mini:hover {
+      background: #734820;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="game-shell">
+    <div class="canvas-wrap">
+      <canvas id="gameCanvas" width="1000" height="720"></canvas>
+
+      <!-- 开局设置覆盖层 -->
+      <div id="menuOverlay" class="menu-overlay">
+        <h1 class="menu-title">黄 金 史 密 斯</h1>
+        <div class="menu-subtitle">右代宫金藏</div>
+
+        <div class="setup-panel">
+          <div class="avatar-row">
+            <div class="avatar-card">
+              <div class="avatar-preview" id="previewP1">👴</div>
+              <div class="avatar-actions">
+                <strong>P1 矿工头像（单人默认）</strong>
+                <div class="btn-row">
+                  <label class="btn-small">
+                    📷 上传图片
+                    <input type="file" id="uploadP1" accept="image/*" hidden />
+                  </label>
+                  <button class="btn-small clear" id="clearP1">还原默认</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="avatar-card">
+              <div class="avatar-preview" id="previewP2">🧔</div>
+              <div class="avatar-actions">
+                <strong>P2 矿工头像（双人模式）</strong>
+                <div class="btn-row">
+                  <label class="btn-small">
+                    📷 上传图片
+                    <input type="file" id="uploadP2" accept="image/*" hidden />
+                  </label>
+                  <button class="btn-small clear" id="clearP2">还原默认</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="seed-row">
+            <label for="seedInput">🌱 地图种子：</label>
+            <input type="text" id="seedInput" class="seed-input" placeholder="输入任意字符或数字作为种子" maxlength="32" />
+            <button class="btn-small" id="regenSeedBtn">🎲 换个随机种子</button>
+          </div>
+        </div>
+
+        <div class="start-buttons">
+          <button class="start-btn p1" id="startP1Btn">⛏ 单人模式</button>
+          <button class="start-btn p2" id="startP2Btn">👥 双人模式</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="controls-bar">
+      <div>
+        <span><b>单人：</b>↓ / S / 空格 / 点击 出钩，↑ / W 扔炸药</span>
+        &nbsp;|&nbsp;
+        <span><b>双人：</b>P1 [S出钩 W炸药] · P2 [↓出钩 ↑炸药]</span>
+      </div>
+      <div style="display:flex; gap:8px; align-items:center;">
+        <button class="btn-mini" id="toggleSoundBtn">🔊 音效: 开</button>
+        <button class="btn-mini" id="backMenuBtn">🏠 返回主菜单</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /**
+     * ============================================================================
+     * 所有游戏物理、矿物属性、C57小鼠加速度、多爪道具参数均在此集中调节
+     * ============================================================================
+     */
+    const CONFIG = {
+      CANVAS_W: 1000,
+      CANVAS_H: 720,
+      HUD_HEIGHT: 112,
+
+      GAME: {
+        levelDuration: 60,        // 每关基础时间（秒）
+        hourglassBonusTime: 20,   // 时间沙漏加成秒数
+        minTargetRatio: 0.35,     // 关卡抽样难度下限（占本关矿脉总价值比例）
+        maxTargetRatio: 0.68,     // 关卡抽样难度上限（占本关矿脉总价值比例）
+        historyTargetDiscount: 0.92, // 累计目标中历史目标折扣（为购买道具留出额度）
+        hookLengthBase: 42,       // 钩子初始长度
+        hookSwingSpeed: 1.75,     // 钩子摆动速度（弧度/秒）
+        hookMaxAngle: 1.28,       // 最大摆动角度（弧度）
+        hookExtendSpeed: 500,     // 钩子伸出速度（像素/秒）
+        hookEmptyRetract: 640,    // 空钩回收速度（像素/秒）
+        hookBasePullForce: 480,   // 基础拉力常数
+        strengthMultiplier: 1.8,  // 大力药水拉力倍率
+        octopusClawCount: 3,      // 章鱼同时发出的爪子数
+        octopusSpreadAngle: 0.22, // 章鱼爪扇形夹角
+        twinClawCount: 2,         // 机械双爪的爪子数（交替发射）
+        laserLength: 560,         // 激光瞄准镜射线长度
+        tntBlastRadius: 125,      // TNT 爆炸半径
+        radarRadius: 82,          // 以飞行中的爪尖为中心，像素
+        radarHalfAngle: Math.PI / 4, // 前向扇形半角，完整扫描角 90°
+        animalTrail: { samples: 6, interval: 0.075, lifetime: 0.45, opacity: 0.32 },
+        minesweeperRadius: 100,
+        track: { rx: 155, ry: 82, angularSpeed: 1.05, minMice: 2, maxMice: 5 },
+
+        // 小猪匀速参数
+        pigSpeedMin: 55,
+        pigSpeedMax: 105,
+
+        // C57 小鼠有界加速度运动参数（加速度可正可负，速度受限于有界区间）
+        mouseAccelMin: -240,      // 加速度下界 (px/s²)
+        mouseAccelMax: 240,       // 加速度上界 (px/s²)
+        mouseSpeedMax: 155,       // 最大横向速度绝对值 (px/s)
+        mouseAccelIntervalMin: 0.35, // 加速度切换最短间隔 (s)
+        mouseAccelIntervalMax: 1.25, // 加速度切换最长间隔 (s)
+      },
+
+      ENTITIES: {
+        gold_small: { name: "小金块", radius: 16, weight: 1.1, value: 50, depthMin: 0.08, depthMax: 0.78 },
+        gold_medium: { name: "中金块", radius: 26, weight: 2.3, value: 150, depthMin: 0.15, depthMax: 0.88 },
+        gold_large: { name: "大金块", radius: 44, weight: 5.2, value: 500, depthMin: 0.42, depthMax: 0.96 },
+        rock_small: { name: "小石头", radius: 19, weight: 2.8, value: 11, depthMin: 0.10, depthMax: 0.85 },
+        rock_large: { name: "大石头", radius: 34, weight: 5.6, value: 22, depthMin: 0.25, depthMax: 0.92 },
+        diamond: { name: "钻石", radius: 13, weight: 0.8, value: 600, depthMin: 0.52, depthMax: 0.97 },
+        pig: { name: "小猪", radius: 22, weight: 1.2, value: 2, depthMin: 0.18, depthMax: 0.72 },
+        pig_diamond: { name: "钻石小猪", radius: 24, weight: 1.3, value: 602, depthMin: 0.35, depthMax: 0.88 },
+        c57_mouse: { name: "C57小鼠", radius: 21, weight: 1.1, value: 10, depthMin: 0.22, depthMax: 0.84, maxDiamonds: 3, weightPerDiamond: 0.25 },
+        bag: { name: "神秘福袋", radius: 22, weight: 1.6, value: 0, depthMin: 0.20, depthMax: 0.90 },
+        tnt: { name: "炸药桶", radius: 22, weight: 1.0, value: 0, depthMin: 0.22, depthMax: 0.86 },
+      },
+
+      SHOP_MAX_SLOTS: 5,
+      SHOP_ITEMS: [
+        {
+          id: "twin_claws",
+          name: "机械双爪",
+          desc: "2个爪子交替出钩！一个在抓时另一个可继续瞄准发射，但禁用炸药",
+          priceMin: 200,
+          priceMax: 460,
+          appearChance: 0.72,
+          clawMod: true
+        },
+        {
+          id: "octopus",
+          name: "章鱼触手",
+          desc: "下一关同时伸出 3 个爪子扇形抓取！",
+          priceMin: 120,
+          priceMax: 480,
+          appearChance: 0.72,
+          clawMod: true
+        },
+        {
+          id: "radar", name: "雷达探测器",
+          desc: "下一关前向扇形追踪黄金、裸钻，直碰照常抓取；与其他爪子装备互斥",
+          priceMin: 300, priceMax: 680, appearChance: 0.78, detector: true
+        },
+        {
+          id: "minesweeper", name: "扫雷器",
+          desc: "下一关自动吸附范围内的TNT并安全回收；与雷达、多爪互斥",
+          priceMin: 160, priceMax: 420, appearChance: 0.78, detector: true
+        },
+        {
+          id: "bomb",
+          name: "炸药",
+          desc: "抓取重物时按上键/W炸毁它，快速收钩",
+          priceMin: 5,
+          priceMax: 160,
+          appearChance: 0.92
+        },
+        {
+          id: "strength",
+          name: "大力药水",
+          desc: "下一关拉动重物速度大幅提升",
+          priceMin: 50,
+          priceMax: 340,
+          appearChance: 0.82
+        },
+        {
+          id: "laser_sight",
+          name: "激光瞄准镜",
+          desc: "下一关钩子摆动时显示延长瞄准虚线",
+          priceMin: 100,
+          priceMax: 280,
+          appearChance: 0.75
+        },
+        {
+          id: "hourglass",
+          name: "时间沙漏",
+          desc: "下一关挖掘时间额外增加 20 秒",
+          priceMin: 100,
+          priceMax: 260,
+          appearChance: 0.75
+        },
+        {
+          id: "clover",
+          name: "幸运草",
+          desc: "下一关福袋开出大奖/大力效果概率翻倍",
+          priceMin: 25,
+          priceMax: 95,
+          appearChance: 0.72
+        },
+        {
+          id: "rock_book",
+          name: "石头收藏书",
+          desc: "下一关所有石头价值翻 3 倍",
+          priceMin: 80,
+          priceMax: 210,
+          appearChance: 0.68
+        },
+        {
+          id: "diamond_polish",
+          name: "宝石抛光液",
+          desc: "下一关钻石、钻石小猪与小鼠钻石价值提升 50%",
+          priceMin: 140,
+          priceMax: 560,
+          appearChance: 0.62
+        }
+      ],
+
+      LEVEL_GEN: {
+        minEntityPadding: 14,
+        maxPlaceAttempts: 140,
+        ARCHETYPES: {
+          balanced: {
+            name: "经典矿脉",
+            counts: { gold_large: 2, gold_medium: 4, gold_small: 5, rock_large: 2, rock_small: 3, diamond: 1, bag: 1, tnt: 1, pig: 1, c57_mouse: 1 }
+          },
+          gold_rush: {
+            name: "黄金狂潮",
+            counts: { gold_large: 3, gold_medium: 6, gold_small: 7, rock_large: 1, rock_small: 2, bag: 2, tnt: 1, c57_mouse: 1 }
+          },
+          pig_farm: {
+            name: "萌宠牧场",
+            counts: { gold_large: 1, rock_small: 1, pig: 2, pig_diamond: 4, c57_mouse: 6, bag: 1, tnt: 2 }
+          },
+          tnt_minefield: {
+            name: "爆破矿区",
+            counts: { gold_large: 3, gold_medium: 3, gold_small: 6, rock_large: 4, rock_small: 2, diamond: 4, tnt: 6, c57_mouse: 1, bag: 1 }
+          },
+          deep_diamond: {
+            name: "钻石深渊",
+            counts: { gold_medium: 3, gold_small: 3, rock_large: 3, rock_small: 4, diamond: 3, pig_diamond: 1, c57_mouse: 2, bag: 2, tnt: 1 }
+          }
+        }
+      }
+    };
+
+    /**
+     * ============================================================================
+     * 音频合成器
+     * ============================================================================
+     */
+    class SoundEngine {
+      constructor() { this.enabled = true; this.ctx = null; }
+      init() {
+        if (!this.ctx) {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (AudioCtx) this.ctx = new AudioCtx();
+        }
+        if (this.ctx && this.ctx.state === "suspended") this.ctx.resume();
+      }
+      playTone(freq, duration, type = "sine", vol = 0.15, slideTo = null) {
+        if (!this.enabled) return;
+        this.init();
+        if (!this.ctx) return;
+        const now = this.ctx.currentTime;
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, now);
+        if (slideTo) osc.frequency.exponentialRampToValueAtTime(slideTo, now + duration);
+        gain.gain.setValueAtTime(vol, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+        osc.connect(gain);
+        gain.connect(this.ctx.destination);
+        osc.start(now);
+        osc.stop(now + duration);
+      }
+      hookShoot() { this.playTone(320, 0.12, "triangle", 0.12, 160); }
+      grabNormal() { this.playTone(240, 0.09, "square", 0.08, 180); }
+      grabHeavy() { this.playTone(130, 0.16, "sawtooth", 0.12, 85); }
+      grabDiamond() {
+        this.playTone(880, 0.12, "sine", 0.14, 1320);
+        setTimeout(() => this.playTone(1320, 0.18, "sine", 0.12, 1760), 70);
+      }
+      scoreCash() {
+        this.playTone(660, 0.08, "triangle", 0.15);
+        setTimeout(() => this.playTone(990, 0.16, "triangle", 0.15), 65);
+      }
+      deny() { this.playTone(180, 0.14, "sawtooth", 0.1, 110); }
+      explosion() {
+        if (!this.enabled) return;
+        this.init();
+        if (!this.ctx) return;
+        const bufferSize = this.ctx.sampleRate * 0.35;
+        const buffer = this.ctx.createBuffer(1, bufferSize, this.ctx.sampleRate);
+        const data = buffer.getChannelData(0);
+        for (let i = 0; i < bufferSize; i++) data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (bufferSize * 0.25));
+        const noise = this.ctx.createBufferSource();
+        noise.buffer = buffer;
+        const filter = this.ctx.createBiquadFilter();
+        filter.type = "lowpass";
+        filter.frequency.value = 600;
+        const gain = this.ctx.createGain();
+        gain.gain.value = 0.35;
+        noise.connect(filter);
+        filter.connect(gain);
+        gain.connect(this.ctx.destination);
+        noise.start();
+      }
+      buy() {
+        this.playTone(523, 0.07, "sine", 0.14);
+        setTimeout(() => this.playTone(784, 0.14, "sine", 0.14), 60);
+      }
+      levelClear() {
+        [523, 659, 784, 1046].forEach((f, idx) => {
+          setTimeout(() => this.playTone(f, 0.18, "triangle", 0.15), idx * 90);
+        });
+      }
+      gameOver() {
+        [392, 349, 311, 261].forEach((f, idx) => {
+          setTimeout(() => this.playTone(f, 0.22, "sawtooth", 0.1), idx * 140);
+        });
+      }
+    }
+    const SFX = new SoundEngine();
+
+    /**
+     * ============================================================================
+     * 几何算法（严格凸包生成）+ 种子迭代与伪随机数
+     * ============================================================================
+     */
+    function hashSeedString(str) {
+      let h = 2166136261 >>> 0;
+      const s = String(str || "DEFAULT");
+      for (let i = 0; i < s.length; i++) {
+        h ^= s.charCodeAt(i);
+        h = Math.imul(h, 16777619);
+      }
+      return (h >>> 0) || 1;
+    }
+
+    // 关卡种子迭代函数：保证由初始种子出发，逐关确定性演化
+    function nextSeedUint32(seed) {
+      let z = (seed + 0x9E3779B9) >>> 0;
+      z = Math.imul(z ^ (z >>> 16), 0x85EBCA6B);
+      z = Math.imul(z ^ (z >>> 13), 0xC2B2AE35);
+      return ((z ^ (z >>> 16)) >>> 0) || 1;
+    }
+
+    function makeDefaultSeedString() {
+      const ts = Date.now().toString(36).toUpperCase();
+      const rnd = Math.floor(Math.random() * 1296).toString(36).toUpperCase().padStart(2, "0");
+      return `GM-${ts}-${rnd}`;
+    }
+
+    class SeededRNG {
+      constructor(seed) { this.state = (seed >>> 0) || 1; }
+      next() {
+        let t = (this.state = (this.state + 0x6D2B79F5) >>> 0);
+        t = Math.imul(t ^ (t >>> 15), t | 1);
+        t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+      }
+      range(min, max) { return min + this.next() * (max - min); }
+      int(min, max) { return Math.floor(this.range(min, max + 1)); }
+      pick(arr) { return arr[Math.floor(this.next() * arr.length)]; }
+      shuffle(arr) {
+        const a = [...arr];
+        for (let i = a.length - 1; i > 0; i--) {
+          const j = Math.floor(this.next() * (i + 1));
+          [a[i], a[j]] = [a[j], a[i]];
+        }
+        return a;
+      }
+    }
+
+    // Andrew 单调链凸包算法：确保生成的黄金/石头为严格凸包
+    function buildConvexPolyMesh(radius, seed) {
+      const rng = new SeededRNG(seed);
+      const pts = [];
+      const sampleCount = 16;
+      for (let i = 0; i < sampleCount; i++) {
+        const ang = (i / sampleCount) * Math.PI * 2 + rng.range(-0.15, 0.15);
+        const rad = radius * rng.range(0.68, 1.04);
+        pts.push({
+          x: Math.cos(ang) * rad,
+          y: Math.sin(ang) * rad * 0.88
+        });
+      }
+      pts.sort((a, b) => (a.x !== b.x ? a.x - b.x : a.y - b.y));
+      const cross = (o, a, b) => (a.x - o.x) * (b.y - o.y) - (a.y - o.y) * (b.x - o.x);
+
+      const lower = [];
+      for (const p of pts) {
+        while (lower.length >= 2 && cross(lower[lower.length - 2], lower[lower.length - 1], p) <= 0) lower.pop();
+        lower.push(p);
+      }
+      const upper = [];
+      for (let i = pts.length - 1; i >= 0; i--) {
+        const p = pts[i];
+        while (upper.length >= 2 && cross(upper[upper.length - 2], upper[upper.length - 1], p) <= 0) upper.pop();
+        upper.push(p);
+      }
+      lower.pop();
+      upper.pop();
+      const hull = lower.concat(upper);
+
+      // 计算凸包质心并向左上光源方向微调作为内部三角剖分顶点
+      let cx = 0, cy = 0;
+      for (const v of hull) { cx += v.x; cy += v.y; }
+      cx /= hull.length;
+      cy /= hull.length;
+      const center = { x: cx - radius * 0.16, y: cy - radius * 0.16 };
+
+      return { hull, center };
+    }
+
+    /**
+     * ============================================================================
+     * 关卡生成器
+     * ============================================================================
+     */
+    const buffKey = id => id.replace(/_([a-z])/g, (_, c) => c.toUpperCase());
+    const DEFAULT_BUFFS = Object.fromEntries(CONFIG.SHOP_ITEMS.filter(i => i.id !== "bomb").map(i => [buffKey(i.id), false]));
+    const isTreasure = e => e.type === "diamond" || e.type.startsWith("gold_");
+    const isAvailable = e => !e.grabbedBy && !e.destroyed;
+    const sq = n => n * n;
+    const HOOK_Y = CONFIG.HUD_HEIGHT - 22;
+    const RADAR_COS2 = sq(Math.cos(CONFIG.GAME.radarHalfAngle));
+    const MOUSE_DIAMOND_OFFSETS = [[], [[-2, -12]], [[-9, -11], [1, -13]], [[-13, -10], [-4, -14], [5, -10]]];
+    // 就地压缩数组，避免每帧创建新的粒子/文字数组。
+    function retain(array, keep) {
+      let n = 0;
+      for (const item of array) if (keep(item)) array[n++] = item;
+      array.length = n;
+    }
+    // 返回线段首次接触圆的比例，Infinity 表示未命中。
+    function segmentHit(x, y, dx, dy, len2, e) {
+      const ox = e.x - x, oy = e.y - y, r = e.radius + 8;
+      const c = ox * ox + oy * oy - r * r;
+      if (c <= 0) return 0;
+      if (!len2) return Infinity;
+      const b = ox * dx + oy * dy;
+      if (b <= 0) return Infinity;
+      const disc = b * b - len2 * c;
+      if (disc < 0) return Infinity;
+      const t = (b - Math.sqrt(disc)) / len2;
+      return t <= 1 ? t : Infinity;
+    }
+    function makeEntity(type, id, x, y, rng, levelSeed, diamondCount) {
+      const def = CONFIG.ENTITIES[type], isMouse = type === "c57_mouse";
+      const isPig = type === "pig" || type === "pig_diamond";
+      const e = {
+        id, type, x, y, radius: def.radius, weight: def.weight, value: def.value,
+        isMover: isPig || isMouse, isPig, isMouse, dir: rng.next() < 0.5 ? 1 : -1,
+        speed: isPig ? rng.range(CONFIG.GAME.pigSpeedMin, CONFIG.GAME.pigSpeedMax) : 0,
+        vx: 0, ax: 0, accelTimer: 0, diamondCount: 0,
+        animPhase: rng.range(0, Math.PI * 2), rotation: rng.range(-0.35, 0.35),
+        mesh: null, grabbedBy: null, destroyed: false
+      };
+      if (type.startsWith("gold_") || type.startsWith("rock_")) e.mesh = buildConvexPolyMesh(def.radius, levelSeed ^ Math.imul(id, 4099));
+      if (isMouse) {
+        e.diamondCount = diamondCount ?? rng.int(0, def.maxDiamonds);
+        e.weight += e.diamondCount * def.weightPerDiamond;
+        e.vx = e.dir * rng.range(35, 95);
+        e.ax = rng.range(CONFIG.GAME.mouseAccelMin, CONFIG.GAME.mouseAccelMax);
+        e.accelTimer = rng.range(CONFIG.GAME.mouseAccelIntervalMin, CONFIG.GAME.mouseAccelIntervalMax);
+      }
+      return e;
+    }
+    function positionTrackMouse(e, track) {
+      const a = track.phase + e.trackOffset;
+      e.x = track.x + track.rx * Math.cos(a);
+      e.y = track.y + track.ry * Math.sin(a);
+      e.vx = -track.rx * Math.sin(a) * track.omega;
+      e.dir = e.vx >= 0 ? 1 : -1;
+    }
+    const LevelGenerator = {
+      pickArchetypeKey(level, rng) {
+        const keys = Object.keys(CONFIG.LEVEL_GEN.ARCHETYPES);
+        if (level === 1) return "balanced";
+        if (level === 2) return rng.next() < 0.65 ? "gold_rush" : rng.pick(keys);
+        return rng.pick(keys);
+      },
+
+      generate(level, prevTarget, levelSeed) {
+        const rng = new SeededRNG(levelSeed);
+
+        const archetypeKey = this.pickArchetypeKey(level, rng);
+        const archetype = CONFIG.LEVEL_GEN.ARCHETYPES[archetypeKey];
+        const scaleFactor = Math.min(1.55, 1 + (level - 1) * 0.08);
+
+        const playTop = CONFIG.HUD_HEIGHT + 58;
+        const playBottom = CONFIG.CANVAS_H - 38;
+        const playHeight = playBottom - playTop;
+        const entities = [];
+        let nextId = 1;
+        const tr = CONFIG.GAME.track;
+        const track = { x: rng.range(280, 720), y: rng.range(390, 510), rx: tr.rx, ry: tr.ry,
+          phase: rng.range(0, Math.PI * 2), omega: tr.angularSpeed * (rng.next() < 0.5 ? -1 : 1) };
+        const mice = rng.int(tr.minMice, tr.maxMice);
+        for (let i = 0; i < mice; i++) {
+          const e = makeEntity("c57_mouse", nextId++, track.x, track.y, rng, levelSeed, 3);
+          e.trackOffset = i * Math.PI * 2 / mice;
+          positionTrackMouse(e, track);
+          entities.push(e);
+        }
+
+        // 分级放置校验：
+        // attempt < 45：严格优先保证独立横向跑道，互不干涉
+        // 45 <= attempt < 105：允许移动单位与静态单位共享深度行（不同 X），但保留 2D 间距及移动单位间最小错位
+        // attempt >= 105：兜底仅做 2D 碰撞校验，确保高密度牧场地图（如大量猪/小鼠）不会丢数量
+        const canPlace = (x, y, r, isMover, attempt) => {
+          const basePad = CONFIG.LEVEL_GEN.minEntityPadding;
+          const pad = attempt < 105 ? basePad : 4;
+          const strictLane = attempt < 45;
+          const moverMinYGap = attempt < 105 ? 12 : 0;
+
+          // 整条椭圆跑道预留空间，而不只是小鼠的初始位置。
+          const clearance = r + CONFIG.ENTITIES.c57_mouse.radius + pad;
+          const d = Math.hypot((x - track.x) / track.rx, (y - track.y) / track.ry);
+          if (Math.abs(d - 1) * Math.min(track.rx, track.ry) < clearance) return false;
+          if (isMover && attempt < 105 && Math.abs(y - track.y) < track.ry + clearance) return false;
+          for (const e of entities) {
+            if (e.trackOffset !== undefined) continue;
+            if (strictLane) {
+              if (isMover) {
+                if (Math.abs(y - e.y) < r + e.radius + (e.isMover ? 14 : 8)) return false;
+              } else if (e.isMover) {
+                if (Math.abs(y - e.y) < r + e.radius + 8) return false;
+              }
+            } else if (isMover && e.isMover && moverMinYGap > 0) {
+              if (Math.abs(y - e.y) < moverMinYGap) return false;
+            }
+
+            if (sq(x - e.x) + sq(y - e.y) < sq(r + e.radius + pad)) return false;
+          }
+          return true;
+        };
+
+        const spawnOrder = [
+          "gold_large", "rock_large", "pig_diamond", "c57_mouse", "pig",
+          "gold_medium", "diamond", "bag", "rock_small", "gold_small", "tnt"
+        ];
+
+        for (const type of spawnOrder) {
+          const baseCount = archetype.counts[type] || 0;
+          if (baseCount === 0) continue;
+          let count = Math.round(baseCount * (type === "tnt" || type === "diamond" ? scaleFactor : 1 + (scaleFactor - 1) * 0.55));
+          if (level === 1 && type === "tnt") count = 0;
+
+          const def = CONFIG.ENTITIES[type];
+          const isMover = type === "pig" || type === "pig_diamond" || type === "c57_mouse";
+
+          for (let i = 0; i < count; i++) {
+            for (let attempt = 0; attempt < CONFIG.LEVEL_GEN.maxPlaceAttempts; attempt++) {
+              let x, y;
+              if (type === "tnt" && entities.length > 3 && rng.next() < 0.6) {
+                const staticAnchors = entities.filter(e => !e.isMover);
+                const anchor = staticAnchors.length > 0 ? rng.pick(staticAnchors) : null;
+                if (anchor) {
+                  const ang = rng.range(0, Math.PI * 2);
+                  const dist = anchor.radius + def.radius + rng.range(18, 46);
+                  x = Math.max(55, Math.min(CONFIG.CANVAS_W - 55, anchor.x + Math.cos(ang) * dist));
+                  y = Math.max(playTop + 20, Math.min(playBottom - 20, anchor.y + Math.sin(ang) * dist));
+                }
+              }
+              if (x === undefined) {
+                x = rng.range(def.radius + 32, CONFIG.CANVAS_W - def.radius - 32);
+                y = playTop + rng.range(def.depthMin, def.depthMax) * playHeight;
+              }
+
+              if (canPlace(x, y, def.radius, isMover, attempt)) {
+                entities.push(makeEntity(type, nextId++, x, y, rng, levelSeed));
+                break;
+              }
+            }
+          }
+        }
+
+        let mapPotentialValue = 0;
+        for (const e of entities) {
+          if (e.type === "bag") mapPotentialValue += 220;
+          else if (e.isMouse) mapPotentialValue += e.value + e.diamondCount * CONFIG.ENTITIES.diamond.value;
+          else if (e.type !== "tnt") mapPotentialValue += e.value;
+        }
+
+        // 累计目标计算：上关目标 * 0.9 + 本关总价值 * 本关抽到难度
+        const ratio = rng.range(CONFIG.GAME.minTargetRatio, CONFIG.GAME.maxTargetRatio);
+        const currentGainTarget = mapPotentialValue * ratio;
+        const discountedHistory = level === 1 ? 0 : prevTarget * CONFIG.GAME.historyTargetDiscount;
+        const targetScore = Math.max(50, Math.round((discountedHistory + currentGainTarget) / 10) * 10);
+
+        return { entities, track, targetScore, archetypeName: archetype.name };
+      },
+
+      generateShopStock(levelSeed) {
+        const shopSeed = nextSeedUint32(levelSeed ^ 0x85EBCA6B);
+        const rng = new SeededRNG(shopSeed);
+        const shuffled = rng.shuffle(CONFIG.SHOP_ITEMS);
+        const stock = [];
+
+        for (const item of shuffled) {
+          if (stock.length >= CONFIG.SHOP_MAX_SLOTS) break;
+          if (rng.next() <= item.appearChance) {
+            const price = Math.floor(rng.range(item.priceMin, item.priceMax + 1));
+            stock.push({ ...item, price, sold: false });
+          }
+        }
+        if (stock.length < 3) {
+          for (const item of shuffled) {
+            if (stock.length >= 3) break;
+            if (!stock.some(s => s.id === item.id)) {
+              const price = Math.floor(rng.range(item.priceMin, item.priceMax + 1));
+              stock.push({ ...item, price, sold: false });
+            }
+          }
+        }
+        return stock;
+      }
+    };
+
+    /**
+     * ============================================================================
+     * 游戏渲染器
+     * ============================================================================
+     */
+    const Renderer = {
+      drawWavyDirt(ctx, level) {
+        if (this.dirtLevel !== level || !this.dirtCanvas) {
+          this.dirtCanvas ||= document.createElement("canvas");
+          this.dirtCanvas.width = CONFIG.CANVAS_W;
+          this.dirtCanvas.height = CONFIG.CANVAS_H;
+          this.paintDirt(this.dirtCanvas.getContext("2d"), level);
+          this.dirtLevel = level;
+        }
+        ctx.drawImage(this.dirtCanvas, 0, 0);
+      },
+
+      // 残影复用动物绘图，按品种、钻石数和朝向缓存轻量精灵。
+      drawAnimalTrail(ctx, e, now) {
+        if (!e.trail) return;
+        const cfg = CONFIG.GAME.animalTrail;
+        this.trailSprites ||= new Map();
+        ctx.save();
+        for (let i = 0; i < e.trailCount; i++) {
+          const p = e.trail[(e.trailHead - e.trailCount + i + cfg.samples) % cfg.samples];
+          const fade = 1 - (now - p.time) / cfg.lifetime;
+          if (fade <= 0 || sq(e.x - p.x) + sq(e.y - p.y) < 36) continue;
+          const key = `${e.type}:${e.diamondCount}:${p.dir}`;
+          let sprite = this.trailSprites.get(key);
+          if (!sprite) {
+            sprite = document.createElement("canvas");
+            sprite.width = 80; sprite.height = 64;
+            this.drawEntity(sprite.getContext("2d"), { ...e, x: 40, y: 32, dir: p.dir, grabbedBy: null }, 0);
+            this.trailSprites.set(key, sprite);
+          }
+          ctx.globalAlpha = cfg.opacity * fade;
+          ctx.drawImage(sprite, p.x - 40, p.y - 32);
+        }
+        ctx.restore();
+      },
+
+      paintDirt(ctx, level) {
+        const top = CONFIG.HUD_HEIGHT;
+        const W = CONFIG.CANVAS_W;
+        const H = CONFIG.CANVAS_H;
+
+        const bgGrad = ctx.createLinearGradient(0, top, 0, H);
+        bgGrad.addColorStop(0, "#d4a56a");
+        bgGrad.addColorStop(0.28, "#b78846");
+        bgGrad.addColorStop(0.75, "#916b1c");
+        bgGrad.addColorStop(1, "#6f4e12");
+        ctx.fillStyle = bgGrad;
+        ctx.fillRect(0, top, W, H - top);
+
+        const drawWaveLayer = (baseY, amp, freq, phase, colorTop, colorBot) => {
+          ctx.beginPath();
+          ctx.moveTo(0, H);
+          for (let x = 0; x <= W; x += 20) {
+            const y = baseY + Math.sin(x * freq + phase) * amp + Math.cos(x * freq * 0.55) * (amp * 0.4);
+            ctx.lineTo(x, y);
+          }
+          ctx.lineTo(W, H);
+          ctx.closePath();
+          const grad = ctx.createLinearGradient(0, baseY - amp, 0, H);
+          grad.addColorStop(0, colorTop);
+          grad.addColorStop(1, colorBot);
+          ctx.fillStyle = grad;
+          ctx.fill();
+
+          ctx.beginPath();
+          for (let x = 0; x <= W; x += 20) {
+            const y = baseY + Math.sin(x * freq + phase) * amp + Math.cos(x * freq * 0.55) * (amp * 0.4);
+            if (x === 0) ctx.moveTo(x, y);
+            else ctx.lineTo(x, y);
+          }
+          ctx.strokeStyle = "rgba(255,230,180,0.28)";
+          ctx.lineWidth = 2;
+          ctx.stroke();
+        };
+
+        drawWaveLayer(top + 165, 16, 0.011, level * 1.1, "#c89c54", "#8a6816");
+        drawWaveLayer(top + 430, 26, 0.009, level * 2.3, "#e4c28f", "#bc9357");
+
+        ctx.fillStyle = "#b58565";
+        ctx.fillRect(0, top - 10, W, 12);
+        ctx.fillStyle = "#221206";
+        ctx.fillRect(0, top + 2, W, 3);
+      },
+
+      drawHUD(ctx, game) {
+        const W = CONFIG.CANVAS_W;
+        const H = CONFIG.HUD_HEIGHT - 10;
+
+        const hudGrad = ctx.createLinearGradient(0, 0, 0, H);
+        hudGrad.addColorStop(0, "#ffdb38");
+        hudGrad.addColorStop(0.85, "#ffc21c");
+        hudGrad.addColorStop(1, "#ff9900");
+        ctx.fillStyle = hudGrad;
+        ctx.fillRect(0, 0, W, H);
+
+        // 左上角仅显示当前金钱与目标分数 + 激活Buff
+        ctx.font = "bold 32px Arial";
+        ctx.textAlign = "left";
+        ctx.fillStyle = "#008f00";
+        ctx.fillText(`$${game.totalScore}`, 26, 36);
+
+        ctx.font = "bold 24px Arial";
+        ctx.fillStyle = "#4d2600";
+        ctx.fillText(`$${game.targetScore}`, 84, 72);
+        ctx.fillStyle = "#ff9900";
+        ctx.fillText(`$${game.targetScore}`, 82, 70);
+
+        ctx.font = "bold 14px Microsoft YaHei";
+        ctx.fillStyle = "#7a4400";
+        ctx.fillText("目标:", 26, 70);
+
+        // 激活中的道具徽章
+        let buffX = 22;
+        const buffList = [];
+        if (game.buffs.twinClaws) buffList.push("⚙双爪");
+        if (game.buffs.octopus) buffList.push("🐙三爪");
+        if (game.buffs.strength) buffList.push("💪大力");
+        if (game.buffs.laserSight) buffList.push("🎯瞄准");
+        if (game.buffs.clover) buffList.push("🍀幸运");
+        if (game.buffs.rockBook) buffList.push("📘石书");
+        if (game.buffs.diamondPolish) buffList.push("💎抛光");
+        if (game.buffs.radar) buffList.push("雷达");
+        if (game.buffs.minesweeper) buffList.push("扫雷");
+        ctx.font = "bold 11px Microsoft YaHei";
+        for (const b of buffList) {
+          ctx.fillStyle = "rgba(80, 38, 0, 0.82)";
+          ctx.fillRect(buffX, 82, 46, 17);
+          ctx.fillStyle = "#ffe57f";
+          ctx.fillText(b, buffX + 4, 94);
+          buffX += 49;
+        }
+
+        // 【炸药移至矿工中间区域】
+        const bombX = game.mode === 2 ? W / 2 : W / 2 - 96;
+        const bombY = 50;
+        this.drawBombCounter(ctx, bombX, bombY, game.bombs, game.buffs.twinClaws);
+
+        // 右侧退出/提前过关按钮
+        const btn = game.exitBtnRect;
+        const canFinishEarly = game.totalScore >= game.targetScore;
+        ctx.save();
+        ctx.fillStyle = canFinishEarly ? "#2ea82e" : "#f5bc18";
+        ctx.strokeStyle = canFinishEarly ? "#9cff9c" : "#ffe775";
+        ctx.lineWidth = 3;
+        this.roundRect(ctx, btn.x, btn.y, btn.w, btn.h, 14, true, true);
+        ctx.fillStyle = canFinishEarly ? "#ffffff" : "#784800";
+        ctx.font = "bold 20px Microsoft YaHei";
+        ctx.textAlign = "center";
+        ctx.fillText(canFinishEarly ? "提前" : "退出", btn.x + btn.w / 2, btn.y + 27);
+        ctx.fillText(canFinishEarly ? "过关" : "本关", btn.x + btn.w / 2, btn.y + 52);
+        ctx.restore();
+
+        ctx.textAlign = "right";
+        ctx.font = "bold 30px Arial";
+        ctx.fillStyle = game.timeLeft <= 10 ? "#d91616" : "#ff5500";
+        ctx.fillText(Math.ceil(game.timeLeft), W - 22, 38);
+
+        ctx.font = "bold 14px Microsoft YaHei";
+        ctx.fillStyle = "#8c4a00";
+        ctx.fillText("时间", W - 72, 34);
+
+        ctx.font = "bold 22px Microsoft YaHei";
+        ctx.fillStyle = "#a65900";
+        ctx.fillText(`第 ${game.level} 关`, W - 22, 72);
+
+        ctx.font = "11px Microsoft YaHei";
+        ctx.fillStyle = "#6e3b00";
+        ctx.fillText(`[${game.archetypeName}] 种子:${game.seedString}`, W - 22, 95);
+      },
+
+      drawBombCounter(ctx, x, y, bombCount, isDisabled) {
+        ctx.save();
+        ctx.translate(x, y);
+
+        ctx.fillStyle = isDisabled ? "rgba(90, 40, 40, 0.72)" : "rgba(122, 68, 12, 0.22)";
+        ctx.strokeStyle = isDisabled ? "#ff5252" : "#b87414";
+        ctx.lineWidth = 2;
+        this.roundRect(ctx, -32, -32, 64, 66, 10, true, true);
+
+        ctx.save();
+        ctx.translate(-10, -8);
+        ctx.rotate(0.28);
+        ctx.fillStyle = isDisabled ? "#8d6e63" : "#e53935";
+        this.roundRect(ctx, -5, -15, 10, 30, 3, true, false);
+        ctx.strokeStyle = "#222";
+        ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        ctx.moveTo(0, -15);
+        ctx.quadraticCurveTo(4, -22, 8, -20);
+        ctx.stroke();
+        ctx.restore();
+
+        ctx.textAlign = "left";
+        ctx.font = "bold 20px Arial";
+        ctx.fillStyle = isDisabled ? "#ffcdd2" : "#b71c1c";
+        ctx.fillText(`×${bombCount}`, 2, -2);
+
+        ctx.textAlign = "center";
+        ctx.font = "bold 11px Microsoft YaHei";
+        if (isDisabled) {
+          ctx.fillStyle = "#ff8a80";
+          ctx.fillText("🚫禁用", 0, 24);
+          ctx.strokeStyle = "rgba(255, 50, 50, 0.85)";
+          ctx.lineWidth = 3;
+          ctx.beginPath();
+          ctx.moveTo(-24, -24);
+          ctx.lineTo(24, 16);
+          ctx.stroke();
+        } else {
+          ctx.fillStyle = "#6e3800";
+          ctx.fillText("炸药", 0, 24);
+        }
+        ctx.restore();
+      },
+
+      drawMiner(ctx, player, isTwoPlayer, time, customAvatar, buffs) {
+        const x = player.pivotX;
+        const y = CONFIG.HUD_HEIGHT - 12;
+
+        ctx.fillStyle = "#c89763";
+        ctx.strokeStyle = "#6e4722";
+        ctx.lineWidth = 2;
+        ctx.fillRect(x - 42, y - 6, 84, 8);
+        ctx.strokeRect(x - 42, y - 6, 84, 8);
+
+        const straining = player.hook.claws.some(c => c.state === "retracting" && c.grabbed && c.grabbed.weight >= 2.5);
+        const shakeX = straining ? Math.sin(time * 45) * 1.5 : 0;
+
+        ctx.save();
+        ctx.translate(x + 14 + shakeX, y - 42);
+
+        ctx.fillStyle = player.id === 1 ? "#b87439" : "#4b79a8";
+        ctx.beginPath();
+        ctx.ellipse(0, 18, 18, 22, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = "#4a2a12";
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+
+        if (customAvatar) {
+          ctx.save();
+          ctx.beginPath();
+          ctx.arc(-4, -10, 17, 0, Math.PI * 2);
+          ctx.closePath();
+          ctx.clip();
+          ctx.drawImage(customAvatar, -21, -27, 34, 34);
+          ctx.restore();
+
+          ctx.strokeStyle = "#ffd54f";
+          ctx.lineWidth = 2.5;
+          ctx.beginPath();
+          ctx.arc(-4, -10, 17, 0, Math.PI * 2);
+          ctx.stroke();
+
+          ctx.fillStyle = "#ffc107";
+          ctx.strokeStyle = "#7a5200";
+          ctx.lineWidth = 1.5;
+          ctx.beginPath();
+          ctx.arc(-4, -18, 15, Math.PI, Math.PI * 2);
+          ctx.fill();
+          ctx.stroke();
+        } else {
+          ctx.fillStyle = "#f7c7a3";
+          ctx.beginPath();
+          ctx.arc(-4, -8, 14, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.stroke();
+
+          ctx.fillStyle = "#d9dce0";
+          ctx.beginPath();
+          ctx.arc(-6, -16, 13, Math.PI, Math.PI * 2);
+          ctx.fill();
+          ctx.beginPath();
+          ctx.arc(-6, 1, 12, 0, Math.PI);
+          ctx.fill();
+
+          ctx.fillStyle = "#222";
+          ctx.beginPath();
+          ctx.arc(-9, -9, 2, 0, Math.PI * 2);
+          ctx.arc(-1, -9, 2, 0, Math.PI * 2);
+          ctx.fill();
+
+          if (straining) {
+            ctx.fillStyle = "#fff";
+            ctx.fillRect(-10, -2, 10, 4);
+            ctx.strokeStyle = "#333";
+            ctx.strokeRect(-10, -2, 10, 4);
+          }
+        }
+        ctx.restore();
+
+        // 绞盘线轴
+        ctx.save();
+        ctx.translate(x, y - 24);
+        ctx.fillStyle = buffs.twinClaws ? "#37474f" : "#3a3a3a";
+        ctx.fillRect(-16, -12, 32, 24);
+        ctx.fillStyle = buffs.twinClaws ? "#78909c" : "#965d28";
+        ctx.fillRect(-20, -14, 6, 28);
+        ctx.fillRect(14, -14, 6, 28);
+
+        const isMoving = player.hook.claws.some(c => c.state !== "idle");
+        const crankAngle = isMoving ? time * 10 : 0;
+        ctx.strokeStyle = "#cfd4da";
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.moveTo(20, 0);
+        ctx.lineTo(28, Math.sin(crankAngle) * 10);
+        ctx.stroke();
+        ctx.fillStyle = "#e65100";
+        ctx.beginPath();
+        ctx.arc(28, Math.sin(crankAngle) * 10, 3.5, 0, Math.PI * 2);
+        ctx.fill();
+
+        if (buffs.octopus) {
+          ctx.save();
+          ctx.translate(0, -16);
+          ctx.fillStyle = "#ba68c8";
+          ctx.strokeStyle = "#6a1b9a";
+          ctx.lineWidth = 1.5;
+          ctx.beginPath();
+          ctx.arc(0, 0, 10, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.stroke();
+          ctx.fillStyle = "#fff";
+          ctx.beginPath();
+          ctx.arc(-3.5, -1, 2.2, 0, Math.PI * 2);
+          ctx.arc(3.5, -1, 2.2, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillStyle = "#222";
+          ctx.beginPath();
+          ctx.arc(-3.5, -1, 1, 0, Math.PI * 2);
+          ctx.arc(3.5, -1, 1, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        } else if (buffs.twinClaws) {
+          ctx.save();
+          ctx.translate(0, -15);
+          ctx.fillStyle = "#00bcd4";
+          ctx.strokeStyle = "#006064";
+          ctx.lineWidth = 1.5;
+          this.roundRect(ctx, -11, -6, 22, 11, 3, true, true);
+          ctx.fillStyle = "#e0f7fa";
+          ctx.beginPath();
+          ctx.arc(-4, -0.5, 2.5, 0, Math.PI * 2);
+          ctx.arc(4, -0.5, 2.5, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
+        ctx.restore();
+
+        if (isTwoPlayer) {
+          ctx.textAlign = "center";
+          ctx.font = "bold 24px Arial";
+          ctx.fillStyle = "#008500";
+          ctx.fillText(`$${player.score}`, x, CONFIG.HUD_HEIGHT + 34);
+          ctx.font = "bold 12px Microsoft YaHei";
+          ctx.fillStyle = player.id === 1 ? "#7a3b00" : "#154370";
+          ctx.fillText(`P${player.id}`, x, CONFIG.HUD_HEIGHT + 50);
+        }
+      },
+
+      drawHook(ctx, player, buffs, time) {
+        const h = player.hook;
+        const px = player.pivotX;
+        const py = HOOK_Y;
+        const hasOctopus = buffs.octopus;
+        const hasTwin = buffs.twinClaws;
+        const hasLaser = buffs.laserSight;
+
+        let laserDrawnForIdle = false;
+
+        for (let i = 0; i < h.claws.length; i++) {
+          const claw = h.claws[i];
+          const ang = claw.state === "idle" ? (h.angle + claw.angleOffset) : claw.shotAngle;
+          const idle = claw.state === "idle";
+          const tipX = idle ? px + Math.sin(ang) * CONFIG.GAME.hookLengthBase : claw.x;
+          const tipY = idle ? py + Math.cos(ang) * CONFIG.GAME.hookLengthBase : claw.y;
+          if (claw.state === "extending" && (buffs.radar || buffs.minesweeper)) {
+            ctx.save();
+            const radar = buffs.radar;
+            const G = CONFIG.GAME, radius = radar ? G.radarRadius : G.minesweeperRadius;
+            const color = radar ? "#71f0bb" : "#ffce73";
+            ctx.beginPath();
+            if (radar) {
+              const heading = Math.PI / 2 - ang;
+              ctx.moveTo(tipX, tipY);
+              ctx.arc(tipX, tipY, radius, heading - G.radarHalfAngle, heading + G.radarHalfAngle);
+              ctx.closePath();
+            } else ctx.arc(tipX, tipY, radius, 0, Math.PI * 2);
+            ctx.globalAlpha = 0.13;
+            ctx.fillStyle = color;
+            ctx.fill();
+            ctx.globalAlpha = 0.8;
+            ctx.strokeStyle = color;
+            ctx.lineWidth = 1.5;
+            ctx.setLineDash([5, 6]);
+            ctx.stroke();
+            ctx.restore();
+          }
+
+          if (hasLaser && claw.state === "idle" && (!hasTwin || !laserDrawnForIdle)) {
+            laserDrawnForIdle = true;
+            ctx.save();
+            ctx.setLineDash([7, 7]);
+            ctx.strokeStyle = hasOctopus ? "rgba(224, 64, 251, 0.55)" : (hasTwin ? "rgba(0, 229, 255, 0.6)" : "rgba(255, 50, 50, 0.6)");
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.moveTo(tipX, tipY);
+            ctx.lineTo(
+              px + Math.sin(ang) * CONFIG.GAME.laserLength,
+              py + Math.cos(ang) * CONFIG.GAME.laserLength
+            );
+            ctx.stroke();
+            ctx.restore();
+          }
+
+          ctx.beginPath();
+          ctx.moveTo(px, py);
+          if (claw.bend && !idle) ctx.lineTo(claw.bend.x, claw.bend.y);
+          ctx.lineTo(tipX, tipY);
+          ctx.strokeStyle = hasOctopus ? "#7b1fa2" : (hasTwin ? (i === 0 ? "#00838f" : "#37474f") : "#2b2b2b");
+          ctx.lineWidth = hasOctopus ? 3 : 2.4;
+          ctx.stroke();
+
+          if (claw.grabbed) this.drawEntity(ctx, claw.grabbed, time);
+
+          ctx.save();
+          ctx.translate(tipX, tipY);
+          ctx.rotate(-ang);
+          const openSpread = claw.grabbed ? 0.42 : 0.72;
+          ctx.strokeStyle = hasOctopus ? "#ce93d8" : (hasTwin ? (i === 0 ? "#4dd0e1" : "#90a4ae") : "#7a7e85");
+          ctx.lineWidth = 4;
+          ctx.lineCap = "round";
+
+          ctx.beginPath();
+          ctx.moveTo(0, 0);
+          ctx.lineTo(-Math.sin(openSpread) * 15, Math.cos(openSpread) * 14);
+          ctx.lineTo(-Math.sin(openSpread) * 10, Math.cos(openSpread) * 22);
+          ctx.stroke();
+
+          ctx.beginPath();
+          ctx.moveTo(0, 0);
+          ctx.lineTo(Math.sin(openSpread) * 15, Math.cos(openSpread) * 14);
+          ctx.lineTo(Math.sin(openSpread) * 10, Math.cos(openSpread) * 22);
+          ctx.stroke();
+
+          ctx.fillStyle = hasOctopus ? "#ab47bc" : (hasTwin ? "#00bcd4" : "#a9afb8");
+          ctx.beginPath();
+          ctx.arc(0, 0, 4.5, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
+      },
+
+      drawConvexTriangulatedOre(ctx, e, isGold) {
+        const { hull, center } = e.mesh;
+        const rot = e.rotation;
+
+        const cosR = Math.cos(-rot);
+        const sinR = Math.sin(-rot);
+        const lx = -0.707 * cosR - (-0.707) * sinR;
+        const ly = -0.707 * sinR + (-0.707) * cosR;
+
+        ctx.rotate(rot);
+
+        for (let i = 0; i < hull.length; i++) {
+          const v1 = hull[i];
+          const v2 = hull[(i + 1) % hull.length];
+          const mx = (v1.x + v2.x) * 0.5;
+          const my = (v1.y + v2.y) * 0.5;
+
+          const ex = v2.x - v1.x;
+          const ey = v2.y - v1.y;
+          let nx = ey;
+          let ny = -ex;
+          if (nx * (mx - center.x) + ny * (my - center.y) < 0) {
+            nx = -nx;
+            ny = -ny;
+          }
+          const nLen = Math.hypot(nx, ny) || 1;
+          nx /= nLen;
+          ny /= nLen;
+
+          const light = Math.max(0, Math.min(1, (nx * lx + ny * ly) * 0.5 + 0.5));
+          const facetJitter = ((i * 37 + e.id * 13) % 10) / 100 - 0.05;
+          const t = Math.max(0, Math.min(1, light + facetJitter));
+
+          const grad = ctx.createLinearGradient(center.x, center.y, mx, my);
+          if (isGold) {
+            const innerHue = Math.round(45 + t * 10);
+            const innerLight = Math.round(62 + t * 28);
+            const outerLight = Math.round(30 + t * 34);
+            grad.addColorStop(0, `hsl(${innerHue}, 100%, ${innerLight}%)`);
+            grad.addColorStop(1, `hsl(${40 + t * 8}, 95%, ${outerLight}%)`);
+          } else {
+            const innerLight = Math.round(46 + t * 28);
+            const outerLight = Math.round(24 + t * 26);
+            grad.addColorStop(0, `hsl(220, 10%, ${innerLight}%)`);
+            grad.addColorStop(1, `hsl(220, 8%, ${outerLight}%)`);
+          }
+
+          ctx.beginPath();
+          ctx.moveTo(center.x, center.y);
+          ctx.lineTo(v1.x, v1.y);
+          ctx.lineTo(v2.x, v2.y);
+          ctx.closePath();
+          ctx.fillStyle = grad;
+          ctx.fill();
+
+          ctx.strokeStyle = isGold ? "rgba(255, 245, 170, 0.22)" : "rgba(220, 226, 235, 0.16)";
+          ctx.lineWidth = 1;
+          ctx.stroke();
+        }
+
+        ctx.beginPath();
+        for (let i = 0; i < hull.length; i++) {
+          if (i === 0) ctx.moveTo(hull[i].x, hull[i].y);
+          else ctx.lineTo(hull[i].x, hull[i].y);
+        }
+        ctx.closePath();
+        ctx.strokeStyle = isGold ? "#754c00" : "#34373d";
+        ctx.lineWidth = 2.2;
+        ctx.stroke();
+
+        if (isGold) {
+          ctx.fillStyle = "rgba(255, 255, 235, 0.68)";
+          ctx.beginPath();
+          ctx.ellipse(center.x - e.radius * 0.1, center.y - e.radius * 0.1, e.radius * 0.16, e.radius * 0.09, -0.5, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      },
+
+      drawSmallDiamond(ctx, x, y, scale = 1) {
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.scale(scale, scale);
+        ctx.fillStyle = "#5ef2ff";
+        ctx.strokeStyle = "#008da6";
+        ctx.lineWidth = 1.4;
+        ctx.beginPath();
+        ctx.moveTo(-6, -4);
+        ctx.lineTo(6, -4);
+        ctx.lineTo(9, 0);
+        ctx.lineTo(0, 8);
+        ctx.lineTo(-9, 0);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+        ctx.fillStyle = "#d9ffff";
+        ctx.beginPath();
+        ctx.moveTo(-3, -4);
+        ctx.lineTo(3, -4);
+        ctx.lineTo(0, 6);
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
+      },
+
+      drawEntity(ctx, e, time) {
+        ctx.save();
+        ctx.translate(e.x, e.y);
+
+        if (e.mesh) {
+          if (!e.oreSprite) {
+            const sprite = document.createElement("canvas");
+            sprite.width = sprite.height = Math.ceil(e.radius * 2.2 + 8);
+            const sc = sprite.getContext("2d");
+            sc.translate(sprite.width / 2, sprite.height / 2);
+            this.drawConvexTriangulatedOre(sc, e, e.type.startsWith("gold_"));
+            e.oreSprite = sprite;
+          }
+          ctx.drawImage(e.oreSprite, -e.oreSprite.width / 2, -e.oreSprite.height / 2);
+        } else if (e.type === "diamond") {
+          const r = e.radius;
+          const sparkle = 0.85 + Math.sin(time * 5 + e.id) * 0.15;
+          ctx.scale(sparkle, sparkle);
+          ctx.fillStyle = "#5ef2ff";
+          ctx.strokeStyle = "#008da6";
+          ctx.lineWidth = 1.8;
+          ctx.beginPath();
+          ctx.moveTo(-r * 0.65, -r * 0.45);
+          ctx.lineTo(r * 0.65, -r * 0.45);
+          ctx.lineTo(r, -r * 0.05);
+          ctx.lineTo(0, r);
+          ctx.lineTo(-r, -r * 0.05);
+          ctx.closePath();
+          ctx.fill();
+          ctx.stroke();
+          ctx.fillStyle = "#d9ffff";
+          ctx.beginPath();
+          ctx.moveTo(-r * 0.4, -r * 0.45);
+          ctx.lineTo(r * 0.4, -r * 0.45);
+          ctx.lineTo(0, r * 0.7);
+          ctx.closePath();
+          ctx.fill();
+        } else if (e.isMouse) {
+          const facing = e.grabbedBy ? 1 : e.dir;
+          ctx.scale(facing, 1);
+          const speedRatio = Math.min(1.3, Math.abs(e.vx) / 100);
+          const bob = Math.sin(time * (10 + speedRatio * 10) + e.animPhase) * 1.8;
+          ctx.translate(0, bob);
+
+          ctx.strokeStyle = "#f48fb1";
+          ctx.lineWidth = 3;
+          ctx.lineCap = "round";
+          ctx.beginPath();
+          ctx.moveTo(-16, 4);
+          ctx.quadraticCurveTo(-26, -2 + Math.sin(time * 14 + e.id) * 6, -33, 5);
+          ctx.stroke();
+
+          ctx.fillStyle = "#f48fb1";
+          const legSwing = Math.sin(time * 18 + e.animPhase) * (3 + speedRatio * 3);
+          ctx.fillRect(-10 + legSwing, 9, 4, 7);
+          ctx.fillRect(6 - legSwing, 9, 4, 7);
+
+          ctx.fillStyle = "#22252a";
+          ctx.strokeStyle = "#0e0f12";
+          ctx.lineWidth = 1.8;
+          ctx.beginPath();
+          ctx.ellipse(-1, 3, 17, 11, 0, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.stroke();
+
+          ctx.beginPath();
+          ctx.moveTo(8, -5);
+          ctx.lineTo(23, 3);
+          ctx.lineTo(10, 10);
+          ctx.closePath();
+          ctx.fill();
+          ctx.stroke();
+
+          ctx.fillStyle = "#3c414a";
+          ctx.beginPath();
+          ctx.ellipse(-2, -1, 10, 4, 0, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.fillStyle = "#22252a";
+          ctx.beginPath();
+          ctx.arc(8, -8, 6.5, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillStyle = "#f48fb1";
+          ctx.beginPath();
+          ctx.arc(8.5, -8, 3.8, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.fillStyle = "#ff80ab";
+          ctx.beginPath();
+          ctx.arc(23, 3, 2.5, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillStyle = "#ffffff";
+          ctx.beginPath();
+          ctx.arc(13, 0, 1.8, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillStyle = "#000";
+          ctx.beginPath();
+          ctx.arc(13.5, 0, 1.1, 0, Math.PI * 2);
+          ctx.fill();
+
+          const dCount = e.diamondCount || 0;
+          const offsets = MOUSE_DIAMOND_OFFSETS[dCount];
+          for (const [dx, dy] of offsets) {
+            this.drawSmallDiamond(ctx, dx, dy, 0.88);
+          }
+        } else if (e.isPig) {
+          const facing = e.grabbedBy ? 1 : e.dir;
+          ctx.scale(facing, 1);
+          ctx.translate(0, Math.sin(time * 12 + e.animPhase) * 2);
+
+          ctx.fillStyle = "#f2859c";
+          const legSwing = Math.sin(time * 16 + e.animPhase) * 4;
+          ctx.fillRect(-14 + legSwing, 10, 5, 10);
+          ctx.fillRect(6 - legSwing, 10, 5, 10);
+
+          ctx.fillStyle = "#ffadc2";
+          ctx.strokeStyle = "#c95b77";
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.ellipse(0, 2, 20, 14, 0, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.stroke();
+
+          ctx.beginPath();
+          ctx.moveTo(8, -10);
+          ctx.lineTo(14, -19);
+          ctx.lineTo(17, -7);
+          ctx.fill();
+          ctx.stroke();
+
+          ctx.fillStyle = "#ff85a3";
+          ctx.beginPath();
+          ctx.ellipse(20, 3, 6, 5, 0, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.stroke();
+
+          ctx.fillStyle = "#222";
+          ctx.beginPath();
+          ctx.arc(13, -3, 2.2, 0, Math.PI * 2);
+          ctx.fill();
+
+          if (e.type === "pig_diamond") {
+            this.drawSmallDiamond(ctx, -2, -16, 1.0);
+          }
+        } else if (e.type === "bag") {
+          const r = e.radius;
+          const grad = ctx.createRadialGradient(-4, -4, 2, 0, 4, r);
+          grad.addColorStop(0, "#ffe8b3");
+          grad.addColorStop(1, "#bd8a40");
+          ctx.fillStyle = grad;
+          ctx.strokeStyle = "#5c3b12";
+          ctx.lineWidth = 2;
+
+          ctx.beginPath();
+          ctx.moveTo(-8, -r * 0.9);
+          ctx.lineTo(-4, -r * 0.55);
+          ctx.lineTo(4, -r * 0.55);
+          ctx.lineTo(8, -r * 0.9);
+          ctx.lineTo(3, -r * 0.8);
+          ctx.lineTo(0, -r * 0.95);
+          ctx.lineTo(-3, -r * 0.8);
+          ctx.closePath();
+          ctx.fill();
+          ctx.stroke();
+
+          ctx.beginPath();
+          ctx.ellipse(0, 4, r * 0.88, r * 0.82, 0, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.stroke();
+
+          ctx.fillStyle = "#ff4d00";
+          ctx.font = "bold 24px Arial";
+          ctx.textAlign = "center";
+          ctx.textBaseline = "middle";
+          ctx.fillText("?", 0, 6);
+        } else if (e.type === "tnt") {
+          const r = e.radius;
+          ctx.fillStyle = e.disarmed ? "#438b68" : "#d9362b";
+          ctx.strokeStyle = "#4f100b";
+          ctx.lineWidth = 2;
+          this.roundRect(ctx, -r * 0.8, -r * 0.9, r * 1.6, r * 1.8, 4, true, true);
+          ctx.fillStyle = "#fff2b2";
+          ctx.fillRect(-r * 0.8, -8, r * 1.6, 16);
+          ctx.fillStyle = "#b3190e";
+          ctx.font = "bold 12px Arial";
+          ctx.textAlign = "center";
+          ctx.textBaseline = "middle";
+          ctx.fillText(e.disarmed ? "SAFE" : "TNT", 0, 1);
+        }
+        ctx.restore();
+      },
+
+      drawShop(ctx, game) {
+        const W = CONFIG.CANVAS_W;
+        const H = CONFIG.CANVAS_H;
+
+        ctx.fillStyle = "#6e4219";
+        ctx.fillRect(0, 0, W, H);
+        ctx.strokeStyle = "#4d2c0e";
+        ctx.lineWidth = 3;
+        for (let x = 80; x < W; x += 140) {
+          ctx.beginPath();
+          ctx.moveTo(x, 0);
+          ctx.lineTo(x + 12, H);
+          ctx.stroke();
+        }
+
+        ctx.textAlign = "center";
+        ctx.font = "bold 44px Microsoft YaHei";
+        ctx.fillStyle = "#7a4400";
+        ctx.fillText("黄 金 矿 工 商 店", W / 2 + 3, 68);
+        ctx.fillStyle = "#ffcc00";
+        ctx.fillText("黄 金 矿 工 商 店", W / 2, 65);
+
+        ctx.textAlign = "left";
+        ctx.font = "bold 26px Arial";
+        ctx.fillStyle = "#7aff7a";
+        ctx.fillText(`当前资金: $${game.totalScore}`, 42, 62);
+        ctx.font = "bold 16px Microsoft YaHei";
+        ctx.fillStyle = "#ffe082";
+        ctx.fillText(`第 ${game.level} 关已通过！准备进入第 ${game.level + 1} 关`, 42, 92);
+
+        const nextBtn = game.nextLevelBtnRect;
+        ctx.fillStyle = "#0b7a0b";
+        ctx.strokeStyle = "#4cff4c";
+        ctx.lineWidth = 3;
+        this.roundRect(ctx, nextBtn.x, nextBtn.y, nextBtn.w, nextBtn.h, 10, true, true);
+        ctx.fillStyle = "#ffffff";
+        ctx.font = "bold 24px Microsoft YaHei";
+        ctx.textAlign = "center";
+        ctx.fillText("下一关 ▶", nextBtn.x + nextBtn.w / 2, nextBtn.y + 39);
+
+        ctx.fillStyle = "#ffffff";
+        ctx.strokeStyle = "#222";
+        ctx.lineWidth = 3;
+        this.roundRect(ctx, 42, 165, 650, 125, 16, true, true);
+        ctx.beginPath();
+        ctx.moveTo(600, 290);
+        ctx.lineTo(665, 330);
+        ctx.lineTo(645, 290);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.fillStyle = "#222";
+        ctx.textAlign = "left";
+        ctx.font = "21px Microsoft YaHei";
+        ctx.fillText(game.shopMessage || "点击下面的物品即可购买，买好后点击“下一关”！", 68, 215);
+        ctx.font = "15px Microsoft YaHei";
+        ctx.fillStyle = "#666";
+        ctx.fillText(game.shopHoverDesc || "提示：雷达、扫雷器、机械双爪、章鱼触手四种装备只能选择一种。", 68, 255, 595);
+
+        ctx.save();
+        ctx.translate(840, 360);
+        ctx.fillStyle = "#ffffff";
+        ctx.strokeStyle = "#333";
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        ctx.ellipse(0, 75, 70, 62, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+        ctx.fillStyle = "#ffd1a8";
+        ctx.beginPath();
+        ctx.arc(0, -10, 50, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+        ctx.fillStyle = "#2b2b2b";
+        ctx.beginPath();
+        ctx.arc(0, -25, 48, Math.PI, Math.PI * 2);
+        ctx.fill();
+        ctx.beginPath();
+        ctx.ellipse(-18, 10, 17, 6, -0.2, 0, Math.PI * 2);
+        ctx.ellipse(18, 10, 17, 6, 0.2, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = "#222";
+        ctx.beginPath();
+        ctx.arc(-18, -14, 5, 0, Math.PI * 2);
+        ctx.arc(18, -14, 5, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = "#fff";
+        ctx.beginPath();
+        ctx.arc(0, 24, 14, 0, Math.PI);
+        ctx.fill();
+        ctx.stroke();
+        ctx.restore();
+
+        ctx.fillStyle = "#e0bd7b";
+        ctx.fillRect(0, 495, W, 36);
+        ctx.fillStyle = "#b88625";
+        ctx.fillRect(0, 531, W, H - 531);
+
+        game.shopStock.forEach((item, idx) => {
+          const box = game.getShopItemRect(idx);
+          const cx = box.x + box.w / 2;
+          const cy = box.y + 52;
+
+          if (item.sold) {
+            ctx.fillStyle = "rgba(0,0,0,0.28)";
+            this.roundRect(ctx, box.x, box.y, box.w, box.h, 10, true, false);
+            ctx.fillStyle = "#cccccc";
+            ctx.textAlign = "center";
+            ctx.font = "bold 18px Microsoft YaHei";
+            ctx.fillText("已售出", cx, cy + 12);
+            return;
+          }
+
+          if (game.shopHoverIdx === idx) {
+            ctx.fillStyle = "rgba(255, 235, 130, 0.22)";
+            this.roundRect(ctx, box.x - 4, box.y - 4, box.w + 8, box.h + 8, 12, true, false);
+          }
+
+          this.drawShopIcon(ctx, item.id, cx, cy);
+
+          ctx.textAlign = "center";
+          ctx.font = "bold 16px Microsoft YaHei";
+          ctx.fillStyle = "#fff5d6";
+          ctx.fillText(item.name, cx, box.y + 115);
+
+          ctx.font = "bold 26px Arial";
+          ctx.fillStyle = game.totalScore >= item.price ? "#00cc00" : "#ff4d4d";
+          ctx.fillText(`$${item.price}`, cx, box.y + 146);
+        });
+      },
+
+      drawShopIcon(ctx, id, x, y) {
+        ctx.save();
+        ctx.translate(x, y);
+        if (id === "twin_claws") {
+          ctx.fillStyle = "#00bcd4";
+          ctx.strokeStyle = "#006064";
+          ctx.lineWidth = 2;
+          this.roundRect(ctx, -26, -24, 52, 16, 4, true, true);
+          for (const ox of [-15, 15]) {
+            ctx.strokeStyle = "#cfd8dc";
+            ctx.lineWidth = 4;
+            ctx.beginPath();
+            ctx.moveTo(ox, -8);
+            ctx.lineTo(ox, 16);
+            ctx.stroke();
+            ctx.beginPath();
+            ctx.moveTo(ox, 16);
+            ctx.lineTo(ox - 9, 28);
+            ctx.moveTo(ox, 16);
+            ctx.lineTo(ox + 9, 28);
+            ctx.stroke();
+          }
+        } else if (id === "octopus") {
+          ctx.fillStyle = "#ba68c8";
+          ctx.strokeStyle = "#4a148c";
+          ctx.lineWidth = 2;
+          for (const offset of [-18, 0, 18]) {
+            ctx.beginPath();
+            ctx.moveTo(offset * 0.4, 8);
+            ctx.quadraticCurveTo(offset * 1.1, 24, offset, 36);
+            ctx.lineWidth = 6;
+            ctx.strokeStyle = "#9c27b0";
+            ctx.stroke();
+          }
+          ctx.lineWidth = 2;
+          ctx.strokeStyle = "#4a148c";
+          ctx.beginPath();
+          ctx.arc(0, -6, 22, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.stroke();
+          ctx.fillStyle = "#fff";
+          ctx.beginPath();
+          ctx.arc(-8, -6, 5, 0, Math.PI * 2);
+          ctx.arc(8, -6, 5, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillStyle = "#222";
+          ctx.beginPath();
+          ctx.arc(-8, -6, 2.5, 0, Math.PI * 2);
+          ctx.arc(8, -6, 2.5, 0, Math.PI * 2);
+          ctx.fill();
+        } else if (id === "radar" || id === "minesweeper") {
+          const radar = id === "radar";
+          ctx.fillStyle = "#263b36";
+          ctx.strokeStyle = radar ? "#69e7ae" : "#ffd16b";
+          ctx.lineWidth = 3;
+          this.roundRect(ctx, -30, -30, 60, 60, 9, true, true);
+          for (const r of [10, 21]) {
+            ctx.beginPath(); ctx.arc(0, 0, r, 0, Math.PI * 2); ctx.stroke();
+          }
+          ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(16, -16); ctx.stroke();
+          ctx.fillStyle = ctx.strokeStyle;
+          ctx.beginPath(); ctx.arc(-12, 8, 4, 0, Math.PI * 2); ctx.fill();
+        } else if (id === "laser_sight") {
+          ctx.fillStyle = "#455a64";
+          ctx.strokeStyle = "#263238";
+          ctx.lineWidth = 2;
+          this.roundRect(ctx, -28, -12, 56, 24, 6, true, true);
+          ctx.fillStyle = "#ff1744";
+          ctx.beginPath();
+          ctx.arc(24, 0, 7, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.strokeStyle = "rgba(255, 50, 50, 0.85)";
+          ctx.setLineDash([4, 4]);
+          ctx.beginPath();
+          ctx.moveTo(31, 0);
+          ctx.lineTo(52, 0);
+          ctx.stroke();
+        } else if (id === "hourglass") {
+          ctx.strokeStyle = "#ffb300";
+          ctx.lineWidth = 4;
+          ctx.beginPath();
+          ctx.moveTo(-20, -28);
+          ctx.lineTo(20, -28);
+          ctx.moveTo(-20, 28);
+          ctx.lineTo(20, 28);
+          ctx.stroke();
+          ctx.fillStyle = "rgba(225, 245, 254, 0.85)";
+          ctx.strokeStyle = "#0288d1";
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.moveTo(-16, -26);
+          ctx.lineTo(16, -26);
+          ctx.lineTo(0, 0);
+          ctx.lineTo(16, 26);
+          ctx.lineTo(-16, 26);
+          ctx.lineTo(0, 0);
+          ctx.closePath();
+          ctx.fill();
+          ctx.stroke();
+          ctx.fillStyle = "#ffca28";
+          ctx.beginPath();
+          ctx.moveTo(-11, 25);
+          ctx.lineTo(11, 25);
+          ctx.lineTo(0, 10);
+          ctx.closePath();
+          ctx.fill();
+        } else if (id === "bomb") {
+          ctx.rotate(0.25);
+          ctx.fillStyle = "#f22216";
+          this.roundRect(ctx, -9, -32, 18, 64, 6, true, false);
+          ctx.strokeStyle = "#222";
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.moveTo(0, -32);
+          ctx.quadraticCurveTo(8, -46, 15, -42);
+          ctx.stroke();
+        } else if (id === "strength") {
+          ctx.fillStyle = "#f5d76e";
+          ctx.strokeStyle = "#a67c00";
+          ctx.lineWidth = 2.5;
+          ctx.beginPath();
+          ctx.arc(0, 8, 32, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.stroke();
+          ctx.fillRect(-10, -34, 20, 14);
+          ctx.strokeRect(-10, -34, 20, 14);
+          ctx.fillStyle = "#5c3b00";
+          ctx.font = "bold 17px Arial";
+          ctx.textAlign = "center";
+          ctx.fillText("XX X", 0, 14);
+        } else if (id === "clover") {
+          ctx.fillStyle = "#16a82b";
+          ctx.strokeStyle = "#084f12";
+          ctx.lineWidth = 2;
+          for (const [lx, ly] of [[-13, -13], [13, -13], [-13, 10], [13, 10]]) {
+            ctx.beginPath();
+            ctx.arc(lx, ly, 13, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.stroke();
+          }
+          ctx.beginPath();
+          ctx.moveTo(0, 10);
+          ctx.quadraticCurveTo(4, 32, -5, 44);
+          ctx.stroke();
+        } else if (id === "rock_book") {
+          ctx.fillStyle = "#3c6cb5";
+          ctx.strokeStyle = "#1e3a66";
+          ctx.lineWidth = 2.5;
+          this.roundRect(ctx, -26, -32, 52, 66, 5, true, true);
+          ctx.fillStyle = "#b0b4bd";
+          ctx.beginPath();
+          ctx.arc(0, 0, 13, 0, Math.PI * 2);
+          ctx.fill();
+        } else if (id === "diamond_polish") {
+          ctx.fillStyle = "#ffeeb3";
+          ctx.strokeStyle = "#7a5b24";
+          ctx.lineWidth = 2;
+          this.roundRect(ctx, -26, -24, 52, 56, 6, true, true);
+          ctx.fillStyle = "#916b24";
+          ctx.fillRect(-23, 6, 46, 23);
+          ctx.fillStyle = "#555";
+          ctx.fillRect(-28, -32, 56, 10);
+        }
+        ctx.restore();
+      },
+
+      roundRect(ctx, x, y, w, h, r, fill, stroke) {
+        ctx.beginPath();
+        ctx.moveTo(x + r, y);
+        ctx.arcTo(x + w, y, x + w, y + h, r);
+        ctx.arcTo(x + w, y + h, x, y + h, r);
+        ctx.arcTo(x, y + h, x, y, r);
+        ctx.arcTo(x, y, x + w, y, r);
+        ctx.closePath();
+        if (fill) ctx.fill();
+        if (stroke) ctx.stroke();
+      }
+    };
+
+    /**
+     * ============================================================================
+     * 游戏主控引擎
+     * ============================================================================
+     */
+    class GoldMinerGame {
+      constructor(canvas) {
+        this.canvas = canvas;
+        this.ctx = canvas.getContext("2d");
+        this.menuOverlay = document.getElementById("menuOverlay");
+        this.seedInput = document.getElementById("seedInput");
+        this.seedInput.value = makeDefaultSeedString();
+
+        this.state = "MENU";
+        this.mode = 1;
+        this.level = 1;
+        this.seedString = this.seedInput.value;
+        this.currentSeed = hashSeedString(this.seedString);
+        this.avatars = { 1: null, 2: null };
+
+        this.totalScore = 0;
+        this.targetScore = 0;
+        this.timeLeft = CONFIG.GAME.levelDuration;
+        this.bombs = 1;
+        this.buffs = this.emptyBuffs();
+
+        this.players = [];
+        this.entities = [];
+        this.particles = [];
+        this.floatingTexts = [];
+        this.explosions = [];
+        this.archetypeName = "";
+
+        this.shopStock = [];
+        this.shopHoverIdx = -1;
+        this.shopMessage = "";
+        this.shopHoverDesc = "";
+
+        this.exitBtnRect = { x: 730, y: 12, w: 94, h: 72 };
+        this.nextLevelBtnRect = { x: 775, y: 40, w: 180, h: 60 };
+        this.restartBtnRect = { x: 380, y: 450, w: 240, h: 64 };
+
+        this.lastTime = performance.now();
+        this.bindEvents();
+        requestAnimationFrame((t) => this.loop(t));
+      }
+
+      emptyBuffs() { return { ...DEFAULT_BUFFS }; }
+
+      setState(newState) {
+        this.state = newState;
+        this.dirty = true;
+        if (newState === "MENU") this.menuOverlay.classList.remove("hidden");
+        else this.menuOverlay.classList.add("hidden");
+      }
+
+      startNewGame(mode) {
+        SFX.init();
+        const typedSeed = this.seedInput.value.trim();
+        this.seedString = typedSeed || makeDefaultSeedString();
+        this.seedInput.value = this.seedString;
+
+        // 由初始种子哈希得到第 0 态种子，后续每一关在此基础上连续迭代
+        this.currentSeed = hashSeedString(this.seedString);
+
+        this.mode = mode;
+        this.level = 1;
+        this.totalScore = 0;
+        this.targetScore = 0;
+        this.bombs = mode === 2 ? 2 : 1;
+        this.buffs = this.emptyBuffs();
+        this.setupPlayers();
+        this.startLevel(1);
+      }
+
+      setupPlayers() {
+        if (this.mode === 1) {
+          this.players = [this.createPlayer(1, CONFIG.CANVAS_W / 2 + 24)];
+        } else {
+          this.players = [
+            this.createPlayer(1, CONFIG.CANVAS_W / 2 - 96),
+            this.createPlayer(2, CONFIG.CANVAS_W / 2 + 96)
+          ];
+        }
+      }
+
+      createPlayer(id, pivotX) {
+        return {
+          id,
+          pivotX,
+          score: 0,
+          hook: {
+            angle: id === 1 ? -0.4 : 0.4,
+            swingDir: id === 1 ? 1 : -1,
+            claws: []
+          }
+        };
+      }
+
+      buildClawsForLevel() {
+        const G = CONFIG.GAME;
+        const count = this.buffs.twinClaws ? G.twinClawCount : this.buffs.octopus ? G.octopusClawCount : 1;
+        return Array.from({ length: count }, (_, i) => ({
+          angleOffset: this.buffs.octopus ? (i - (count - 1) / 2) * G.octopusSpreadAngle : 0,
+          state: "idle", shotAngle: 0, x: 0, y: 0, startX: 0, startY: 0,
+          bend: null, target: null, grabbed: null
+        }));
+      }
+
+      startLevel(levelNum) {
+        this.level = levelNum;
+        this.currentSeed = nextSeedUint32(this.currentSeed);
+
+        this.timeLeft = CONFIG.GAME.levelDuration + (this.buffs.hourglass ? CONFIG.GAME.hourglassBonusTime : 0);
+        this.particles = [];
+        this.floatingTexts = [];
+        this.explosions = [];
+
+        for (const p of this.players) {
+          p.hook.claws = this.buildClawsForLevel();
+        }
+
+        const generated = LevelGenerator.generate(levelNum, this.targetScore, this.currentSeed);
+        this.entities = generated.entities;
+        this.track = generated.track;
+        this.targetScore = generated.targetScore;
+        this.trailClock = this.trailNext = 0;
+        this.archetypeName = generated.archetypeName;
+        this.setState("PLAYING");
+      }
+
+      triggerHook(playerIndex) {
+        const p = this.players[playerIndex];
+        if (this.state !== "PLAYING" || !p) return;
+        const claws = p.hook.claws;
+        const idle = claws.find(c => c.state === "idle");
+        if (!idle || (!this.buffs.twinClaws && !claws.every(c => c.state === "idle"))) return;
+        for (const c of this.buffs.twinClaws ? [idle] : claws) {
+          c.state = "extending";
+          c.shotAngle = p.hook.angle + c.angleOffset;
+          c.x = c.startX = p.pivotX + Math.sin(c.shotAngle) * CONFIG.GAME.hookLengthBase;
+          c.y = c.startY = HOOK_Y + Math.cos(c.shotAngle) * CONFIG.GAME.hookLengthBase;
+          c.bend = c.target = c.grabbed = null;
+        }
+        SFX.hookShoot();
+      }
+
+      scanTarget(claw) {
+        const { radar, minesweeper } = this.buffs;
+        const G = CONFIG.GAME;
+        const fx = Math.sin(claw.shotAngle), fy = Math.cos(claw.shotAngle);
+        let best = null, bestD = Infinity;
+        for (const e of this.entities) {
+          if (!isAvailable(e)) continue;
+          const radius = e.type === "tnt" && minesweeper ? G.minesweeperRadius : radar && isTreasure(e) ? G.radarRadius : 0;
+          if (!radius) continue;
+          const dx = e.x - claw.x, dy = e.y - claw.y, d = dx * dx + dy * dy;
+          if (d > radius * radius || d >= bestD) continue;
+          if (radar) {
+            const forward = dx * fx + dy * fy;
+            if (forward < 0 || forward * forward + 1e-8 < d * RADAR_COS2) continue;
+          }
+          best = e; bestD = d;
+        }
+        return best;
+      }
+
+      syncCarried(claw) {
+        const e = claw.grabbed;
+        if (!e) return;
+        e.x = claw.x + Math.sin(claw.shotAngle) * e.radius * 0.72;
+        e.y = claw.y + Math.cos(claw.shotAngle) * e.radius * 0.72;
+      }
+
+      grabEntity(player, claw, e) {
+        claw.state = "retracting";
+        claw.target = null;
+        if (e.type === "tnt" && !this.buffs.minesweeper) {
+          SFX.explosion();
+          this.spawnExplosion(e.x, e.y, CONFIG.GAME.tntBlastRadius, true);
+          this.addFloatingText(e.x, e.y, "BOOM!", "#ff5722");
+          return;
+        }
+        e.grabbedBy = player;
+        claw.grabbed = e;
+        if (e.type === "tnt") {
+          e.disarmed = true;
+          this.addFloatingText(e.x, e.y, "已安全吸附", "#89ffb0");
+          SFX.buy();
+        } else if (e.type === "diamond" || e.type === "pig_diamond" || (e.isMouse && e.diamondCount)) SFX.grabDiamond();
+        else if (e.weight >= 3) SFX.grabHeavy();
+        else SFX.grabNormal();
+        this.syncCarried(claw);
+      }
+
+      firstClawHit(claw, dx, dy, onlyTarget = null) {
+        const len2 = dx * dx + dy * dy;
+        let hit = null, first = Infinity;
+        for (const e of this.entities) {
+          if (!isAvailable(e) || (onlyTarget && e !== onlyTarget)) continue;
+          const t = segmentHit(claw.x, claw.y, dx, dy, len2, e);
+          if (t < first) { first = t; hit = e; }
+        }
+        return hit ? { e: hit, t: first } : null;
+      }
+
+      extendClaw(player, claw, dt) {
+        const G = CONFIG.GAME;
+        const { radar, minesweeper } = this.buffs;
+        if (claw.target && !isAvailable(claw.target)) {
+          claw.target = null;
+          claw.state = "retracting";
+          return;
+        }
+        let distance = G.hookExtendSpeed * dt;
+        if ((radar || minesweeper) && !claw.target) {
+          // 雷达只限制自动锁定对象，不改变实际碰撞；本帧直线先碰到物体时优先处理。
+          if (radar) {
+            const dx = Math.sin(claw.shotAngle) * distance, dy = Math.cos(claw.shotAngle) * distance;
+            const direct = this.firstClawHit(claw, dx, dy);
+            if (direct) {
+              claw.x += dx * direct.t; claw.y += dy * direct.t;
+              this.grabEntity(player, claw, direct.e);
+              return;
+            }
+          }
+          claw.target = this.scanTarget(claw);
+          if (claw.target) claw.bend = { x: claw.x, y: claw.y };
+        }
+        if (claw.target) {
+          const x = claw.target.x - claw.x, y = claw.target.y - claw.y;
+          claw.shotAngle = Math.atan2(x, y);
+          distance = Math.min(distance, Math.hypot(x, y));
+        }
+        let dx = Math.sin(claw.shotAngle) * distance, dy = Math.cos(claw.shotAngle) * distance;
+        // 截断到画布边界；检测整条移动线段，避免低帧率穿透。
+        let limit = 1;
+        if (dx > 0) limit = Math.min(limit, (CONFIG.CANVAS_W - 8 - claw.x) / dx);
+        if (dx < 0) limit = Math.min(limit, (8 - claw.x) / dx);
+        if (dy > 0) limit = Math.min(limit, (CONFIG.CANVAS_H - 8 - claw.y) / dy);
+        if (dy < 0) limit = Math.min(limit, (HOOK_Y - claw.y) / dy);
+        limit = Math.max(0, limit);
+        dx *= limit; dy *= limit;
+        const hit = this.firstClawHit(claw, dx, dy, minesweeper ? claw.target : null);
+        claw.x += dx * (hit ? hit.t : 1);
+        claw.y += dy * (hit ? hit.t : 1);
+        if (hit) this.grabEntity(player, claw, hit.e);
+        else if (limit < 1) claw.state = "retracting";
+      }
+
+      retractClaw(player, claw, dt) {
+        const G = CONFIG.GAME;
+        let remaining = dt * (claw.grabbed ? Math.max(45, G.hookBasePullForce * (this.buffs.strength ? G.strengthMultiplier : 1) / claw.grabbed.weight) : G.hookEmptyRetract);
+        // 沿实际折线路径回收，跨过拐点时保留本帧剩余移动距离。
+        while (true) {
+          const x = claw.bend ? claw.bend.x : claw.startX;
+          const y = claw.bend ? claw.bend.y : claw.startY;
+          const dx = claw.x - x, dy = claw.y - y, d = Math.hypot(dx, dy);
+          if (d > 0) claw.shotAngle = Math.atan2(dx, dy);
+          if (d > remaining) {
+            claw.x -= dx * remaining / d;
+            claw.y -= dy * remaining / d;
+            this.syncCarried(claw);
+            return;
+          }
+          claw.x = x; claw.y = y;
+          remaining -= d;
+          if (claw.bend) { claw.bend = null; continue; }
+          if (claw.grabbed) {
+            const e = claw.grabbed;
+            if (e.disarmed) this.addFloatingText(player.pivotX, HOOK_Y - 35, "TNT 已安全处理", "#89ffb0");
+            else this.resolveGrabReward(player, e);
+            e.destroyed = true;
+            retain(this.entities, item => item !== e);
+          }
+          claw.grabbed = claw.target = null;
+          claw.state = this.buffs.twinClaws ? "idle" : "done";
+          return;
+        }
+      }
+
+      useBomb(playerIndex) {
+        if (this.state !== "PLAYING") return;
+        const p = this.players[playerIndex];
+        if (!p) return;
+
+        if (this.buffs.twinClaws) {
+          SFX.deny();
+          this.addFloatingText(p.pivotX, CONFIG.HUD_HEIGHT - 30, "🚫 双爪模式禁用炸药!", "#ff8a80");
+          return;
+        }
+
+        if (this.bombs <= 0) return;
+
+        const carryingClaws = p.hook.claws
+          .filter(c => c.state === "retracting" && c.grabbed && !c.grabbed.disarmed)
+          .sort((a, b) => b.grabbed.weight - a.grabbed.weight);
+
+        if (carryingClaws.length === 0) return;
+        const targetClaw = carryingClaws[0];
+
+        this.bombs--;
+        const item = targetClaw.grabbed;
+        this.spawnExplosion(item.x, item.y, 65, false);
+        this.addFloatingText(item.x, item.y, "💣 炸毁!", "#ff5252");
+        item.destroyed = true;
+        retain(this.entities, e => e !== item);
+        targetClaw.grabbed = null;
+        SFX.explosion();
+      }
+
+      spawnExplosion(x, y, radius, chainTNT = true) {
+        this.explosions.push({ x, y, radius: 10, maxRadius: radius, alpha: 1 });
+        for (let i = 0; i < 22; i++) {
+          const ang = Math.random() * Math.PI * 2;
+          const spd = 80 + Math.random() * 200;
+          this.particles.push({
+            x, y,
+            vx: Math.cos(ang) * spd,
+            vy: Math.sin(ang) * spd,
+            life: 0.45 + Math.random() * 0.25,
+            maxLife: 0.7,
+            color: Math.random() < 0.5 ? "#ff9800" : "#ff3d00",
+            size: 3 + Math.random() * 5
+          });
+        }
+
+        if (!chainTNT) return;
+
+        // 先标记、再逐个处理连锁桶，避免递归重复爆炸和重复扫描已销毁对象。
+        const queue = [{ x, y, radius }];
+        for (let i = 0; i < queue.length; i++) {
+          const blast = queue[i];
+          for (const e of this.entities) {
+            if (e.destroyed || e.disarmed || sq(e.x - blast.x) + sq(e.y - blast.y) > sq(blast.radius + e.radius * 0.5)) continue;
+            e.destroyed = true;
+            if (e.grabbedBy) for (const c of e.grabbedBy.hook.claws) if (c.grabbed === e) c.grabbed = null;
+            // 初始引爆桶已经显示过爆炸，不再重复创建特效。
+            if (e.type === "tnt" && !(i === 0 && e.x === x && e.y === y)) {
+              this.spawnExplosion(e.x, e.y, CONFIG.GAME.tntBlastRadius, false);
+              queue.push({ x: e.x, y: e.y, radius: CONFIG.GAME.tntBlastRadius });
+            }
+          }
+        }
+        retain(this.entities, e => !e.destroyed);
+      }
+
+      addFloatingText(x, y, text, color = "#ffd54f") {
+        this.floatingTexts.push({ x, y, text, color, life: 1.1, maxLife: 1.1 });
+      }
+
+      resolveGrabReward(player, item) {
+        let gained = 0;
+        let label = "";
+        let color = "#00e676";
+
+        if (item.type === "bag") {
+          const luck = this.buffs.clover ? 1.8 : 1.0;
+          const roll = Math.random();
+          if (roll < 0.18 * luck) {
+            this.buffs.strength = true;
+            label = "💪 大力神力!";
+            color = "#ffeb3b";
+            SFX.levelClear();
+          } else if (roll < 0.34 * luck) {
+            this.bombs++;
+            label = "🧨 炸药 +1!";
+            color = "#ff7043";
+            SFX.buy();
+          } else {
+            gained = Math.floor((80 + Math.random() * 520) * (this.buffs.clover ? 1.35 : 1) / 10) * 10;
+            label = `+$${gained}`;
+            SFX.scoreCash();
+          }
+        } else if (item.type.startsWith("rock_")) {
+          gained = item.value * (this.buffs.rockBook ? 3 : 1);
+          label = `+$${gained}`;
+          color = this.buffs.rockBook ? "#64b5f6" : "#cfd8dc";
+          SFX.scoreCash();
+        } else if (item.type === "diamond" || item.type === "pig_diamond") {
+          gained = Math.floor(item.value * (this.buffs.diamondPolish ? 1.5 : 1));
+          label = `+$${gained}`;
+          color = "#40e0ff";
+          SFX.scoreCash();
+        } else if (item.isMouse) {
+          const diamondVal = item.diamondCount * CONFIG.ENTITIES.diamond.value;
+          const polishedDiamondVal = Math.floor(diamondVal * (this.buffs.diamondPolish ? 1.5 : 1));
+          gained = item.value + polishedDiamondVal;
+          label = item.diamondCount > 0 ? `🐭💎 +$${gained}` : `🐭 +$${gained}`;
+          color = item.diamondCount > 0 ? "#40e0ff" : "#cfd8dc";
+          SFX.scoreCash();
+        } else {
+          gained = item.value;
+          label = `+$${gained}`;
+          SFX.scoreCash();
+        }
+
+        if (gained > 0) {
+          this.totalScore += gained;
+          player.score += gained;
+        }
+        this.addFloatingText(player.pivotX, CONFIG.HUD_HEIGHT - 45, label, color);
+      }
+
+      finishLevel() {
+        if (this.totalScore >= this.targetScore) {
+          SFX.levelClear();
+          this.buffs = this.emptyBuffs();
+          this.shopStock = LevelGenerator.generateShopStock(this.currentSeed);
+          this.shopMessage = "恭喜过关！点击下方物品购买，买好后点击“下一关”。";
+          this.shopHoverDesc = "";
+          this.shopHoverIdx = -1;
+          this.setState("SHOP");
+        } else {
+          SFX.gameOver();
+          this.setState("GAMEOVER");
+        }
+      }
+
+      getShopItemRect(idx) {
+        const count = this.shopStock.length;
+        const w = 122;
+        const h = 160;
+        const gap = 18;
+        const totalW = count * w + (count - 1) * gap;
+        const startX = Math.max(28, (720 - totalW) / 2);
+        return { x: startX + idx * (w + gap), y: 365, w, h };
+      }
+
+      buyShopItem(idx) {
+        const item = this.shopStock[idx];
+        if (!item || item.sold) return;
+
+        const multi = this.buffs.octopus || this.buffs.twinClaws;
+        const detector = this.buffs.radar || this.buffs.minesweeper;
+        if ((item.clawMod || item.detector) && (multi || detector)) {
+          SFX.deny();
+          this.shopMessage = "雷达、扫雷器、机械双爪、章鱼触手只能装备一种！";
+          this.dirty = true;
+          return;
+        }
+
+        if (this.totalScore < item.price) {
+          SFX.deny();
+          this.shopMessage = "资金不足，再去多挖点金子吧！";
+          this.dirty = true;
+          return;
+        }
+        this.totalScore -= item.price;
+        item.sold = true;
+        this.shopHoverIdx = -1;
+        this.shopHoverDesc = "";
+        SFX.buy();
+
+        if (item.id === "bomb") this.bombs++;
+        else this.buffs[buffKey(item.id)] = true;
+        this.dirty = true;
+
+        this.shopMessage = `成功购买【${item.name}】！还需要其他补给吗？`;
+      }
+
+      update(dt) {
+        if (this.state !== "PLAYING") return;
+
+        this.timeLeft -= dt;
+        if (this.timeLeft <= 0) {
+          this.timeLeft = 0;
+          this.finishLevel();
+          return;
+        }
+
+        this.trailClock += dt;
+        const trailCfg = CONFIG.GAME.animalTrail;
+        const sampleTrail = this.trailClock >= this.trailNext;
+        if (sampleTrail) this.trailNext += trailCfg.interval;
+        this.track.phase = (this.track.phase + this.track.omega * dt) % (Math.PI * 2);
+        for (const e of this.entities) {
+          if (e.grabbedBy) continue;
+          if (e.trackOffset !== undefined) {
+            positionTrackMouse(e, this.track);
+          } else if (e.isPig) {
+            e.x += e.dir * e.speed * dt;
+            if (e.x < e.radius + 20) { e.x = e.radius + 20; e.dir = 1; }
+            if (e.x > CONFIG.CANVAS_W - e.radius - 20) { e.x = CONFIG.CANVAS_W - e.radius - 20; e.dir = -1; }
+          } else if (e.isMouse) {
+            e.accelTimer -= dt;
+            if (e.accelTimer <= 0) {
+              const minA = CONFIG.GAME.mouseAccelMin;
+              const maxA = CONFIG.GAME.mouseAccelMax;
+              e.ax = minA + Math.random() * (maxA - minA);
+              e.accelTimer = CONFIG.GAME.mouseAccelIntervalMin +
+                Math.random() * (CONFIG.GAME.mouseAccelIntervalMax - CONFIG.GAME.mouseAccelIntervalMin);
+            }
+
+            e.vx += e.ax * dt;
+            const maxV = CONFIG.GAME.mouseSpeedMax;
+            if (e.vx > maxV) e.vx = maxV;
+            if (e.vx < -maxV) e.vx = -maxV;
+
+            e.x += e.vx * dt;
+            const minX = e.radius + 24;
+            const maxX = CONFIG.CANVAS_W - e.radius - 24;
+            if (e.x < minX) {
+              e.x = minX;
+              e.vx = Math.abs(e.vx) * 0.75 + 25;
+              e.ax = Math.abs(e.ax);
+            } else if (e.x > maxX) {
+              e.x = maxX;
+              e.vx = -(Math.abs(e.vx) * 0.75 + 25);
+              e.ax = -Math.abs(e.ax);
+            }
+            if (Math.abs(e.vx) > 4) e.dir = e.vx >= 0 ? 1 : -1;
+          }
+          if (sampleTrail && e.isMover) {
+            // 固定容量环形缓冲区，采样频率与渲染帧率无关。
+            if (!e.trail) {
+              e.trail = Array.from({ length: trailCfg.samples }, () => ({}));
+              e.trailHead = e.trailCount = 0;
+            }
+            const p = e.trail[e.trailHead];
+            p.x = e.x; p.y = e.y; p.dir = e.dir; p.time = this.trailClock;
+            e.trailHead = (e.trailHead + 1) % trailCfg.samples;
+            e.trailCount = Math.min(e.trailCount + 1, trailCfg.samples);
+          }
+        }
+
+        for (const p of this.players) {
+          const h = p.hook;
+          const hasIdleClaw = h.claws.some(c => c.state === "idle");
+          if (hasIdleClaw) {
+            h.angle += h.swingDir * CONFIG.GAME.hookSwingSpeed * dt;
+            if (h.angle >= CONFIG.GAME.hookMaxAngle) {
+              h.angle = CONFIG.GAME.hookMaxAngle;
+              h.swingDir = -1;
+            } else if (h.angle <= -CONFIG.GAME.hookMaxAngle) {
+              h.angle = -CONFIG.GAME.hookMaxAngle;
+              h.swingDir = 1;
+            }
+          }
+
+          for (const claw of h.claws) {
+            if (claw.state === "extending") this.extendClaw(p, claw, dt);
+            else if (claw.state === "retracting") this.retractClaw(p, claw, dt);
+          }
+          if (!this.buffs.twinClaws && h.claws.every(c => c.state === "done")) {
+            for (const c of h.claws) c.state = "idle";
+          }
+        }
+
+        for (const pt of this.particles) {
+          pt.x += pt.vx * dt;
+          pt.y += pt.vy * dt;
+          pt.life -= dt;
+        }
+        retain(this.particles, pt => pt.life > 0);
+
+        for (const ex of this.explosions) {
+          ex.radius += (ex.maxRadius - ex.radius) * Math.min(1, dt * 14);
+          ex.alpha -= dt * 2.5;
+        }
+        retain(this.explosions, ex => ex.alpha > 0);
+
+        for (const ft of this.floatingTexts) {
+          ft.y -= 42 * dt;
+          ft.life -= dt;
+        }
+        retain(this.floatingTexts, ft => ft.life > 0);
+      }
+
+      render() {
+        const ctx = this.ctx;
+        const now = performance.now() / 1000;
+        ctx.clearRect(0, 0, CONFIG.CANVAS_W, CONFIG.CANVAS_H);
+
+        if (this.state === "MENU") {
+          Renderer.drawWavyDirt(ctx, 1);
+          ctx.fillStyle = "#ffca28";
+          ctx.fillRect(0, 0, CONFIG.CANVAS_W, CONFIG.HUD_HEIGHT - 10);
+          return;
+        }
+
+        if (this.state === "SHOP") {
+          Renderer.drawShop(ctx, this);
+          return;
+        }
+
+        Renderer.drawWavyDirt(ctx, this.level);
+        Renderer.drawHUD(ctx, this);
+
+        // 先绘制静态矿石，再绘制移动生物，确保移动生物在前景自然穿梭
+        for (const e of this.entities) {
+          if (!e.grabbedBy && !e.isMover) Renderer.drawEntity(ctx, e, now);
+        }
+        for (const e of this.entities) {
+          if (!e.grabbedBy && e.isMover) Renderer.drawAnimalTrail(ctx, e, this.trailClock);
+        }
+        for (const e of this.entities) {
+          if (!e.grabbedBy && e.isMover) Renderer.drawEntity(ctx, e, now);
+        }
+
+        for (const p of this.players) {
+          Renderer.drawHook(ctx, p, this.buffs, now);
+          Renderer.drawMiner(ctx, p, this.mode === 2, now, this.avatars[p.id], this.buffs);
+        }
+
+        for (const ex of this.explosions) {
+          ctx.save();
+          ctx.strokeStyle = `rgba(255, 160, 40, ${ex.alpha})`;
+          ctx.fillStyle = `rgba(255, 80, 10, ${ex.alpha * 0.25})`;
+          ctx.lineWidth = 6;
+          ctx.beginPath();
+          ctx.arc(ex.x, ex.y, ex.radius, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.stroke();
+          ctx.restore();
+        }
+
+        for (const pt of this.particles) {
+          ctx.globalAlpha = Math.max(0, pt.life / pt.maxLife);
+          ctx.fillStyle = pt.color;
+          ctx.beginPath();
+          ctx.arc(pt.x, pt.y, pt.size, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.globalAlpha = 1;
+
+        for (const ft of this.floatingTexts) {
+          ctx.save();
+          ctx.globalAlpha = Math.min(1, ft.life / 0.4);
+          ctx.font = "bold 24px Arial";
+          ctx.textAlign = "center";
+          ctx.strokeStyle = "#2b1600";
+          ctx.lineWidth = 4;
+          ctx.strokeText(ft.text, ft.x, ft.y);
+          ctx.fillStyle = ft.color;
+          ctx.fillText(ft.text, ft.x, ft.y);
+          ctx.restore();
+        }
+
+        if (this.state === "GAMEOVER") {
+          this.renderGameOver(ctx);
+        }
+      }
+
+      renderGameOver(ctx) {
+        ctx.fillStyle = "rgba(0, 0, 0, 0.72)";
+        ctx.fillRect(0, 0, CONFIG.CANVAS_W, CONFIG.CANVAS_H);
+
+        ctx.textAlign = "center";
+        ctx.font = "bold 54px Microsoft YaHei";
+        ctx.fillStyle = "#ff5252";
+        ctx.fillText("挑 战 结 束", CONFIG.CANVAS_W / 2, 225);
+
+        ctx.font = "26px Microsoft YaHei";
+        ctx.fillStyle = "#fff";
+        ctx.fillText(`止步于第 ${this.level} 关 · 最终金额: $${this.totalScore} / 目标: $${this.targetScore}`, CONFIG.CANVAS_W / 2, 300);
+
+        ctx.font = "16px Consolas, monospace";
+        ctx.fillStyle = "#ffe082";
+        ctx.fillText(`本局种子: ${this.seedString}`, CONFIG.CANVAS_W / 2, 338);
+
+        if (this.mode === 2) {
+          const winner = this.players[0].score === this.players[1].score
+            ? "两位矿工战成平手！"
+            : (this.players[0].score > this.players[1].score ? "🏆 P1 矿工贡献最高！" : "🏆 P2 矿工贡献最高！");
+          ctx.font = "24px Microsoft YaHei";
+          ctx.fillStyle = "#ffd740";
+          ctx.fillText(`P1: $${this.players[0].score}  |  P2: $${this.players[1].score}  —  ${winner}`, CONFIG.CANVAS_W / 2, 388);
+        }
+
+        const r = this.restartBtnRect;
+        ctx.fillStyle = "#d97a16";
+        ctx.strokeStyle = "#ffd54f";
+        ctx.lineWidth = 3;
+        Renderer.roundRect(ctx, r.x, r.y, r.w, r.h, 12, true, true);
+        ctx.fillStyle = "#fff";
+        ctx.font = "bold 24px Microsoft YaHei";
+        ctx.fillText("再来一局", r.x + r.w / 2, r.y + 41);
+      }
+
+      getCanvasPos(e) {
+        const rect = this.canvas.getBoundingClientRect();
+        return {
+          x: (e.clientX - rect.left) * (CONFIG.CANVAS_W / rect.width),
+          y: (e.clientY - rect.top) * (CONFIG.CANVAS_H / rect.height)
+        };
+      }
+
+      inRect(pos, r) {
+        return pos.x >= r.x && pos.x <= r.x + r.w && pos.y >= r.y && pos.y <= r.y + r.h;
+      }
+
+      bindEvents() {
+        const bindAvatarUpload = (playerId, inputId, previewId, clearId, defaultEmoji) => {
+          const input = document.getElementById(inputId);
+          const preview = document.getElementById(previewId);
+          const clearBtn = document.getElementById(clearId);
+
+          input.addEventListener("change", (e) => {
+            const file = e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = (ev) => {
+              const img = new Image();
+              img.onload = () => {
+                this.avatars[playerId] = img;
+                preview.innerHTML = `<img src="${ev.target.result}" alt="P${playerId}" />`;
+              };
+              img.src = ev.target.result;
+            };
+            reader.readAsDataURL(file);
+          });
+
+          clearBtn.addEventListener("click", () => {
+            this.avatars[playerId] = null;
+            input.value = "";
+            preview.textContent = defaultEmoji;
+          });
+        };
+
+        bindAvatarUpload(1, "uploadP1", "previewP1", "clearP1", "👴");
+        bindAvatarUpload(2, "uploadP2", "previewP2", "clearP2", "🧔");
+
+        document.getElementById("regenSeedBtn").addEventListener("click", () => {
+          this.seedInput.value = makeDefaultSeedString();
+        });
+        document.getElementById("startP1Btn").addEventListener("click", () => this.startNewGame(1));
+        document.getElementById("startP2Btn").addEventListener("click", () => this.startNewGame(2));
+
+        window.addEventListener("keydown", (e) => {
+          if (this.state !== "PLAYING") return;
+          if (["ArrowDown", "ArrowUp", " "].includes(e.key)) e.preventDefault();
+
+          const k = e.key.toLowerCase();
+          if (this.mode === 1) {
+            if (k === "s" || e.key === "ArrowDown" || e.key === " ") this.triggerHook(0);
+            if (k === "w" || e.key === "ArrowUp") this.useBomb(0);
+          } else {
+            if (k === "s") this.triggerHook(0);
+            if (k === "w") this.useBomb(0);
+            if (e.key === "ArrowDown") this.triggerHook(1);
+            if (e.key === "ArrowUp") this.useBomb(1);
+          }
+        });
+
+        this.canvas.addEventListener("mousemove", (e) => {
+          if (this.state !== "SHOP") return;
+          const pos = this.getCanvasPos(e);
+          const previous = this.shopHoverIdx;
+          this.shopHoverIdx = -1;
+          this.shopHoverDesc = "";
+          this.shopStock.forEach((item, idx) => {
+            if (!item.sold && this.inRect(pos, this.getShopItemRect(idx))) {
+              this.shopHoverIdx = idx;
+              this.shopHoverDesc = `${item.name}：${item.desc}`;
+            }
+          });
+          if (previous !== this.shopHoverIdx) this.dirty = true;
+        });
+        this.canvas.addEventListener("mouseleave", () => {
+          if (this.state !== "SHOP") return;
+          this.shopHoverIdx = -1;
+          this.shopHoverDesc = "";
+          this.dirty = true;
+        });
+
+        this.canvas.addEventListener("mousedown", (e) => {
+          SFX.init();
+          const pos = this.getCanvasPos(e);
+
+          if (this.state === "PLAYING") {
+            if (this.inRect(pos, this.exitBtnRect)) {
+              if (this.totalScore >= this.targetScore) this.finishLevel();
+              else this.setState("MENU");
+              return;
+            }
+            if (this.mode === 1) this.triggerHook(0);
+          } else if (this.state === "SHOP") {
+            if (this.inRect(pos, this.nextLevelBtnRect)) {
+              this.startLevel(this.level + 1);
+              return;
+            }
+            this.shopStock.forEach((item, idx) => {
+              if (this.inRect(pos, this.getShopItemRect(idx))) this.buyShopItem(idx);
+            });
+          } else if (this.state === "GAMEOVER") {
+            if (this.inRect(pos, this.restartBtnRect)) this.startNewGame(this.mode);
+          }
+        });
+      }
+
+      loop(now) {
+        const dt = Math.min(0.05, (now - this.lastTime) / 1000);
+        this.lastTime = now;
+        this.update(dt);
+        if (this.state === "PLAYING" || this.dirty || this.dirty === undefined) {
+          this.render();
+          this.dirty = false;
+        }
+        requestAnimationFrame((t) => this.loop(t));
+      }
+    }
+
+    const game = new GoldMinerGame(document.getElementById("gameCanvas"));
+
+    document.getElementById("toggleSoundBtn").addEventListener("click", (e) => {
+      SFX.enabled = !SFX.enabled;
+      e.target.textContent = SFX.enabled ? "🔊 音效: 开" : "🔇 音效: 关";
+    });
+
+    document.getElementById("backMenuBtn").addEventListener("click", () => {
+      game.setState("MENU");
+    });
+  </script>
+</body>
+
+</html>
